@@ -115,16 +115,40 @@ const ArrowConnector = ({ className }: { className?: string }) => (
 )
 
 export default function Home() {
-  const [isColorActive, setIsColorActive] = useState(false);
+  const [grayscale, setGrayscale] = useState(1);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.body.scrollHeight;
+
+      // Start revealing color after scrolling past the hero section
+      const scrollStart = windowHeight * 0.8;
+      const scrollEnd = documentHeight - windowHeight * 1.2;
+      
+      let progress = 0;
+      if (scrollPosition > scrollStart) {
+        progress = Math.min((scrollPosition - scrollStart) / (scrollEnd - scrollStart), 1);
+      }
+      
+      setGrayscale(1 - progress);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Initial call to set state
+
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const mainPortfolio = portfolio.slice(0, 3);
   const secondaryPortfolio = portfolio.slice(3);
 
+  const isColorActive = grayscale < 0.5;
 
   return (
     <div 
       className="w-full min-h-screen bg-background text-foreground"
-      onMouseMove={() => setIsColorActive(true)}
     >
       
       {/* Hero Section */}
@@ -135,9 +159,9 @@ export default function Home() {
           muted
           playsInline
           className="absolute top-0 left-0 w-full h-full object-cover z-0 filter grayscale"
-          poster="https://images.pexels.com/photos/194094/pexels-photo-194094.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+          poster="https://www.dropbox.com/scl/fi/v6b88qbs8k8vgmhgnre6k/subway-bw.jpg?rlkey=d7031wb06263a4g0e1q4i45kg&st=9oz32w0v&raw=1"
         >
-          <source src="https://videos.pexels.com/video-files/853874/853874-hd_1920_1080_25fps.mp4" type="video/mp4" />
+          <source src="https://www.dropbox.com/scl/fi/bgyg6s4jet1feh5y7y5n0/subway-bw.mp4?rlkey=awjn1nltj1m349z52u4q8vjtd&st=8w5qkf1j&raw=1" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
         <div className="absolute top-0 left-0 w-full h-full bg-black/60 z-10"></div>
@@ -154,7 +178,10 @@ export default function Home() {
         </div>
       </div>
       
-      <div className={cn("container mx-auto px-4 md:px-6 transition-all duration-1000 ease-in-out", !isColorActive && "grayscale")}>
+      <div 
+        className={"container mx-auto px-4 md:px-6 transition-all duration-1000 ease-in-out"}
+        style={{ filter: `grayscale(${grayscale})` }}
+      >
         
         {/* Portfolio Section */}
         <div
