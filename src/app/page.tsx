@@ -78,16 +78,13 @@ export default function Home() {
         
         {/* Hero Section */}
         <div
-          className={cn(
-            "py-32 transition-all duration-1000 ease-in-out",
-          )}
+          className="py-32"
           onClick={() => toggleSection('hero')}
         >
-          <div className="flex flex-col items-center justify-center space-y-2">
+          <div className={cn("flex flex-col items-center justify-center space-y-2 transition-all duration-1000 ease-in-out", !activeSections['hero'] && "grayscale")}>
              <h1 
               className={cn(
-                "text-6xl md:text-8xl font-serif text-center transition-colors duration-1000",
-                !activeSections['hero'] && "grayscale"
+                "text-6xl md:text-8xl font-serif text-center transition-colors duration-1000"
                 )}
               style={{
                 color: activeSections['hero'] ? 'var(--accent-orange)' : 'hsl(var(--foreground))',
@@ -99,48 +96,17 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Differentiators Section */}
-        <div
-          className="py-24"
-        >
-          <h2 className="text-4xl font-serif tracking-tight text-center mb-16">Our Differentiators</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {differentiators.map((item) => (
-              <div 
-                key={item.title} 
-                className={cn(
-                  "p-8 text-left border border-border/20 rounded-lg transition-all duration-700 ease-in-out cursor-pointer",
-                  !activeSections[item.title] && "grayscale"
-                )}
-                onClick={() => toggleSection(item.title)}
-                style={{ 
-                  borderColor: activeSections[item.title] ? 'var(--accent-blue)' : 'hsl(var(--border))',
-                  boxShadow: activeSections[item.title] ? `0 0 20px var(--accent-blue-33)` : 'none',
-                }}
-              >
-                <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
-                  style={{ color: activeSections[item.title] ? 'var(--accent-blue)' : 'hsl(var(--foreground))' }}
-                >{item.title}</h3>
-                <p className="text-base text-muted-foreground">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-
         {/* Portfolio Section */}
         <div
-          className={cn(
-            "py-24 transition-all duration-1000 ease-in-out",
-          )}
+          className="py-24"
           onClick={() => toggleSection('portfolio')}
         >
            <h2 className="text-4xl font-serif tracking-tight text-center mb-16">
             Our Work
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+          <div className={cn("grid grid-cols-1 md:grid-cols-2 gap-16 transition-all duration-1000 ease-in-out", !activeSections['portfolio'] && "grayscale")}>
             {portfolio.map((item) => (
-              <div key={item.title} className={cn(!activeSections['portfolio'] && "grayscale")}>
+              <div key={item.title}>
                  <div className="overflow-hidden rounded-lg mb-6 transition-all duration-1000"
                     style={{
                       boxShadow: activeSections['portfolio'] ? `0 0 30px ${item.color}40` : 'none',
@@ -166,18 +132,43 @@ export default function Home() {
           </div>
         </div>
 
+        {/* Differentiators Section */}
+        <div
+          className="py-24"
+          onClick={() => toggleSection('differentiators')}
+        >
+          <h2 className="text-4xl font-serif tracking-tight text-center mb-16">Our Differentiators</h2>
+          <div className={cn("grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-700 ease-in-out", !activeSections['differentiators'] && "grayscale")}>
+            {differentiators.map((item) => (
+              <div 
+                key={item.title} 
+                className={cn(
+                  "p-8 text-left border border-border/20 rounded-lg transition-all duration-700 ease-in-out cursor-pointer"
+                )}
+                style={{ 
+                  borderColor: activeSections['differentiators'] ? 'var(--accent-blue)' : 'hsl(var(--border))',
+                  boxShadow: activeSections['differentiators'] ? `0 0 20px var(--accent-blue-33)` : 'none',
+                }}
+              >
+                <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
+                  style={{ color: activeSections['differentiators'] ? 'var(--accent-blue)' : 'hsl(var(--foreground))' }}
+                >{item.title}</h3>
+                <p className="text-base text-muted-foreground">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Process Section */}
         <div
-          className={cn(
-            "py-24 transition-all duration-1000 ease-in-out",
-          )}
+          className="py-24"
           onClick={() => toggleSection('process')}
         >
           <h2 className="text-4xl font-serif tracking-tight text-center mb-16">Our Process</h2>
-          <div className="relative grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className={cn("relative grid grid-cols-1 md:grid-cols-4 gap-8 transition-all duration-1000 ease-in-out", !activeSections['process'] && "grayscale")}>
             <div className="absolute top-1/2 left-0 w-full h-px bg-border -translate-y-1/2 hidden md:block" />
             {processSteps.map((step, index) => (
-              <div key={step.title} className={cn("relative flex items-start md:flex-col md:items-center text-left md:text-center", !activeSections['process'] && "grayscale")}>
+              <div key={step.title} className="relative flex items-start md:flex-col md:items-center text-left md:text-center">
                 <div className="absolute top-0 left-3 md:top-1/2 md:left-0 md:-translate-y-1/2 w-px md:w-full h-full md:h-px bg-border md:hidden" />
                 <div 
                   className="flex-shrink-0 w-6 h-6 rounded-full bg-background border-2 flex items-center justify-center mr-6 md:mr-0 md:mb-6 z-10 transition-colors duration-1000"
@@ -199,19 +190,17 @@ export default function Home() {
 
         {/* Services Section */}
         <div
-          className={cn(
-            "py-24 transition-all duration-1000 ease-in-out",
-          )}
+          className="py-24"
           onClick={() => toggleSection('services')}
         >
           <h2 className="text-4xl font-serif tracking-tight text-center mb-16">
             Our Services
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+          <div className={cn("grid grid-cols-1 md:grid-cols-3 gap-12 transition-all duration-1000 ease-in-out", !activeSections['services'] && "grayscale")}>
             {services.map((service) => (
               <div 
                 key={service.title} 
-                className={cn("bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000", !activeSections['services'] && "grayscale")}
+                className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000"
                 style={{ 
                   borderColor: activeSections['services'] ? service.color : 'hsl(var(--border))',
                   boxShadow: activeSections['services'] ? `0 0 20px ${service.color}33` : 'none',
