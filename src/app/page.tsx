@@ -202,6 +202,7 @@ export default function Home() {
                 <div>
                   <h3 className="text-xl font-serif mb-2">{step.title}</h3>
                   <p className="text-muted-foreground">{step.description}</p>
+
                 </div>
               </div>
             ))}
