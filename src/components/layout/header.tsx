@@ -7,7 +7,7 @@ import { ArrowRight } from "lucide-react";
 
 export function Header() {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b">
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
         <Link href="/">
           <Logo />
@@ -18,7 +18,7 @@ export function Header() {
             href="/#portfolio"
             className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
           >
-            Nosso trampo
+            Portfólio
           </Link>
           <Link
             href="/services"
@@ -30,29 +30,29 @@ export function Header() {
             href="/admin/categorize"
             className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
           >
-            Ferramenta de IA
+            AI Tool
           </Link>
           <Button asChild>
-            <Link href="#contact">Vamos conversar <ArrowRight className="ml-2" /></Link>
+            <Link href="#contact">Entre em Contato <ArrowRight className="ml-2" /></Link>
           </Button>
         </nav>
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="outline" size="icon" className="md:hidden">
+            <Button variant="ghost" size="icon" className="md:hidden">
               <Menu className="h-6 w-6" />
               <span className="sr-only">Abrir menu</span>
             </Button>
           </SheetTrigger>
           <SheetContent side="right">
             <div className="grid gap-4 py-6">
-               <Link href="/" className="flex items-center">
+               <Link href="/" className="flex items-center mb-6">
                 <Logo />
                </Link>
               <Link
                 href="/#portfolio"
                 className="flex w-full items-center py-2 text-lg font-medium"
               >
-                Nosso trampo
+                Portfólio
               </Link>
               <Link
                 href="/services"
@@ -64,10 +64,10 @@ export function Header() {
                 href="/admin/categorize"
                 className="flex w-full items-center py-2 text-lg font-medium"
               >
-                Ferramenta de IA
+                AI Tool
               </Link>
               <Button asChild className="mt-4">
-                <Link href="#contact">Vamos conversar <ArrowRight className="ml-2" /></Link>
+                <Link href="#contact">Entre em Contato<ArrowRight className="ml-2" /></Link>
               </Button>
             </div>
           </SheetContent>

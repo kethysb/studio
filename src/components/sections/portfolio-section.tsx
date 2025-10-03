@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { projects, Project } from "@/lib/data.tsx";
+import { projects, Project } from "@/lib/data";
 import {
   Dialog,
   DialogContent,
@@ -18,7 +18,7 @@ function PortfolioCard({ project, onOpen }: { project: Project; onOpen: (project
   return (
     <button
       onClick={() => onOpen(project)}
-      className="group relative block w-full overflow-hidden rounded-xl transition-all duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/50 focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+      className="group relative block w-full overflow-hidden rounded-lg transition-all duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/50 focus-visible:ring-offset-4 focus-visible:ring-offset-background"
     >
       <Image
         src={project.image.imageUrl}
@@ -28,10 +28,10 @@ function PortfolioCard({ project, onOpen }: { project: Project; onOpen: (project
         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         data-ai-hint={project.image.imageHint}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
       <div className="absolute bottom-0 left-0 p-6 text-left">
         <h3 className="font-headline text-2xl font-bold text-white">{project.title}</h3>
-        <p className="text-sm text-white/80 mt-1">{project.client}</p>
+        <p className="text-sm text-white/90 mt-1">{project.client}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {project.services.map((service) => (
             <Badge key={service.id} variant="secondary" className="backdrop-blur-sm bg-white/20 text-white border-0">
@@ -48,24 +48,24 @@ export function PortfolioSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   return (
-    <section id="portfolio" className="py-16 md:py-32 bg-background">
+    <section id="portfolio" className="py-20 md:py-28 bg-background">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center">
-            <h2 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl">
-                Nosso trampo na prática.
+        <div className="text-center max-w-3xl mx-auto">
+            <h2 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl">
+              Cases de Sucesso
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-xl">
-                Menos conversa, mais resultado. Aqui estão algumas histórias que ajudamos a construir.
+            <p className="mx-auto mt-4 text-muted-foreground md:text-lg">
+                Explore como nossas estratégias personalizadas geraram resultados excepcionais para clientes em diversos setores.
             </p>
         </div>
-        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
             <PortfolioCard key={project.id} project={project} onOpen={setSelectedProject} />
           ))}
         </div>
         <div className="mt-16 text-center">
           <Button asChild size="lg" variant="outline">
-            <Link href="/services">Ver todos os serviços e jornadas <ArrowRight className="ml-2 h-4 w-4" /></Link>
+            <Link href="/services">Conheça todos os nossos serviços <ArrowRight className="ml-2 h-4 w-4" /></Link>
           </Button>
         </div>
       </div>
@@ -109,13 +109,13 @@ export function PortfolioSection() {
                     <div className="flex items-start gap-4">
                         <div className="bg-secondary p-3 rounded-full mt-1"><TrendingUp className="h-6 w-6 text-primary" /></div>
                         <div>
-                            <h4 className="font-headline text-xl font-semibold">O Resultado</h4>
+                            <h4 className="font-headline text-xl font-semibold">Resultados</h4>
                             <p className="text-muted-foreground mt-1">{selectedProject.result}</p>
                         </div>
                     </div>
                   </div>
                   <div className="md:w-1/3 bg-secondary p-6 rounded-lg space-y-4">
-                      <h4 className="font-headline text-lg font-semibold">Serviços Utilizados</h4>
+                      <h4 className="font-headline text-lg font-semibold">Serviços Aplicados</h4>
                        <div className="flex flex-col gap-2">
                           {selectedProject.services.map((service) => (
                               <Badge key={service.id} variant="outline" className="text-sm py-1 justify-center bg-background">
@@ -124,7 +124,7 @@ export function PortfolioSection() {
                           ))}
                       </div>
                       <div className="border-t border-border pt-4">
-                        <h4 className="font-headline text-lg font-semibold mb-2">Nosso Aprendizado</h4>
+                        <h4 className="font-headline text-lg font-semibold mb-2">Principal Insight</h4>
                         <p className="text-sm text-muted-foreground italic">&quot;{selectedProject.reasoning}&quot;</p>
                       </div>
                   </div>

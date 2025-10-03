@@ -8,28 +8,30 @@ export function HeroSection() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero');
 
   return (
-    <section className="relative h-[90vh] min-h-[600px] w-full flex items-center justify-center">
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent z-10" />
+    <section className="relative h-screen min-h-[700px] w-full flex items-center justify-start">
+      <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent z-10" />
       {heroImage && (
          <Image
             src={heroImage.imageUrl}
-            alt="Nossa equipe em um momento de descontração e criatividade"
+            alt="Escritório moderno e sofisticado"
             fill
             className="object-cover"
             priority
             data-ai-hint={heroImage.imageHint}
           />
       )}
-      <div className="relative z-20 flex h-full flex-col items-center justify-center text-center text-white px-4">
-        <h1 className="font-headline text-5xl font-bold md:text-7xl lg:text-8xl leading-tight">
-          Marketing com alma.
-        </h1>
-        <p className="mt-4 max-w-2xl text-lg md:text-xl font-light">
-          Criamos estratégias que conectam e histórias que vendem. Porque marketing bom é marketing feito por humanos, para humanos.
-        </p>
-        <Button asChild size="lg" className="mt-8 bg-accent text-accent-foreground hover:bg-accent/90 rounded-full text-base font-semibold">
-          <Link href="#portfolio">Conheça nosso trabalho <ArrowRight className="ml-2" /></Link>
-        </Button>
+      <div className="relative z-20 container mx-auto px-4 md:px-6">
+        <div className="max-w-2xl text-left text-foreground">
+            <h1 className="font-headline text-5xl font-bold md:text-7xl lg:text-8xl leading-tight">
+            Estratégias que Elevam Marcas.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg md:text-xl text-muted-foreground">
+            Combinamos inteligência de dados e criatividade para construir marcas que não apenas competem, mas lideram o mercado.
+            </p>
+            <Button asChild size="lg" className="mt-8">
+            <Link href="#portfolio">Explore nossos cases de sucesso <ArrowRight className="ml-2" /></Link>
+            </Button>
+        </div>
       </div>
     </section>
   );

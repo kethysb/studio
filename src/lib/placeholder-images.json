@@ -2,69 +2,69 @@
   "placeholderImages": [
     {
       "id": "hero",
-      "description": "A diverse and happy team collaborating in a creative and relaxed office space.",
-      "imageUrl": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjcmVhdGl2ZSUyMHRlYW18ZW58MHx8fHwxNzU5NTU2MTE3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "creative team"
+      "description": "A minimalist and chic office interior with a lot of natural light and stylish furniture.",
+      "imageUrl": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxidXNpbmVzcyUyMHRlYW18ZW58MHx8fHwxNzU5NDczMjU1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chic office"
     },
     {
       "id": "portfolio-1",
-      "description": "A person smiling while using a mobile banking app on their phone in a cozy cafe.",
+      "description": "A close-up of a person's hand using a sleek smartphone with a stock market app, showing elegant charts.",
       "imageUrl": "https://images.unsplash.com/photo-1556742044-53c835a6878b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmaW50ZWNoJTIwYXBwJTIwdXNlcnxlbnwwfHx8fDE3NTk1NTYzNTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "fintech app user"
+      "imageHint": "investment app"
     },
     {
       "id": "portfolio-2",
-      "description": "A stylish person selecting sustainable clothing from a beautifully organized rack.",
+      "description": "A high-fashion shot with a model wearing a unique, avant-garde outfit in a minimalist, architectural setting.",
       "imageUrl": "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdXN0YWluYWJsZSUyMGZhc2hpb258ZW58MHx8fHwxNzU5NTU2NDI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "sustainable fashion"
+      "imageHint": "haute couture"
     },
     {
       "id": "portfolio-3",
-      "description": "A manager looking relieved and happy while reviewing a streamlined project dashboard on a tablet.",
-      "imageUrl": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxidXNpbmVzcyUyMHRlYW18ZW58MHx8fHwxNzU5NDczMjU1fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "productive manager"
+      "description": "A professional presenting data on a large, futuristic holographic screen in a dark, modern boardroom.",
+      "imageUrl": "https://images.unsplash.com/photo-1516259762381-22954d7d3ad2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb2RpbmclMjBhdCUyMGRhc2h8ZW58MHx8fHwxNzU5NTU2OTMxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data analysis"
     },
     {
       "id": "portfolio-4",
-      "description": "A woman with glowing skin, smiling and holding a natural cosmetic product in a beautifully lit bathroom.",
+      "description": "A luxurious flat lay of skincare products with minimalist packaging on a marble surface, with delicate botanicals.",
       "imageUrl": "https://images.unsplash.com/photo-1598440947619-2c35fc93c9ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxuYXR1cmFsJTIwY29zbWV0aWNzfGVufDB8fHx8fDE3NTk1NTY2MDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "natural cosmetics"
+      "imageHint": "luxury skincare"
     },
     {
       "id": "service-seo",
-      "description": "A hand drawing a growth arrow on a foggy window, with a city view in the background.",
-      "imageUrl": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjcmVhdGl2ZSUyMHRlYW18ZW58MHx8fHwxNzU5NTU2MTE3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "organic growth"
+      "description": "An abstract, artistic photo of a complex, glowing network of lines, representing data connections and strategy.",
+      "imageUrl": "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb2Rpbmd8ZW58MHx8fHwxNzU5NTU3MDM4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data strategy"
     },
     {
       "id": "service-copy",
-      "description": "A close-up of a person's hands typing on a vintage mechanical keyboard, with a cup of coffee nearby.",
-      "imageUrl": "https://images.unsplash.com/photo-1516259762381-22954d7d3ad2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb2RpbmclMjBhdCUyMGRhc2h8ZW58MHx8fHwxNzU5NTU2OTMxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "creative writing"
+      "description": "A close-up of a high-quality fountain pen elegantly writing calligraphy on textured, cream-colored paper.",
+      "imageUrl": "https://images.unsplash.com/photo-1588282322673-c31965a75c3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxib29rc3xlbnwwfHx8fDE3NTk0ODQxMDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "elegant writing"
     },
     {
       "id": "service-video",
-      "description": "A videographer capturing a candid moment during an outdoor shoot, with beautiful natural light.",
+      "description": "A professional cinema camera on a tripod, set up for a shot in a beautifully designed, minimalist interior.",
       "imageUrl": "https://images.unsplash.com/photo-1543238825-81c363fc698c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjYW1lcmElMjBlcXVpcG1lbnR8ZW58MHx8fHwxNzU5NDgzMTExfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "video storytelling"
+      "imageHint": "cinema production"
     },
     {
       "id": "service-traffic",
-      "description": "An abstract, artistic photo of city light trails at night, creating a sense of dynamic movement.",
-      "imageUrl": "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb2Rpbmd8ZW58MHx8fHwxNzU5NTU3MDM4fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "digital flow"
+      "description": "A sleek, modern dashboard showing complex financial charts and data analytics on multiple glowing screens.",
+      "imageUrl": "https://images.unsplash.com/photo-1611974780784-5c2ce3a4441d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdG9jayUyMG1hcmtldCUyMGNoYXJ0fGVufDB8fHx8fDE3NTk0ODM0NDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data analytics"
     },
     {
       "id": "service-branding",
-      "description": "A mood board with fabric swatches, color palettes, and sketches, showing a creative branding process.",
+      "description": "A designer carefully considering color swatches and typography options in a bright, organized studio.",
       "imageUrl": "https://images.unsplash.com/photo-1613759612065-d5971d32ca49?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxicmFuZCUyMGlkZW50aXR5fGVufDB8fHx8MTc1OTQ5ODUzMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "brand creation"
+      "imageHint": "brand design"
     },
     {
       "id": "service-social",
-      "description": "A group of friends laughing and sharing something on a phone, representing genuine social connection.",
+      "description": "A stylish flat lay of a smartphone displaying a beautiful social media feed, surrounded by coffee and a design magazine.",
       "imageUrl": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb2NpYWwlMjBjb25uZWN0aW9ufGVufDB8fHx8fDE3NTk1NTcyMDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "social connection"
+      "imageHint": "curated social"
     }
   ]
 }

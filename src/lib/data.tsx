@@ -42,39 +42,39 @@ export interface Journey {
 const servicesData: Omit<Service, 'icon' | 'image'>[] = [
   {
     id: 'traffic',
-    name: 'Tráfego Pago',
-    description: 'Atraímos as pessoas certas para o seu negócio, sem desperdiçar um centavo. É sobre mira a laser, não sobre tiro de canhão.',
-    objective: 'Gerar leads e vendas com anúncios no Google, Meta e onde mais seu público estiver.'
+    name: 'Mídia Paga',
+    description: 'Criamos e gerenciamos campanhas de alta performance, otimizando seu investimento para alcançar o público certo e maximizar o ROI.',
+    objective: 'Gerar leads qualificados e vendas através de anúncios estratégicos no Google, Meta e outras plataformas relevantes.'
   },
   {
     id: 'copy',
-    name: 'Copywriting',
-    description: 'Transformamos palavras em ação. Criamos textos que não só informam, mas que conectam e convencem de verdade.',
-    objective: 'Aumentar conversões com uma comunicação que fala a língua do seu cliente.'
+    name: 'Copywriting Estratégico',
+    description: 'Desenvolvemos narrativas persuasivas que convertem. Nossos textos são criados para conectar, engajar e levar o seu cliente à ação.',
+    objective: 'Aumentar as taxas de conversão com uma comunicação que ressoa diretamente com as dores e desejos do seu público.'
   },
   {
     id: 'video',
-    name: 'Vídeo Marketing',
-    description: 'Contamos sua história em segundos. Produzimos vídeos que capturam a atenção, engajam e deixam uma marca.',
-    objective: 'Fortalecer a marca e explicar ideias complexas de um jeito que todo mundo entende (e adora).'
+    name: 'Produção de Vídeo',
+    description: 'Produzimos vídeos de alta qualidade que contam a sua história, fortalecem sua marca e capturam a atenção em um mundo digital saturado.',
+    objective: 'Aumentar o engajamento e comunicar mensagens complexas de forma clara e impactante.'
   },
   {
     id: 'seo',
-    name: 'SEO',
-    description: 'Colocamos seu site no mapa do Google. Otimizamos para que você seja encontrado por quem realmente importa, organicamente.',
-    objective: 'Construir autoridade e um fluxo de clientes que não depende de anúncios.'
+    name: 'SEO & Conteúdo',
+    description: 'Posicionamos sua marca no topo dos resultados de busca, construindo autoridade e atraindo tráfego orgânico qualificado de forma sustentável.',
+    objective: 'Conquistar as primeiras posições no Google para termos estratégicos e gerar um fluxo constante de clientes.'
   },
   {
     id: 'branding',
-    name: 'Branding',
-    description: 'Mais que um logo bonito. Construímos uma identidade que tem personalidade, se destaca e cria fãs, não só clientes.',
-    objective: 'Definir o DNA da sua marca para que ela seja inesquecível e consistente em todos os lugares.'
+    name: 'Branding & Identidade',
+    description: 'Construímos marcas memoráveis. Da identidade visual ao tom de voz, criamos um universo de marca coeso que gera reconhecimento e lealdade.',
+    objective: 'Desenvolver uma identidade de marca forte e consistente que se destaque no mercado e crie uma conexão duradoura com o público.'
   },
   {
     id: 'social',
-    name: 'Social Media',
-    description: 'Criamos e nutrimos comunidades. Gerenciamos suas redes sociais para que elas sejam um ponto de encontro, não só uma vitrine.',
-    objective: 'Aumentar o alcance, criar conversas reais e transformar seguidores em defensores da marca.'
+    name: 'Gestão de Redes Sociais',
+    description: 'Criamos e gerenciamos comunidades ativas em torno da sua marca, transformando seguidores em defensores e promotores.',
+    objective: 'Expandir o alcance, fomentar o engajamento e construir relacionamentos sólidos com seu público nas redes sociais.'
   },
 ];
 
@@ -98,71 +98,70 @@ const getService = (id: string) => services.find(s => s.id === id)!;
 export const projects: Project[] = [
     {
         id: 'proj-1',
-        title: 'Lançamento da "Nomo"',
-        client: 'Fintech de Crédito Pessoal',
-        challenge: 'A Nomo precisava furar a bolha dos bancos tradicionais, parecendo confiável e moderna ao mesmo tempo para um público desconfiado.',
-        solution: 'Criamos uma identidade visual que misturava segurança e leveza. Depois, uma campanha de tráfego ultra-segmentada para "endividados buscando uma luz", com textos que falavam diretamente sobre suas dores.',
-        result: 'Conquistamos 10.000 clientes nos primeiros 3 meses, com um Custo de Aquisição 40% menor que a meta mais otimista.',
-        services: [getService('branding'), getService('traffic'), getService('copy')],
+        title: 'Lançamento Global da "Nomo"',
+        client: 'Fintech de Investimentos',
+        challenge: 'A Nomo precisava entrar em um mercado competitivo, estabelecendo credibilidade e atraindo um público de investidores exigentes e céticos.',
+        solution: 'Desenvolvemos uma identidade de marca sofisticada e minimalista. A estratégia de conteúdo se baseou em relatórios de mercado e análises profundas, posicionando a Nomo como uma autoridade. As campanhas de mídia paga foram microsegmentadas para perfis de alta renda.',
+        result: 'Aquisição de 5.000 clientes premium nos primeiros seis meses, com um ticket médio 30% acima do esperado e um Custo de Aquisição (CAC) 20% abaixo da média do setor.',
+        services: [getService('branding'), getService('seo'), getService('traffic')],
         image: images['portfolio-1'],
-        reasoning: 'O maior aprendizado foi: confiança não se compra, se conquista com empatia. A combinação de uma marca sólida com uma mensagem direta e segmentada foi a chave para um lançamento bem-sucedido num mercado saturado.'
+        reasoning: 'O principal aprendizado foi que, para um público sofisticado, a autoridade do conteúdo precede a conversão. Ao investir pesado em inteligência de mercado e branding, construímos uma base de confiança sólida que tornou a mídia paga mais eficiente.'
     },
     {
         id: 'proj-2',
-        title: 'Reposionamento da "Folha Verde"',
-        client: 'E-commerce de Moda Sustentável',
-        challenge: 'A "Folha Verde" vendia roupas, mas queria vender um propósito. O desafio era educar o público sobre sustentabilidade sem parecer "eco-chato".',
-        solution: 'Deixamos de falar de tecido e começamos a contar a história por trás de cada peça. Uma estratégia de SEO focada em "como ter um guarda-roupa consciente" nos tornou a principal fonte sobre o assunto.',
-        result: 'Aumento de 150% no tráfego orgânico e, o mais importante, 80% de crescimento nas vendas com clientes que voltaram a comprar.',
-        services: [getService('seo'), getService('copy'), getService('social')],
+        title: 'Reposionamento da "Aethel"',
+        client: 'Marca de Alta-Costura',
+        challenge: 'A Aethel era vista como uma marca tradicional. O desafio era rejuvenescer sua imagem para atrair a nova geração de consumidores de luxo, sem alienar a base de clientes fiéis.',
+        solution: 'Fizemos uma imersão na Geração Z e criamos uma série de fashion films para o Instagram e TikTok, com uma estética moderna e trilha sonora de artistas em ascensão. O copywriting adotou um tom mais ousado e poético, e colaboramos com influenciadores digitais de nicho.',
+        result: 'Aumento de 300% no engajamento nas redes sociais entre o público de 18-25 anos, e um crescimento de 40% nas vendas online, provando que a nova audiência tinha poder de compra.',
+        services: [getService('social'), getService('video'), getService('copy')],
         image: images['portfolio-2'],
-        reasoning: 'Entendemos que conteúdo que educa vende mais a longo prazo. Conectar o SEO a uma estratégia de comunidade nas redes sociais criou um ciclo virtuoso: as pessoas vinham pelo Google e ficavam pela conversa.'
+        reasoning: 'Entendemos que a nova geração de luxo busca autenticidade e narrativa, não apenas o logotipo. Ao dar à marca uma voz culturalmente relevante e visualmente impactante, criamos desejo e tornamos a Aethel um objeto de conversa.'
     },
     {
         id: 'proj-3',
-        title: 'Expansão do "FlowTask"',
-        client: 'SaaS B2B de Produtividade',
-        challenge: 'O software era incrível, mas a demo era complexa e assustava os gestores. Precisávamos provar o valor antes mesmo da primeira reunião.',
-        solution: 'Produzimos vídeos de "antes e depois" com clientes reais, mostrando o caos se transformando em organização. Usamos esses vídeos em campanhas de copywriting no LinkedIn, mirando em "gerentes sobrecarregados".',
-        result: 'O custo por lead caiu pela metade. A taxa de agendamento de demos qualificadas aumentou em 30%, porque os leads já chegavam convencidos.',
-        services: [getService('video'), getService('copy'), getService('traffic')],
+        title: 'Expansão B2B da "Quantum"',
+        client: 'SaaS de Análise de Dados',
+        challenge: 'O software era poderoso, mas sua complexidade dificultava a venda para C-levels. Precisávamos simplificar a mensagem de valor e gerar leads qualificados.',
+        solution: 'Criamos uma série de webinars e whitepapers focados nos resultados de negócio, não nas funcionalidades técnicas. A campanha de mídia no LinkedIn foi direcionada a decisores com estudos de caso em vídeo, mostrando o ROI de forma clara e sucinta.',
+        result: 'Redução de 50% no ciclo de vendas. Aumento de 60% na geração de MQLs (Marketing Qualified Leads), com os vendedores reportando que os leads chegavam muito mais educados sobre a solução.',
+        services: [getService('seo'), getService('copy'), getService('video')],
         image: images['portfolio-3'],
-        reasoning: 'Um bom vídeo de caso de uso vale mais que mil palavras. Ao invés de explicar o "como", mostramos o "resultado". Isso simplificou a jornada de compra e otimizou todo o funil de vendas.'
+        reasoning: 'No B2B, a educação é a melhor forma de venda. Ao traduzir a complexidade técnica em valor de negócio tangível, aceleramos a jornada de compra e qualificamos melhor os leads, otimizando o tempo da equipe de vendas.'
     },
     {
         id: 'proj-4',
-        title: 'Criação de Comunidade "Aura"',
-        client: 'Marca de Cosméticos Naturais',
-        challenge: 'A "Aura" tinha produtos ótimos, mas um feed sem vida. O desafio era criar uma comunidade fiel, não apenas vender cremes.',
-        solution: 'Focamos 100% em conteúdo gerado pelo usuário e vídeos de bastidores. Lançamos a campanha #MeuMomentoAura e transformamos clientes em criadores de conteúdo.',
-        result: 'Crescimento de 300% no engajamento (comentários e salvamentos) e uma comunidade que defende a marca organicamente.',
+        title: 'Criação da Comunidade "Elara"',
+        client: 'Marca de Skincare de Luxo',
+        challenge: 'A Elara tinha produtos premium, mas carecia de uma comunidade engajada. O objetivo era criar um ecossistema exclusivo que gerasse lealdade e conteúdo autêntico.',
+        solution: 'Lançamos um programa de embaixadores com microinfluenciadores e clientes fiéis. A estratégia de conteúdo se concentrou em rituais de autocuidado, com vídeos ASMR e tutoriais sofisticados, criando uma atmosfera de clube exclusivo.',
+        result: 'Crescimento de 400% no conteúdo gerado pelo usuário (UGC) com a hashtag da marca. A taxa de recompra entre os membros da comunidade foi 2.5x maior que a de clientes normais.',
         services: [getService('social'), getService('video'), getService('branding')],
         image: images['portfolio-4'],
-        reasoning: 'As pessoas confiam em pessoas, não em marcas. Ao dar voz aos clientes e mostrar a humanidade por trás da empresa, criamos uma conexão emocional que nenhuma campanha paga conseguiria replicar na mesma intensidade.'
+        reasoning: 'O luxo moderno é sobre pertencimento. Ao criar um espaço onde os clientes se sentem vistos e valorizados, transformamos a compra de um produto em uma assinatura de um estilo de vida, gerando uma lealdade que transcende o preço.'
     }
 ];
 
 export const journeys: Journey[] = [
     {
         id: 'journey-1',
-        title: 'Jornada de Lançamento de Produto',
-        description: 'Do conceito à conversão, esta jornada integrada garante que seu novo produto chegue ao mercado com máximo impacto e tração imediata.',
+        title: 'Jornada de Lançamento e Tração',
+        description: 'Uma abordagem completa para lançar sua marca ou produto no mercado, garantindo impacto imediato e aquisição de clientes desde o primeiro dia.',
         steps: [
-            { service: getService('branding'), description: 'Construção da identidade e posicionamento da marca.' },
-            { service: getService('copy'), description: 'Criação da narrativa de vendas e mensagens-chave.' },
-            { service: getService('video'), description: 'Produção de vídeos de lançamento para gerar expectativa.' },
-            { service: getService('traffic'), description: 'Campanhas de pré-lançamento e lançamento para gerar leads e vendas.' },
+            { service: getService('branding'), description: 'Construção de uma identidade de marca sólida e posicionamento estratégico.' },
+            { service: getService('copy'), description: 'Desenvolvimento de uma narrativa de vendas poderosa e mensagens-chave.' },
+            { service: getService('traffic'), description: 'Campanhas de pré-lançamento e lançamento para gerar leads e vendas iniciais.' },
         ],
         project: projects.find(p => p.id === 'proj-1')!,
     },
     {
         id: 'journey-2',
-        title: 'Jornada de Autoridade Digital',
-        description: 'Transforme sua marca em uma referência no seu setor, atraindo clientes de forma orgânica e consistente a longo prazo.',
+        title: 'Jornada de Liderança de Mercado',
+        description: 'Estratégia desenhada para transformar sua marca em uma autoridade no setor, atraindo clientes de forma orgânica e sustentável a longo prazo.',
         steps: [
-            { service: getService('seo'), description: 'Otimização do site e pesquisa de palavras-chave estratégicas.' },
-            { service: getService('copy'), description: 'Criação de conteúdo de valor (blog, guias) que resolve os problemas do seu público.' },
-            { service: getService('social'), description: 'Distribuição do conteúdo e construção de uma comunidade engajada.' },
+            { service: getService('seo'), description: 'Otimização para os motores de busca e pesquisa de palavras-chave de alto valor.' },
+            { service: getService('copy'), description: 'Criação de conteúdo de valor (blog, whitepapers) que resolve problemas reais do seu público.' },
+            { service: getService('social'), description: 'Distribuição estratégica de conteúdo e construção de uma comunidade engajada.' },
         ],
         project: projects.find(p => p.id === 'proj-2')!,
     }
