@@ -1,30 +1,25 @@
+'use client';
+
+import { useState } from 'react';
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 const services = [
   {
     title: "Brand Strategy",
     description: "Defining your unique voice and market position to build a lasting brand identity.",
+    color: 'var(--accent-orange)'
   },
   {
     title: "Digital Marketing",
     description: "Creating impactful campaigns that convert and resonate with your target audience.",
+    color: 'var(--accent-pink)'
   },
   {
     title: "Content Creation",
     description: "Telling your story through compelling visuals, copy, and multimedia experiences.",
-  },
-  {
-    title: "Web Design",
-    description: "Building beautiful, high-performance digital experiences that are intuitive and engaging.",
-  },
-  {
-    title: "SEO & Analytics",
-    description: "Driving growth through data-driven insights and optimizing your online presence.",
-  },
-  {
-    title: "Social Media",
-    description: "Engaging your audience, building a community, and amplifying your brand message.",
+    color: 'var(--accent-blue)'
   },
 ];
 
@@ -33,97 +28,124 @@ const portfolio = [
     title: "Project Alpha",
     description: "A complete brand overhaul for a leading tech startup, resulting in a 200% increase in market recognition.",
     image: "https://picsum.photos/seed/project1/800/600",
-    imageHint: "modern branding"
+    imageHint: "modern branding",
+    color: 'var(--accent-orange)'
   },
   {
     title: "Project Beta",
     description: "A viral digital marketing campaign for a global fashion brand, reaching over 50 million unique users.",
     image: "https://picsum.photos/seed/project2/800/600",
-    imageHint: "fashion campaign"
+    imageHint: "fashion campaign",
+    color: 'var(--accent-pink)'
   },
   {
     title: "Project Gamma",
     description: "An award-winning website redesign for an e-commerce platform, boosting conversions by 40%.",
     image: "https://picsum.photos/seed/project3/800/600",
-    imageHint: "ecommerce design"
+    imageHint: "ecommerce design",
+    color: 'var(--accent-blue)'
   },
-  {
-    title: "Project Delta",
-    description: "A content strategy that positioned a B2B client as a thought leader, generating a 5x increase in qualified leads.",
-    image: "https://picsum.photos/seed/project4/800/600",
-    imageHint: "content strategy"
-  }
 ];
 
 export default function Home() {
+  const [activeSections, setActiveSections] = useState<Record<string, boolean>>({});
+
+  const toggleSection = (sectionId: string) => {
+    setActiveSections(prev => ({ ...prev, [sectionId]: !prev[sectionId] }));
+  };
+
   return (
-    <div className="w-full min-h-screen bg-white text-black">
+    <div className="w-full min-h-screen bg-background text-foreground transition-all duration-500">
       <div className="container mx-auto px-4 md:px-6">
         
         {/* Hero Section */}
-        <div className="pt-32 pb-16">
-          <div className="flex flex-col items-center justify-center space-y-4">
-            <Image
-              src="https://picsum.photos/seed/fragment1/1200/300"
-              alt="High-end product detail top"
-              width={1200}
-              height={300}
-              className="w-full h-auto object-contain"
-              data-ai-hint="luxury product"
-            />
-            <Image
-              src="https://picsum.photos/seed/fragment2/1200/300"
-              alt="High-end product detail middle"
-              width={1200}
-              height={300}
-              className="w-full h-auto object-contain"
-              data-ai-hint="sleek gadget"
-            />
-            <Image
-              src="https://picsum.photos/seed/fragment3/1200/300"
-              alt="High-end product detail bottom"
-              width={1200}
-              height={300}
-              className="w-full h-auto object-contain"
-              data-ai-hint="modern design"
-            />
+        <div
+          className={cn(
+            "py-32 transition-all duration-1000 ease-in-out cursor-pointer",
+            !activeSections['hero'] && "grayscale"
+          )}
+          onClick={() => toggleSection('hero')}
+        >
+          <div className="flex flex-col items-center justify-center space-y-2">
+             <h1 
+              className="text-6xl md:text-8xl font-serif text-center"
+              style={{
+                color: activeSections['hero'] ? 'var(--accent-orange)' : 'hsl(var(--foreground))',
+                transition: 'color 1s ease'
+              }}
+            >
+              Ideas & Innovation
+            </h1>
+            <p className="text-xl text-center text-muted-foreground">We are AKQA. A design and innovation company.</p>
           </div>
         </div>
 
         {/* Services Section */}
-        <div className="py-24">
-          <h2 className="text-4xl font-medium tracking-tight text-center mb-16">
+        <div
+          className={cn(
+            "py-24 transition-all duration-1000 ease-in-out cursor-pointer",
+            !activeSections['services'] && "grayscale"
+          )}
+          onClick={() => toggleSection('services')}
+        >
+          <h2 className="text-4xl font-serif tracking-tight text-center mb-16">
             Our Services
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             {services.map((service) => (
-              <div key={service.title} className="bg-white p-6 text-center">
-                <h3 className="text-xl font-medium mb-3">{service.title}</h3>
-                <p className="text-base text-gray-600">{service.description}</p>
+              <div 
+                key={service.title} 
+                className="bg-card p-8 text-center border border-border/20 rounded-lg"
+                style={{ 
+                  borderColor: activeSections['services'] ? service.color : 'hsl(var(--border))',
+                  boxShadow: activeSections['services'] ? `0 0 20px ${service.color}33` : 'none',
+                  transition: 'border-color 1s ease, box-shadow 1s ease'
+                }}
+              >
+                <h3 className="text-2xl font-serif mb-3"
+                 style={{ 
+                    color: activeSections['services'] ? service.color : 'hsl(var(--foreground))',
+                    transition: 'color 1s ease'
+                  }}
+                >{service.title}</h3>
+                <p className="text-base text-muted-foreground">{service.description}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* Portfolio Section */}
-        <div className="py-24">
-           <h2 className="text-4xl font-medium tracking-tight text-center mb-16">
+        <div
+          className={cn(
+            "py-24 transition-all duration-1000 ease-in-out cursor-pointer",
+            !activeSections['portfolio'] && "grayscale"
+          )}
+          onClick={() => toggleSection('portfolio')}
+        >
+           <h2 className="text-4xl font-serif tracking-tight text-center mb-16">
             Our Work
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
             {portfolio.map((item) => (
               <div key={item.title}>
-                 <Image
-                  src={item.image}
-                  alt={item.title}
-                  width={800}
-                  height={600}
-                  className="w-full h-auto object-cover mb-6"
-                  data-ai-hint={item.imageHint}
-                />
-                <h3 className="text-2xl font-medium mb-2">{item.title}</h3>
-                <p className="text-base text-gray-600 mb-4">{item.description}</p>
-                <Button variant="link" className="text-black px-0">View Case Study</Button>
+                 <div className="overflow-hidden rounded-lg mb-6"
+                    style={{
+                      boxShadow: activeSections['portfolio'] ? `0 0 30px ${item.color}40` : 'none',
+                      transition: 'box-shadow 1s ease'
+                    }}
+                 >
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      width={800}
+                      height={600}
+                      className="w-full h-auto object-cover"
+                      data-ai-hint={item.imageHint}
+                    />
+                 </div>
+                <h3 className="text-2xl font-serif mb-2">{item.title}</h3>
+                <p className="text-base text-muted-foreground mb-4">{item.description}</p>
+                <Button variant="link" className="text-primary px-0">View Case Study</Button>
               </div>
             ))}
           </div>
