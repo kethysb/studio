@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from "next/image";
 import Link from 'next/link';
 import { Button } from "@/components/ui/button";
@@ -115,18 +115,18 @@ const ArrowConnector = ({ className }: { className?: string }) => (
 )
 
 export default function Home() {
-  const [activeSections, setActiveSections] = useState<Record<string, boolean>>({});
-
-  const toggleSection = (sectionId: string) => {
-    setActiveSections(prev => ({ ...prev, [sectionId]: !prev[sectionId] }));
-  };
+  const [isColorActive, setIsColorActive] = useState(false);
 
   const mainPortfolio = portfolio.slice(0, 3);
   const secondaryPortfolio = portfolio.slice(3);
 
 
   return (
-    <div className="w-full min-h-screen bg-background text-foreground">
+    <div 
+      className="w-full min-h-screen bg-background text-foreground"
+      onMouseMove={() => setIsColorActive(true)}
+      onMouseLeave={() => setIsColorActive(false)}
+    >
       
       {/* Hero Section */}
       <div id="home" className="relative h-screen w-full overflow-hidden">
@@ -136,7 +136,7 @@ export default function Home() {
           muted
           playsInline
           className="absolute top-0 left-0 w-full h-full object-cover z-0"
-          poster="https://images.pexels.com/photos/853877/pexels-photo-853877.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+          poster="https://images.pexels.com/photos/194094/pexels-photo-194094.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
         >
           <source src="https://videos.pexels.com/video-files/853874/853874-hd_1920_1080_25fps.mp4" type="video/mp4" />
           Your browser does not support the video tag.
@@ -155,15 +155,14 @@ export default function Home() {
         </div>
       </div>
       
-      <div className="container mx-auto px-4 md:px-6">
+      <div className={cn("container mx-auto px-4 md:px-6 transition-all duration-1000 ease-in-out", !isColorActive && "grayscale")}>
         
         {/* Portfolio Section */}
         <div
           id="portfolio"
           className="py-24 md:py-32"
-          onClick={() => toggleSection('home')}
         >
-          <div className={cn("transition-all duration-1000 ease-in-out", !activeSections['home'] && "grayscale")}>
+          <div>
             <div className="text-center mb-24">
                 <h2 className="text-4xl font-serif tracking-tight">Our Work</h2>
                 <p className="text-muted-foreground mt-2">Transforming ideas into market-leading results.</p>
@@ -174,7 +173,7 @@ export default function Home() {
                 <div key={item.title} className="flex flex-col">
                    <div className="overflow-hidden rounded-lg mb-6 transition-all duration-1000"
                       style={{
-                        boxShadow: activeSections['home'] ? `0 0 30px ${item.color}40` : 'none',
+                        boxShadow: isColorActive ? `0 0 30px ${item.color}40` : 'none',
                       }}
                    >
                       <Image
@@ -189,7 +188,7 @@ export default function Home() {
                   <h3 className="text-2xl font-serif mb-2">{item.title}</h3>
                   <p className="text-base text-muted-foreground mb-4">{item.description}</p>
 
-                  <Button variant="link" className="px-0 mt-auto" style={{color: activeSections['home'] ? item.color : 'hsl(var(--primary))'}}>
+                  <Button variant="link" className="px-0 mt-auto" style={{color: isColorActive ? item.color : 'hsl(var(--primary))'}}>
                     View Case Study <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </div>
@@ -201,7 +200,7 @@ export default function Home() {
                         <div key={item.title} className="flex flex-col">
                             <div className="overflow-hidden rounded-lg mb-6 transition-all duration-1000"
                                 style={{
-                                boxShadow: activeSections['home'] ? `0 0 30px ${item.color}40` : 'none',
+                                boxShadow: isColorActive ? `0 0 30px ${item.color}40` : 'none',
                                 }}
                             >
                                 <Image
@@ -215,7 +214,7 @@ export default function Home() {
                             </div>
                             <h3 className="text-2xl font-serif mb-2">{item.title}</h3>
                             <p className="text-base text-muted-foreground mb-4">{item.description}</p>
-                            <Button variant="link" className="px-0 mt-auto" style={{color: activeSections['home'] ? item.color : 'hsl(var(--primary))'}}>
+                            <Button variant="link" className="px-0 mt-auto" style={{color: isColorActive ? item.color : 'hsl(var(--primary))'}}>
                                 View Case Study <ArrowRight className="w-4 h-4 ml-2" />
                             </Button>
                         </div>
@@ -229,7 +228,7 @@ export default function Home() {
                     <div key={item.title} className="flex flex-col">
                     <div className="overflow-hidden rounded-lg mb-6 transition-all duration-1000"
                         style={{
-                        boxShadow: activeSections['home'] ? `0 0 30px ${item.color}40` : 'none',
+                        boxShadow: isColorActive ? `0 0 30px ${item.color}40` : 'none',
                         }}
                     >
                         <Image
@@ -243,7 +242,7 @@ export default function Home() {
                     </div>
                     <h3 className="text-2xl font-serif mb-2">{item.title}</h3>
                     <p className="text-base text-muted-foreground mb-4">{item.description}</p>
-                    <Button variant="link" className="px-0 mt-auto" style={{color: activeSections['home'] ? item.color : 'hsl(var(--primary))'}}>
+                    <Button variant="link" className="px-0 mt-auto" style={{color: isColorActive ? item.color : 'hsl(var(--primary))'}}>
                         View Case Study <ArrowRight className="w-4 h-4 ml-2" />
                     </Button>
                     </div>
@@ -257,10 +256,9 @@ export default function Home() {
         <div
           id="differentiators"
           className="py-24"
-          onClick={() => toggleSection('differentiators')}
         >
           <h2 className="text-4xl font-serif tracking-tight text-center mb-16">Our Differentiators</h2>
-          <div className={cn("grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-700 ease-in-out", !activeSections['differentiators'] && "grayscale")}>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {differentiators.map((item) => (
               <div 
                 key={item.title} 
@@ -268,15 +266,15 @@ export default function Home() {
                   "p-8 text-center border border-border/20 rounded-lg transition-all duration-700 ease-in-out cursor-pointer"
                 )}
                 style={{ 
-                  borderColor: activeSections['differentiators'] ? 'var(--accent-blue)' : 'hsl(var(--border))',
-                  boxShadow: activeSections['differentiators'] ? `0 0 20px var(--accent-blue-33)` : 'none',
+                  borderColor: isColorActive ? 'var(--accent-blue)' : 'hsl(var(--border))',
+                  boxShadow: isColorActive ? `0 0 20px var(--accent-blue-33)` : 'none',
                 }}
               >
                 <item.icon className="w-10 h-10 mx-auto mb-4 transition-colors duration-1000" 
-                  style={{ color: activeSections['differentiators'] ? 'var(--accent-blue)' : 'hsl(var(--foreground))' }}
+                  style={{ color: isColorActive ? 'var(--accent-blue)' : 'hsl(var(--foreground))' }}
                 />
                 <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
-                  style={{ color: activeSections['differentiators'] ? 'var(--accent-blue)' : 'hsl(var(--foreground))' }}
+                  style={{ color: isColorActive ? 'var(--accent-blue)' : 'hsl(var(--foreground))' }}
                 >{item.title}</h3>
                 <p className="text-base text-muted-foreground">{item.description}</p>
               </div>
@@ -285,10 +283,10 @@ export default function Home() {
         </div>
 
         {/* Process Section */}
-        <div id="process" className="py-24" onClick={() => toggleSection('process')}>
-          <div className={cn("transition-all duration-1000 ease-in-out", !activeSections['process'] && "grayscale")}>
+        <div id="process" className="py-24">
+          <div>
             <h2 className="text-4xl font-serif tracking-tight text-center mb-16"
-              style={{ color: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--foreground))' }}
+              style={{ color: isColorActive ? 'var(--accent-pink)' : 'hsl(var(--foreground))' }}
             >
               Como Funciona o Processo Aurora Performance
             </h2>
@@ -297,10 +295,10 @@ export default function Home() {
                 
                 {/* Step 1: Challenge */}
                 <Card className="bg-card/50 border-border/20 text-center relative"
-                  style={{borderColor: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--border))'}}
+                  style={{borderColor: isColorActive ? 'var(--accent-pink)' : 'hsl(var(--border))'}}
                 >
                   <CardContent className="p-6">
-                    <ChallengeIcon className="w-12 h-12 mx-auto mb-4" style={{color: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--foreground))'}}/>
+                    <ChallengeIcon className="w-12 h-12 mx-auto mb-4" style={{color: isColorActive ? 'var(--accent-pink)' : 'hsl(var(--foreground))'}}/>
                     <h3 className="text-xl font-serif">O Desafio do Cliente</h3>
                     <p className="text-muted-foreground text-sm mt-2">Tudo começa com uma necessidade: aumentar vendas, lançar um produto, ou construir uma marca forte.</p>
                   </CardContent>
@@ -309,10 +307,10 @@ export default function Home() {
 
                 {/* Step 2: Diagnosis */}
                 <Card className="bg-card/50 border-border/20 text-center relative"
-                 style={{borderColor: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--border))'}}
+                 style={{borderColor: isColorActive ? 'var(--accent-pink)' : 'hsl(var(--border))'}}
                 >
                   <CardContent className="p-6">
-                    <DiagnosisIcon className="w-12 h-12 mx-auto mb-4" style={{color: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--foreground))'}}/>
+                    <DiagnosisIcon className="w-12 h-12 mx-auto mb-4" style={{color: isColorActive ? 'var(--accent-pink)' : 'hsl(var(--foreground))'}}/>
                     <h3 className="text-xl font-serif">Diagnóstico</h3>
                     <p className="text-muted-foreground text-sm mt-2">Analisamos o mercado, o público e a concorrência para entender o cenário completo.</p>
                   </CardContent>
@@ -321,10 +319,10 @@ export default function Home() {
 
                 {/* Step 3: Strategy */}
                 <Card className="bg-card/50 border-border/20 text-center relative"
-                 style={{borderColor: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--border))'}}
+                 style={{borderColor: isColorActive ? 'var(--accent-pink)' : 'hsl(var(--border))'}}
                 >
                   <CardContent className="p-6">
-                    <StrategyIcon className="w-12 h-12 mx-auto mb-4" style={{color: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--foreground))'}}/>
+                    <StrategyIcon className="w-12 h-12 mx-auto mb-4" style={{color: isColorActive ? 'var(--accent-pink)' : 'hsl(var(--foreground))'}}/>
                     <h3 className="text-xl font-serif">Estratégia Personalizada</h3>
                     <p className="text-muted-foreground text-sm mt-2">Criamos uma jornada única, conectando serviços como Branding, Copy e Tráfego para atingir o objetivo.</p>
                   </CardContent>
@@ -333,10 +331,10 @@ export default function Home() {
                 
                 {/* Step 4: Execution */}
                 <Card className="bg-card/50 border-border/20 text-center relative"
-                 style={{borderColor: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--border))'}}
+                 style={{borderColor: isColorActive ? 'var(--accent-pink)' : 'hsl(var(--border))'}}
                 >
                   <CardContent className="p-6">
-                    <ExecutionIcon className="w-12 h-12 mx-auto mb-4" style={{color: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--foreground))'}}/>
+                    <ExecutionIcon className="w-12 h-12 mx-auto mb-4" style={{color: isColorActive ? 'var(--accent-pink)' : 'hsl(var(--foreground))'}}/>
                     <h3 className="text-xl font-serif">Execução Integrada</h3>
                     <p className="text-muted-foreground text-sm mt-2">Nossa equipe executa o plano com excelência, do vídeo à automação, garantindo coesão e impacto.</p>
                   </CardContent>
@@ -345,10 +343,10 @@ export default function Home() {
 
                 {/* Step 5: Result */}
                 <Card className="bg-card/50 border-border/20 text-center"
-                 style={{borderColor: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--border))'}}
+                 style={{borderColor: isColorActive ? 'var(--accent-pink)' : 'hsl(var(--border))'}}
                 >
                   <CardContent className="p-6">
-                    <ResultIcon className="w-12 h-12 mx-auto mb-4" style={{color: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--foreground))'}}/>
+                    <ResultIcon className="w-12 h-12 mx-auto mb-4" style={{color: isColorActive ? 'var(--accent-pink)' : 'hsl(var(--foreground))'}}/>
                     <h3 className="text-xl font-serif">Resultados e Performance</h3>
                     <div className="flex flex-col items-center gap-2 mt-2">
                         <Avatar>
@@ -369,9 +367,8 @@ export default function Home() {
         <div
           id="services"
           className="py-24"
-          onClick={() => toggleSection('services')}
         >
-          <div className={cn("transition-all duration-1000 ease-in-out", !activeSections['services'] && "grayscale")}>
+          <div>
             <div className="text-center mb-16">
               <h2 className="text-4xl font-serif tracking-tight">Our Services</h2>
               <p className="text-muted-foreground mt-2">Explore our services individually or ask us how they can be combined into a custom journey for your brand.</p>
@@ -389,13 +386,13 @@ export default function Home() {
                       <div 
                         className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000 cursor-pointer h-full"
                         style={{ 
-                          borderColor: activeSections['services'] ? service.color : 'hsl(var(--border))',
-                          boxShadow: activeSections['services'] ? `0 0 20px ${service.color}33` : 'none',
+                          borderColor: isColorActive ? service.color : 'hsl(var(--border))',
+                          boxShadow: isColorActive ? `0 0 20px ${service.color}33` : 'none',
                         }}
                       >
                         <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
                          style={{ 
-                            color: activeSections['services'] ? service.color : 'hsl(var(--foreground))',
+                            color: isColorActive ? service.color : 'hsl(var(--foreground))',
                           }}
                         >{service.title}</h3>
                         <p className="text-base text-muted-foreground">{service.description}</p>
@@ -411,13 +408,13 @@ export default function Home() {
                       <div 
                         className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000 cursor-pointer h-full"
                         style={{ 
-                          borderColor: activeSections['services'] ? service.color : 'hsl(var(--border))',
-                          boxShadow: activeSections['services'] ? `0 0 20px ${service.color}33` : 'none',
+                          borderColor: isColorActive ? service.color : 'hsl(var(--border))',
+                          boxShadow: isColorActive ? `0 0 20px ${service.color}33` : 'none',
                         }}
                       >
                         <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
                          style={{ 
-                            color: activeSections['services'] ? service.color : 'hsl(var(--foreground))',
+                            color: isColorActive ? service.color : 'hsl(var(--foreground))',
                           }}
                         >{service.title}</h3>
                         <p className="text-base text-muted-foreground">{service.description}</p>
@@ -433,13 +430,13 @@ export default function Home() {
                         <div 
                           className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000 cursor-pointer h-full"
                           style={{ 
-                            borderColor: activeSections['services'] ? service.color : 'hsl(var(--border))',
-                            boxShadow: activeSections['services'] ? `0 0 20px ${service.color}33` : 'none',
+                            borderColor: isColorActive ? service.color : 'hsl(var(--border))',
+                            boxShadow: isColorActive ? `0 0 20px ${service.color}33` : 'none',
                           }}
                         >
                           <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
                            style={{ 
-                              color: activeSections['services'] ? service.color : 'hsl(var(--foreground))',
+                              color: isColorActive ? service.color : 'hsl(var(--foreground))',
                             }}
                           >{service.title}</h3>
                           <p className="text-base text-muted-foreground">{service.description}</p>
