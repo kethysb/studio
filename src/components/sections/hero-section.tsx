@@ -15,7 +15,7 @@ export function HeroSection() {
             src={heroImage.imageUrl}
             alt="Escritório moderno e sofisticado"
             fill
-            className="object-cover animate-fade-in"
+            className="object-cover animate-float"
             priority
             data-ai-hint={heroImage.imageHint}
           />
