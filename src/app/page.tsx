@@ -7,6 +7,15 @@ import { cn } from "@/lib/utils";
 import { ArrowRight, BrainCircuit, Handshake, Target, TrendingUp, VenetianMask } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
+} from "@/components/ui/dialog"
 
 const portfolio = [
   {
@@ -366,63 +375,120 @@ export default function Home() {
               <TabsContent value="design">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
                   {servicesByCat.design.map((service) => (
-                    <div 
-                      key={service.title} 
-                      className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000"
-                      style={{ 
-                        borderColor: activeSections['services'] ? service.color : 'hsl(var(--border))',
-                        boxShadow: activeSections['services'] ? `0 0 20px ${service.color}33` : 'none',
-                      }}
-                    >
-                      <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
-                       style={{ 
-                          color: activeSections['services'] ? service.color : 'hsl(var(--foreground))',
-                        }}
-                      >{service.title}</h3>
-                      <p className="text-base text-muted-foreground">{service.description}</p>
-                    </div>
+                    <Dialog key={service.title}>
+                      <DialogTrigger asChild>
+                        <div 
+                          className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000 cursor-pointer"
+                          style={{ 
+                            borderColor: activeSections['services'] ? service.color : 'hsl(var(--border))',
+                            boxShadow: activeSections['services'] ? `0 0 20px ${service.color}33` : 'none',
+                          }}
+                        >
+                          <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
+                           style={{ 
+                              color: activeSections['services'] ? service.color : 'hsl(var(--foreground))',
+                            }}
+                          >{service.title}</h3>
+                          <p className="text-base text-muted-foreground">{service.description}</p>
+                        </div>
+                      </DialogTrigger>
+                      <DialogContent className="sm:max-w-[425px]">
+                        <DialogHeader>
+                          <DialogTitle style={{color: service.color}}>{service.title}</DialogTitle>
+                          <DialogDescription>
+                            {service.description}
+                          </DialogDescription>
+                        </DialogHeader>
+                        <div className="grid gap-4 py-4">
+                          <p className='text-sm text-muted-foreground'>
+                            Here we would explain in more detail what this service entails and how it can help the client's business. We can also add more images or examples of past work.
+                          </p>
+                        </div>
+                        <DialogFooter>
+                          <Button type="submit">Contact Us</Button>
+                        </DialogFooter>
+                      </DialogContent>
+                    </Dialog>
                   ))}
                 </div>
               </TabsContent>
               <TabsContent value="content">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
                   {servicesByCat.content.map((service) => (
-                      <div 
-                        key={service.title} 
-                        className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000"
-                        style={{ 
-                          borderColor: activeSections['services'] ? service.color : 'hsl(var(--border))',
-                          boxShadow: activeSections['services'] ? `0 0 20px ${service.color}33` : 'none',
-                        }}
-                      >
-                        <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
-                         style={{ 
-                            color: activeSections['services'] ? service.color : 'hsl(var(--foreground))',
+                     <Dialog key={service.title}>
+                      <DialogTrigger asChild>
+                        <div 
+                          className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000 cursor-pointer"
+                          style={{ 
+                            borderColor: activeSections['services'] ? service.color : 'hsl(var(--border))',
+                            boxShadow: activeSections['services'] ? `0 0 20px ${service.color}33` : 'none',
                           }}
-                        >{service.title}</h3>
-                        <p className="text-base text-muted-foreground">{service.description}</p>
-                      </div>
+                        >
+                          <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
+                           style={{ 
+                              color: activeSections['services'] ? service.color : 'hsl(var(--foreground))',
+                            }}
+                          >{service.title}</h3>
+                          <p className="text-base text-muted-foreground">{service.description}</p>
+                        </div>
+                      </DialogTrigger>
+                      <DialogContent className="sm:max-w-[425px]">
+                        <DialogHeader>
+                          <DialogTitle style={{color: service.color}}>{service.title}</DialogTitle>
+                          <DialogDescription>
+                            {service.description}
+                          </DialogDescription>
+                        </DialogHeader>
+                        <div className="grid gap-4 py-4">
+                           <p className='text-sm text-muted-foreground'>
+                            Here we would explain in more detail what this service entails and how it can help the client's business. We can also add more images or examples of past work.
+                          </p>
+                        </div>
+                        <DialogFooter>
+                          <Button type="submit">Contact Us</Button>
+                        </DialogFooter>
+                      </DialogContent>
+                    </Dialog>
                     ))}
                   </div>
               </TabsContent>
               <TabsContent value="strategy">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
                     {servicesByCat.strategy.map((service) => (
-                      <div 
-                        key={service.title} 
-                        className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000"
-                        style={{ 
-                          borderColor: activeSections['services'] ? service.color : 'hsl(var(--border))',
-                          boxShadow: activeSections['services'] ? `0 0 20px ${service.color}33` : 'none',
-                        }}
-                      >
-                        <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
-                         style={{ 
-                            color: activeSections['services'] ? service.color : 'hsl(var(--foreground))',
-                          }}
-                        >{service.title}</h3>
-                        <p className="text-base text-muted-foreground">{service.description}</p>
-                      </div>
+                      <Dialog key={service.title}>
+                        <DialogTrigger asChild>
+                          <div 
+                            className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000 cursor-pointer"
+                            style={{ 
+                              borderColor: activeSections['services'] ? service.color : 'hsl(var(--border))',
+                              boxShadow: activeSections['services'] ? `0 0 20px ${service.color}33` : 'none',
+                            }}
+                          >
+                            <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
+                             style={{ 
+                                color: activeSections['services'] ? service.color : 'hsl(var(--foreground))',
+                              }}
+                            >{service.title}</h3>
+                            <p className="text-base text-muted-foreground">{service.description}</p>
+                          </div>
+                        </DialogTrigger>
+                        <DialogContent className="sm:max-w-[425px]">
+                          <DialogHeader>
+                            <DialogTitle style={{color: service.color}}>{service.title}</DialogTitle>
+                            <DialogDescription>
+                              {service.description}
+                            </DialogDescription>
+                          </DialogHeader>
+                          <div className="grid gap-4 py-4">
+                             <p className='text-sm text-muted-foreground'>
+                              Here we would explain in more detail what this service entails and how it can help the client's business. We can also add more images or examples of past work.
+                            </p>
+                          </div>
+                          <DialogFooter>
+                            <Button type="submit">Contact Us</Button>
+                          </DialogFooter>
+                        </DialogContent>
+                      </Dialog>
                     ))}
                   </div>
               </TabsContent>
