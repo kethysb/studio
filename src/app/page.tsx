@@ -76,61 +76,64 @@ export default function Home() {
     <div className="w-full min-h-screen bg-background text-foreground">
       <div className="container mx-auto px-4 md:px-6">
         
-        {/* Hero Section */}
+        {/* Combined Hero & Portfolio Section */}
         <div
-          className="py-32"
-          onClick={() => toggleSection('hero')}
+          id="home"
+          className="py-24 md:py-32"
+          onClick={() => toggleSection('home')}
         >
-          <div className={cn("flex flex-col items-center justify-center space-y-2 transition-all duration-1000 ease-in-out", !activeSections['hero'] && "grayscale")}>
-             <h1 
-              className={cn(
-                "text-6xl md:text-8xl font-serif text-center transition-colors duration-1000"
-                )}
-              style={{
-                color: activeSections['hero'] ? 'var(--accent-orange)' : 'hsl(var(--foreground))',
-              }}
-            >
-              Aurora Performance
-            </h1>
-            <p className="text-xl text-center text-muted-foreground">Ideas, Innovation & Performance.</p>
-          </div>
-        </div>
+          <div className={cn("transition-all duration-1000 ease-in-out", !activeSections['home'] && "grayscale")}>
+            <div className="text-center mb-24">
+              <h1 
+                className={cn(
+                  "text-6xl md:text-8xl font-serif text-center transition-colors duration-1000"
+                  )}
+                style={{
+                  color: activeSections['home'] ? 'var(--accent-orange)' : 'hsl(var(--foreground))',
+                }}
+              >
+                Aurora Performance
+              </h1>
+              <p className="text-xl text-center text-muted-foreground">Ideas, Innovation & Performance.</p>
+            </div>
 
-        {/* Portfolio Section */}
-        <div
-          className="py-24"
-          onClick={() => toggleSection('portfolio')}
-        >
-          <div className={cn("grid grid-cols-1 md:grid-cols-2 gap-16 transition-all duration-1000 ease-in-out", !activeSections['portfolio'] && "grayscale")}>
-            {portfolio.map((item) => (
-              <div key={item.title}>
-                 <div className="overflow-hidden rounded-lg mb-6 transition-all duration-1000"
-                    style={{
-                      boxShadow: activeSections['portfolio'] ? `0 0 30px ${item.color}40` : 'none',
-                    }}
-                 >
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      width={800}
-                      height={600}
-                      className="w-full h-auto object-cover"
-                      data-ai-hint={item.imageHint}
-                    />
-                 </div>
-                <h3 className="text-2xl font-serif mb-2">{item.title}</h3>
-                <p className="text-base text-muted-foreground mb-4">{item.description}</p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {portfolio.map((item, index) => (
+                <div key={item.title} className={cn(
+                  "flex flex-col",
+                  index === 0 ? "md:col-span-1" : "",
+                  index === 1 ? "md:col-span-1" : "",
+                  index === 2 ? "md:col-span-1" : ""
+                )}>
+                   <div className="overflow-hidden rounded-lg mb-6 transition-all duration-1000"
+                      style={{
+                        boxShadow: activeSections['home'] ? `0 0 30px ${item.color}40` : 'none',
+                      }}
+                   >
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        width={800}
+                        height={600}
+                        className="w-full h-auto object-cover"
+                        data-ai-hint={item.imageHint}
+                      />
+                   </div>
+                  <h3 className="text-2xl font-serif mb-2">{item.title}</h3>
+                  <p className="text-base text-muted-foreground mb-4">{item.description}</p>
 
-                <Button variant="link" className="px-0" style={{color: activeSections['portfolio'] ? item.color : 'hsl(var(--primary))'}}>
-                  View Case Study <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
-              </div>
-            ))}
+                  <Button variant="link" className="px-0 mt-auto" style={{color: activeSections['home'] ? item.color : 'hsl(var(--primary))'}}>
+                    View Case Study <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
         {/* Differentiators Section */}
         <div
+          id="differentiators"
           className="py-24"
           onClick={() => toggleSection('differentiators')}
         >
@@ -158,6 +161,7 @@ export default function Home() {
 
         {/* Process Section */}
         <div
+          id="process"
           className="py-24"
           onClick={() => toggleSection('process')}
         >
@@ -187,6 +191,7 @@ export default function Home() {
 
         {/* Services Section */}
         <div
+          id="services"
           className="py-24"
           onClick={() => toggleSection('services')}
         >
