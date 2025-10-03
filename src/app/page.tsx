@@ -4,7 +4,8 @@ import { useState } from 'react';
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, BrainCircuit, Handshake, Target, TrendingUp, VenetianMask } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
 
 const portfolio = [
   {
@@ -52,19 +53,12 @@ const portfolio = [
 ];
 
 const differentiators = [
-  { title: "Neuroscience", description: "We apply principles of cognitive science to create truly persuasive and memorable brand experiences." },
-  { title: "Integrated Solutions", description: "Our strategies are holistic, combining various services to create a cohesive and powerful impact." },
-  { title: "Tangible Results", description: "We are obsessed with performance, tracking every metric to ensure our work delivers real business value." },
-  { title: "Client Focus", description: "We build deep partnerships, embedding ourselves in your team to understand your real needs and challenges." },
-  { title: "Advanced Technology", description: "Leveraging cutting-edge tech and AI to uncover insights and optimize every facet of our campaigns." },
-  { title: "Radical Transparency", description: "You see what we see. We provide complete access to our process, data, and results at all times." },
-];
-
-const processSteps = [
-  { title: "Discovery", description: "We start by understanding your brand, goals, and audience to build a solid foundation." },
-  { title: "Strategy", description: "Next, we craft a bespoke strategy, outlining the roadmap to achieve your objectives." },
-  { title: "Execution", description: "This is where the magic happens. We bring the strategy to life with creative execution." },
-  { title: "Optimization", description: "We continuously analyze performance and optimize our approach to maximize results." },
+  { icon: BrainCircuit, title: "Neuroscience", description: "We apply principles of cognitive science to create truly persuasive and memorable brand experiences." },
+  { icon: Target, title: "Tangible Results", description: "We are obsessed with performance, tracking every metric to ensure our work delivers real business value." },
+  { icon: Handshake, title: "Client Focus", description: "We build deep partnerships, embedding ourselves in your team to understand your real needs and challenges." },
+  { icon: TrendingUp, title: "Advanced Technology", description: "Leveraging cutting-edge tech and AI to uncover insights and optimize every facet of our campaigns." },
+  { icon: VenetianMask, title: "Radical Transparency", description: "You see what we see. We provide complete access to our process, data, and results at all times." },
+  { icon: BrainCircuit, title: "Integrated Solutions", description: "Our strategies are holistic, combining various services to create a cohesive and powerful impact." },
 ];
 
 const services = [
@@ -85,6 +79,52 @@ const services = [
   },
 ];
 
+const ChallengeIcon = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+    <line x1="12" y1="17" x2="12.01" y2="17"/>
+  </svg>
+);
+
+const DiagnosisIcon = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4 18.35a.7.7 0 0 1-1.05-.625 8 8 0 0 1 16.003-1.65.7.7 0 0 1-1.05.625l-2.43-1.04a4 4 0 0 0-4.956 0l-2.43 1.04z"/>
+    <path d="M10 12c-3 0-5.5 1.84-5.5 4V18"/>
+    <path d="M14 12c3 0 5.5 1.84 5.5 4v2"/>
+    <path d="M8 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>
+    <path d="M16 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>
+  </svg>
+);
+
+const StrategyIcon = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M10 20.565c-2.32-.42-4.14-2.24-4.56-4.565A6.002 6.002 0 0 1 12 10a6 6 0 0 1 6 6c0 2.32-.42 4.14-4.565 4.56A6.002 6.002 0 0 1 10 20.565z"/>
+    <path d="M10 10.565A6.002 6.002 0 0 1 4 10a6 6 0 0 1 6-6c2.32 0 4.14.42 4.565 4.56A6.002 6.002 0 0 1 10 10.565z"/>
+    <path d="M14 10.565A6.002 6.002 0 0 1 20 10a6 6 0 0 1-6 6c-2.32 0-4.14-.42-4.565-4.56A6.002 6.002 0 0 1 14 10.565z"/>
+  </svg>
+);
+
+const ExecutionIcon = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+    <polyline points="14 2 14 8 20 8"/>
+    <path d="m10 14-2 2 2 2"/>
+    <path d="m14 18 2-2-2-2"/>
+  </svg>
+);
+
+const ResultIcon = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+  </svg>
+);
+
+const ArrowConnector = ({ className }: { className?: string }) => (
+  <svg className={cn("absolute z-0 text-border", className)} width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 2 C 50 2, 50 98, 98 98" stroke="currentColor" strokeWidth="2" strokeDasharray="4 4" />
+  </svg>
+)
 
 export default function Home() {
   const [activeSections, setActiveSections] = useState<Record<string, boolean>>({});
@@ -162,13 +202,16 @@ export default function Home() {
               <div 
                 key={item.title} 
                 className={cn(
-                  "p-8 text-left border border-border/20 rounded-lg transition-all duration-700 ease-in-out cursor-pointer"
+                  "p-8 text-center border border-border/20 rounded-lg transition-all duration-700 ease-in-out cursor-pointer"
                 )}
                 style={{ 
                   borderColor: activeSections['differentiators'] ? 'var(--accent-blue)' : 'hsl(var(--border))',
                   boxShadow: activeSections['differentiators'] ? `0 0 20px var(--accent-blue-33)` : 'none',
                 }}
               >
+                <item.icon className="w-10 h-10 mx-auto mb-4 transition-colors duration-1000" 
+                  style={{ color: activeSections['differentiators'] ? 'var(--accent-blue)' : 'hsl(var(--foreground))' }}
+                />
                 <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
                   style={{ color: activeSections['differentiators'] ? 'var(--accent-blue)' : 'hsl(var(--foreground))' }}
                 >{item.title}</h3>
@@ -179,33 +222,76 @@ export default function Home() {
         </div>
 
         {/* Process Section */}
-        <div
-          id="process"
-          className="py-24"
-          onClick={() => toggleSection('process')}
-        >
-          <h2 className="text-4xl font-serif tracking-tight text-center mb-16">Our Process</h2>
-          <div className={cn("relative grid grid-cols-1 md:grid-cols-4 gap-8 transition-all duration-1000 ease-in-out", !activeSections['process'] && "grayscale")}>
-            <div className="absolute top-1/2 left-0 w-full h-px bg-border -translate-y-1/2 hidden md:block" />
-            {processSteps.map((step, index) => (
-              <div key={step.title} className="relative flex items-start md:flex-col md:items-center text-left md:text-center">
-                <div className="absolute top-0 left-3 md:top-1/2 md:left-0 md:-translate-y-1/2 w-px md:w-full h-full md:h-px bg-border md:hidden" />
-                <div 
-                  className="flex-shrink-0 w-6 h-6 rounded-full bg-background border-2 flex items-center justify-center mr-6 md:mr-0 md:mb-6 z-10 transition-colors duration-1000"
+        <div id="process" className="py-24" onClick={() => toggleSection('process')}>
+          <div className={cn("transition-all duration-1000 ease-in-out", !activeSections['process'] && "grayscale")}>
+            <h2 className="text-4xl font-serif tracking-tight text-center mb-16"
+              style={{ color: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--foreground))' }}
+            >
+              Como Funciona o Processo Aurora Performance
+            </h2>
+            <div className="relative">
+              <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+                
+                {/* Step 1: Challenge */}
+                <Card className="bg-card/50 border-border/20 text-center relative"
                   style={{borderColor: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--border))'}}
                 >
-                   <div 
-                    className="w-2 h-2 rounded-full transition-colors duration-1000"
-                    style={{backgroundColor: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--border))'}}
-                   />
-                </div>
-                <div>
-                  <h3 className="text-xl font-serif mb-2">{step.title}</h3>
-                  <p className="text-muted-foreground">{step.description}</p>
+                  <CardContent className="p-6">
+                    <ChallengeIcon className="w-12 h-12 mx-auto mb-4" style={{color: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--foreground))'}}/>
+                    <h3 className="text-xl font-serif">O Desafio do Cliente</h3>
+                    <p className="text-muted-foreground text-sm mt-2">Tudo começa com uma necessidade: aumentar vendas, lançar um produto, ou construir uma marca forte.</p>
+                  </CardContent>
+                  <ArrowConnector className="top-1/2 -right-[60px] hidden lg:block" />
+                </Card>
 
-                </div>
+                {/* Step 2: Diagnosis */}
+                <Card className="bg-card/50 border-border/20 text-center relative"
+                 style={{borderColor: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--border))'}}
+                >
+                  <CardContent className="p-6">
+                    <DiagnosisIcon className="w-12 h-12 mx-auto mb-4" style={{color: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--foreground))'}}/>
+                    <h3 className="text-xl font-serif">Diagnóstico</h3>
+                    <p className="text-muted-foreground text-sm mt-2">Analisamos o mercado, o público e a concorrência para entender o cenário completo.</p>
+                  </CardContent>
+                  <ArrowConnector className="top-1/2 -right-[60px] hidden lg:block" />
+                </Card>
+
+                {/* Step 3: Strategy */}
+                <Card className="bg-card/50 border-border/20 text-center relative"
+                 style={{borderColor: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--border))'}}
+                >
+                  <CardContent className="p-6">
+                    <StrategyIcon className="w-12 h-12 mx-auto mb-4" style={{color: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--foreground))'}}/>
+                    <h3 className="text-xl font-serif">Estratégia Personalizada</h3>
+                    <p className="text-muted-foreground text-sm mt-2">Criamos uma jornada única, conectando serviços como Branding, Copy e Tráfego para atingir o objetivo.</p>
+                  </CardContent>
+                   <ArrowConnector className="top-1/2 -right-[60px] hidden lg:block" />
+                </Card>
+                
+                {/* Step 4: Execution */}
+                <Card className="bg-card/50 border-border/20 text-center relative"
+                 style={{borderColor: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--border))'}}
+                >
+                  <CardContent className="p-6">
+                    <ExecutionIcon className="w-12 h-12 mx-auto mb-4" style={{color: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--foreground))'}}/>
+                    <h3 className="text-xl font-serif">Execução Integrada</h3>
+                    <p className="text-muted-foreground text-sm mt-2">Nossa equipe executa o plano com excelência, do vídeo à automação, garantindo coesão e impacto.</p>
+                  </CardContent>
+                  <ArrowConnector className="top-1/2 -right-[60px] hidden lg:block" />
+                </Card>
+
+                {/* Step 5: Result */}
+                <Card className="bg-card/50 border-border/20 text-center"
+                 style={{borderColor: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--border))'}}
+                >
+                  <CardContent className="p-6">
+                    <ResultIcon className="w-12 h-12 mx-auto mb-4" style={{color: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--foreground))'}}/>
+                    <h3 className="text-xl font-serif">Resultados e Performance</h3>
+                    <p className="text-muted-foreground text-sm mt-2">"O processo foi transparente e os resultados superaram nossas expectativas. +300% em leads!"</p>
+                  </CardContent>
+                </Card>
               </div>
-            ))}
+            </div>
           </div>
         </div>
 
