@@ -18,19 +18,19 @@ function PortfolioCard({ project, onOpen }: { project: Project; onOpen: (project
   return (
     <button
       onClick={() => onOpen(project)}
-      className="group relative block w-full overflow-hidden rounded-lg transition-all duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/50 focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+      className="group relative block w-full overflow-hidden rounded-lg transition-all duration-500 ease-in-out focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/50 focus-visible:ring-offset-4 focus-visible:ring-offset-background hover:-translate-y-2"
     >
       <Image
         src={project.image.imageUrl}
         alt={project.title}
         width={600}
         height={400}
-        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
         data-ai-hint={project.image.imageHint}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
       <div className="absolute bottom-0 left-0 p-6 text-left">
-        <h3 className="font-headline text-2xl font-bold text-white">{project.title}</h3>
+        <h3 className="font-headline text-2xl font-bold text-white transition-colors duration-300 group-hover:text-accent">{project.title}</h3>
         <p className="text-sm text-white/90 mt-1">{project.client}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {project.services.map((service) => (
@@ -59,12 +59,14 @@ export function PortfolioSection() {
             </p>
         </div>
         <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
-            <PortfolioCard key={project.id} project={project} onOpen={setSelectedProject} />
+          {projects.map((project, i) => (
+            <div key={project.id} className="animate-fade-in-up opacity-0" style={{animationDelay: `${i * 0.2}s`}}>
+              <PortfolioCard project={project} onOpen={setSelectedProject} />
+            </div>
           ))}
         </div>
         <div className="mt-16 text-center">
-          <Button asChild size="lg" variant="outline">
+          <Button asChild size="lg" variant="outline" className="transition-transform duration-300 hover:scale-105">
             <Link href="/services">Conheça todos os nossos serviços <ArrowRight className="ml-2 h-4 w-4" /></Link>
           </Button>
         </div>
