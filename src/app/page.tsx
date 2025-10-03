@@ -125,7 +125,6 @@ export default function Home() {
     <div 
       className="w-full min-h-screen bg-background text-foreground"
       onMouseMove={() => setIsColorActive(true)}
-      onMouseLeave={() => setIsColorActive(false)}
     >
       
       {/* Hero Section */}
@@ -135,7 +134,7 @@ export default function Home() {
           loop
           muted
           playsInline
-          className="absolute top-0 left-0 w-full h-full object-cover z-0"
+          className="absolute top-0 left-0 w-full h-full object-cover z-0 filter grayscale"
           poster="https://images.pexels.com/photos/194094/pexels-photo-194094.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
         >
           <source src="https://videos.pexels.com/video-files/853874/853874-hd_1920_1080_25fps.mp4" type="video/mp4" />
