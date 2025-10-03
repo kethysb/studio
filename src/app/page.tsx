@@ -30,6 +30,15 @@ const portfolio = [
   },
 ];
 
+const differentiators = [
+  { title: "Neuroscience", description: "We apply principles of cognitive science to create truly persuasive and memorable brand experiences." },
+  { title: "Integrated Solutions", description: "Our strategies are holistic, combining various services to create a cohesive and powerful impact." },
+  { title: "Tangible Results", description: "We are obsessed with performance, tracking every metric to ensure our work delivers real business value." },
+  { title: "Client Focus", description: "We build deep partnerships, embedding ourselves in your team to understand your real needs and challenges." },
+  { title: "Advanced Technology", description: "Leveraging cutting-edge tech and AI to uncover insights and optimize every facet of our campaigns." },
+  { title: "Radical Transparency", description: "You see what we see. We provide complete access to our process, data, and results at all times." },
+];
+
 const processSteps = [
   { title: "Discovery", description: "We start by understanding your brand, goals, and audience to build a solid foundation." },
   { title: "Strategy", description: "Next, we craft a bespoke strategy, outlining the roadmap to achieve your objectives." },
@@ -53,15 +62,6 @@ const services = [
     description: "Telling your story through compelling visuals, copy, and multimedia experiences.",
     color: 'var(--accent-blue)'
   },
-];
-
-const differentiators = [
-  { title: "Neuroscience", description: "We apply principles of cognitive science to create truly persuasive and memorable brand experiences." },
-  { title: "Integrated Solutions", description: "Our strategies are holistic, combining various services to create a cohesive and powerful impact." },
-  { title: "Tangible Results", description: "We are obsessed with performance, tracking every metric to ensure our work delivers real business value." },
-  { title: "Client Focus", description: "We build deep partnerships, embedding ourselves in your team to understand your real needs and challenges." },
-  { title: "Advanced Technology", description: "Leveraging cutting-edge tech and AI to uncover insights and optimize every facet of our campaigns." },
-  { title: "Radical Transparency", description: "You see what we see. We provide complete access to our process, data, and results at all times." },
 ];
 
 
@@ -101,9 +101,6 @@ export default function Home() {
           className="py-24"
           onClick={() => toggleSection('portfolio')}
         >
-           <h2 className="text-4xl font-serif tracking-tight text-center mb-16">
-            Our Work
-          </h2>
           <div className={cn("grid grid-cols-1 md:grid-cols-2 gap-16 transition-all duration-1000 ease-in-out", !activeSections['portfolio'] && "grayscale")}>
             {portfolio.map((item) => (
               <div key={item.title}>
