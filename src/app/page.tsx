@@ -115,8 +115,21 @@ const ArrowConnector = ({ className }: { className?: string }) => (
 )
 
 export default function Home() {
+  const [activeSections, setActiveSections] = useState<string[]>([]);
+
   const mainPortfolio = portfolio.slice(0, 3);
   const secondaryPortfolio = portfolio.slice(3);
+
+  const handleSectionClick = (sectionId: string) => {
+    setActiveSections((prev) => {
+      if (prev.includes(sectionId)) {
+        return prev.filter((id) => id !== sectionId); // Allows toggling color off
+      } else {
+        return [...prev, sectionId];
+      }
+    });
+  };
+  
 
   return (
     <div 
@@ -154,7 +167,11 @@ export default function Home() {
         {/* Portfolio Section */}
         <div
           id="portfolio"
-          className="py-24 md:py-32"
+          className={cn(
+            "py-24 md:py-32 transition-all duration-700",
+            !activeSections.includes('portfolio') && 'grayscale'
+          )}
+          onClick={() => handleSectionClick('portfolio')}
         >
           <div>
             <div className="text-center mb-24">
@@ -249,7 +266,11 @@ export default function Home() {
         {/* Differentiators Section */}
         <div
           id="differentiators"
-          className="py-24"
+          className={cn(
+            "py-24 transition-all duration-700",
+            !activeSections.includes('differentiators') && 'grayscale'
+          )}
+          onClick={() => handleSectionClick('differentiators')}
         >
           <h2 className="text-4xl font-serif tracking-tight text-center mb-16">Our Differentiators</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -275,7 +296,14 @@ export default function Home() {
         </div>
 
         {/* Process Section */}
-        <div id="process" className="py-24">
+        <div 
+            id="process"
+            className={cn(
+                "py-24 transition-all duration-700",
+                !activeSections.includes('process') && 'grayscale'
+            )}
+            onClick={() => handleSectionClick('process')}
+        >
           <div>
             <h2 className="text-4xl font-serif tracking-tight text-center mb-16"
               style={{ color: 'var(--accent-pink)' }}
@@ -358,7 +386,11 @@ export default function Home() {
         {/* Services Section */}
         <div
           id="services"
-          className="py-24"
+            className={cn(
+                "py-24 transition-all duration-700",
+                !activeSections.includes('services') && 'grayscale'
+            )}
+            onClick={() => handleSectionClick('services')}
         >
           <div>
             <div className="text-center mb-16">
@@ -442,7 +474,13 @@ export default function Home() {
         </div>
 
          {/* AI-Powered Case Study Categorizer */}
-         <div id="ai-categorizer" className="py-24">
+         <div id="ai-categorizer" 
+            className={cn(
+                "py-24 transition-all duration-700",
+                !activeSections.includes('ai-categorizer') && 'grayscale'
+            )}
+            onClick={() => handleSectionClick('ai-categorizer')}
+         >
           <div className="text-center mb-12">
             <h2 className="text-4xl font-serif tracking-tight">Got a Case Study?</h2>
             <p className="text-muted-foreground mt-2">Let our AI suggest the best way to categorize it. A little taste of our strategic thinking.</p>
