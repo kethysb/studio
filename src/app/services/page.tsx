@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense } from 'react';
+import { Suspense, useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -14,8 +14,23 @@ import Image from 'next/image';
 function ServicesPageContent() {
   const searchParams = useSearchParams();
   const category = searchParams.get('category') || 'design';
-  const serviceId = typeof window !== 'undefined' ? window.location.hash.substring(1) : undefined;
-  const selectedService = serviceId ? allServices.find(s => s.slug === serviceId) : null;
+  const [hash, setHash] = useState(typeof window !== 'undefined' ? window.location.hash.substring(1) : '');
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      setHash(window.location.hash.substring(1));
+    };
+
+    window.addEventListener('hashchange', handleHashChange);
+    // Set initial hash
+    setHash(window.location.hash.substring(1));
+
+    return () => {
+      window.removeEventListener('hashchange', handleHashChange);
+    };
+  }, []);
+  
+  const selectedService = hash ? allServices.find(s => s.slug === hash) : null;
 
   return (
     <div className="container mx-auto px-4 md:px-6 py-24 md:py-32">
