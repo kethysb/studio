@@ -2,20 +2,14 @@
 
 import { useState } from 'react';
 import Image from "next/image";
+import Link from 'next/link';
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ArrowRight, BrainCircuit, Handshake, Target, TrendingUp, VenetianMask } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-  DialogFooter,
-} from "@/components/ui/dialog"
+import { servicesByCat } from '@/lib/services';
+
 
 const portfolio = [
   {
@@ -70,75 +64,6 @@ const differentiators = [
   { icon: VenetianMask, title: "Radical Transparency", description: "You see what we see. We provide complete access to our process, data, and results at all times." },
   { icon: BrainCircuit, title: "Integrated Solutions", description: "Our strategies are holistic, combining various services to create a cohesive and powerful impact." },
 ];
-
-const servicesByCat = {
-  design: [
-    {
-      title: "Identidade Visual e Branding",
-      description: "Criação de logotipo, paleta de cores, tipografia, mascotes e slogans. Desenvolvimento de manual de marca.",
-      color: 'var(--accent-orange)'
-    },
-    {
-      title: "Impressos e Materiais Promocionais",
-      description: "Design de cartões de visita, panfletos, flyers, folders, catálogos, banners, cartazes e brindes.",
-      color: 'var(--accent-pink)'
-    },
-    {
-      title: "Digital e Web",
-      description: "Layouts para redes sociais, sites, blogs, landing pages, e-mails e interfaces de apps (UI/UX).",
-      color: 'var(--accent-blue)'
-    },
-    {
-      title: "Embalagens e Produtos",
-      description: "Design de embalagens para diversos segmentos como alimentos, cosméticos, etc. Criação de etiquetas e rótulos.",
-      color: 'var(--accent-pink)'
-    },
-    {
-      title: "Sinalização e Comunicação Ambiental",
-      description: "Design de placas, totens e sinalização interna/externa para espaços físicos, eventos e lojas.",
-      color: 'var(--accent-pink)'
-    },
-  ],
-  content: [
-     {
-      title: "Editorial e Conteúdo Visual",
-      description: "Diagramação de livros, revistas, jornais e relatórios. Organização de conteúdo visual.",
-      color: 'var(--accent-orange)'
-    },
-    {
-      title: "Ilustração e Tratamento de Imagem",
-      description: "Ilustrações exclusivas e edição de imagens para fins publicitários ou institucionais.",
-      color: 'var(--accent-blue)'
-    },
-    {
-      title: "Apresentações e Infográficos",
-      description: "Criação de apresentações corporativas e infográficos para comunicar dados complexos de forma acessível.",
-      color: 'var(--accent-orange)'
-    },
-    {
-      title: "Produção e Pós-produção Audiovisual",
-      description: "Edição, montagem e finalização de vídeos comerciais, depoimentos, programas e filmes.",
-      color: 'var(--accent-blue)'
-    },
-    {
-      title: "Roteirização e Storytelling",
-      description: "Criação de roteiros para vídeos, redes sociais, filmes, documentários, etc. Estruturação do argumento e desenvolvimento de diálogos.",
-      color: 'var(--accent-orange)'
-    },
-  ],
-  strategy: [
-    {
-      title: "SEO, Conteúdo e Otimização Digital",
-      description: "Pesquisa de palavras-chave, otimização de textos, UX, link building e monitoramento de métricas.",
-      color: 'var(--accent-pink)'
-    },
-    {
-      title: "Gestão de Tráfego Pago",
-      description: "Planejamento e configuração de campanhas (Google Ads, Facebook Ads, etc.), monitoramento de ROI e elaboração de relatórios.",
-      color: 'var(--accent-blue)'
-    },
-  ]
-};
 
 const ChallengeIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -375,50 +300,53 @@ export default function Home() {
               <TabsContent value="design">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
                   {servicesByCat.design.map((service) => (
-                    <Dialog key={service.title}>
-                      <DialogTrigger asChild>
-                        <div 
-                          className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000 cursor-pointer"
-                          style={{ 
-                            borderColor: activeSections['services'] ? service.color : 'hsl(var(--border))',
-                            boxShadow: activeSections['services'] ? `0 0 20px ${service.color}33` : 'none',
+                    <Link href={`/services?category=design#${service.slug}`} key={service.title} passHref>
+                      <div 
+                        className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000 cursor-pointer h-full"
+                        style={{ 
+                          borderColor: activeSections['services'] ? service.color : 'hsl(var(--border))',
+                          boxShadow: activeSections['services'] ? `0 0 20px ${service.color}33` : 'none',
+                        }}
+                      >
+                        <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
+                         style={{ 
+                            color: activeSections['services'] ? service.color : 'hsl(var(--foreground))',
                           }}
-                        >
-                          <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
-                           style={{ 
-                              color: activeSections['services'] ? service.color : 'hsl(var(--foreground))',
-                            }}
-                          >{service.title}</h3>
-                          <p className="text-base text-muted-foreground">{service.description}</p>
-                        </div>
-                      </DialogTrigger>
-                      <DialogContent className="sm:max-w-[425px]">
-                        <DialogHeader>
-                          <DialogTitle style={{color: service.color}}>{service.title}</DialogTitle>
-                          <DialogDescription>
-                            {service.description}
-                          </DialogDescription>
-                        </DialogHeader>
-                        <div className="grid gap-4 py-4">
-                          <p className='text-sm text-muted-foreground'>
-                            Here we would explain in more detail what this service entails and how it can help the client's business. We can also add more images or examples of past work.
-                          </p>
-                        </div>
-                        <DialogFooter>
-                          <Button type="submit">Contact Us</Button>
-                        </DialogFooter>
-                      </DialogContent>
-                    </Dialog>
+                        >{service.title}</h3>
+                        <p className="text-base text-muted-foreground">{service.description}</p>
+                      </div>
+                    </Link>
                   ))}
                 </div>
               </TabsContent>
               <TabsContent value="content">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
                   {servicesByCat.content.map((service) => (
-                     <Dialog key={service.title}>
-                      <DialogTrigger asChild>
+                    <Link href={`/services?category=content#${service.slug}`} key={service.title} passHref>
+                      <div 
+                        className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000 cursor-pointer h-full"
+                        style={{ 
+                          borderColor: activeSections['services'] ? service.color : 'hsl(var(--border))',
+                          boxShadow: activeSections['services'] ? `0 0 20px ${service.color}33` : 'none',
+                        }}
+                      >
+                        <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
+                         style={{ 
+                            color: activeSections['services'] ? service.color : 'hsl(var(--foreground))',
+                          }}
+                        >{service.title}</h3>
+                        <p className="text-base text-muted-foreground">{service.description}</p>
+                      </div>
+                     </Link>
+                    ))}
+                  </div>
+              </TabsContent>
+              <TabsContent value="strategy">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                    {servicesByCat.strategy.map((service) => (
+                     <Link href={`/services?category=strategy#${service.slug}`} key={service.title} passHref>
                         <div 
-                          className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000 cursor-pointer"
+                          className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000 cursor-pointer h-full"
                           style={{ 
                             borderColor: activeSections['services'] ? service.color : 'hsl(var(--border))',
                             boxShadow: activeSections['services'] ? `0 0 20px ${service.color}33` : 'none',
@@ -431,64 +359,7 @@ export default function Home() {
                           >{service.title}</h3>
                           <p className="text-base text-muted-foreground">{service.description}</p>
                         </div>
-                      </DialogTrigger>
-                      <DialogContent className="sm:max-w-[425px]">
-                        <DialogHeader>
-                          <DialogTitle style={{color: service.color}}>{service.title}</DialogTitle>
-                          <DialogDescription>
-                            {service.description}
-                          </DialogDescription>
-                        </DialogHeader>
-                        <div className="grid gap-4 py-4">
-                           <p className='text-sm text-muted-foreground'>
-                            Here we would explain in more detail what this service entails and how it can help the client's business. We can also add more images or examples of past work.
-                          </p>
-                        </div>
-                        <DialogFooter>
-                          <Button type="submit">Contact Us</Button>
-                        </DialogFooter>
-                      </DialogContent>
-                    </Dialog>
-                    ))}
-                  </div>
-              </TabsContent>
-              <TabsContent value="strategy">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
-                    {servicesByCat.strategy.map((service) => (
-                      <Dialog key={service.title}>
-                        <DialogTrigger asChild>
-                          <div 
-                            className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000 cursor-pointer"
-                            style={{ 
-                              borderColor: activeSections['services'] ? service.color : 'hsl(var(--border))',
-                              boxShadow: activeSections['services'] ? `0 0 20px ${service.color}33` : 'none',
-                            }}
-                          >
-                            <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
-                             style={{ 
-                                color: activeSections['services'] ? service.color : 'hsl(var(--foreground))',
-                              }}
-                            >{service.title}</h3>
-                            <p className="text-base text-muted-foreground">{service.description}</p>
-                          </div>
-                        </DialogTrigger>
-                        <DialogContent className="sm:max-w-[425px]">
-                          <DialogHeader>
-                            <DialogTitle style={{color: service.color}}>{service.title}</DialogTitle>
-                            <DialogDescription>
-                              {service.description}
-                            </DialogDescription>
-                          </DialogHeader>
-                          <div className="grid gap-4 py-4">
-                             <p className='text-sm text-muted-foreground'>
-                              Here we would explain in more detail what this service entails and how it can help the client's business. We can also add more images or examples of past work.
-                            </p>
-                          </div>
-                          <DialogFooter>
-                            <Button type="submit">Contact Us</Button>
-                          </DialogFooter>
-                        </DialogContent>
-                      </Dialog>
+                      </Link>
                     ))}
                   </div>
               </TabsContent>
