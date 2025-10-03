@@ -28,6 +28,27 @@ const portfolio = [
     imageHint: "data analysis",
     color: 'var(--accent-blue)'
   },
+  {
+    title: "Project Delta",
+    description: "Launched a new line of luxury skincare products, achieving market leadership in 6 months.",
+    image: "https://images.unsplash.com/photo-1598440947619-2c35fc93c9ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxuYXR1cmFsJTIwY29zbWV0aWNzfGVufDB8fHx8fDE3NTk1NTY2MDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    imageHint: "luxury skincare",
+    color: 'var(--accent-orange)'
+  },
+  {
+    title: "Project Epsilon",
+    description: "Developed a content strategy that tripled organic traffic for a B2B SaaS company.",
+    image: "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb2Rpbmd8ZW58MHx8fHwxNzU5NTU3MDM4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+    imageHint: "data strategy",
+    color: 'var(--accent-pink)'
+  },
+  {
+    title: "Project Zeta",
+    description: "Crafted a new brand voice and narrative for a historic publishing house, engaging a new generation of readers.",
+    image: "https://images.unsplash.com/photo-1588282322673-c31965a75c3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxib29rc3xlbnwwfHx8fDE3NTk0ODQxMDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    imageHint: "elegant writing",
+    color: 'var(--accent-blue)'
+  }
 ];
 
 const differentiators = [
@@ -97,13 +118,11 @@ export default function Home() {
               <p className="text-xl text-center text-muted-foreground">Ideas, Innovation & Performance.</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-6 gap-8">
               {portfolio.map((item, index) => (
                 <div key={item.title} className={cn(
                   "flex flex-col",
-                  index === 0 ? "md:col-span-1" : "",
-                  index === 1 ? "md:col-span-1" : "",
-                  index === 2 ? "md:col-span-1" : ""
+                  index < 2 ? "md:col-span-3" : "md:col-span-2"
                 )}>
                    <div className="overflow-hidden rounded-lg mb-6 transition-all duration-1000"
                       style={{
