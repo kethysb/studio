@@ -88,8 +88,8 @@ const DiagnosisIcon = (props: React.SVGProps<SVGSVGElement>) => (
 const StrategyIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M10 20.565c-2.32-.42-4.14-2.24-4.56-4.565A6.002 6.002 0 0 1 12 10a6 6 0 0 1 6 6c0 2.32-.42 4.14-4.565 4.56A6.002 6.002 0 0 1 10 20.565z"/>
-    <path d="M10 10.565A6.002 6.002 0 0 1 4 10a6 6 0 0 1 6-6c2.32 0 4.14.42 4.565 4.56A6.002 6.002 0 0 1 10 10.565z"/>
-    <path d="M14 10.565A6.002 6.002 0 0 1 20 10a6 6 0 0 1-6 6c-2.32 0-4.14-.42-4.565-4.56A6.002 6.002 0 0 1 14 10.565z"/>
+    <path d="M10 10.565A6.002 6.002 0 0 1 4 10a6 6 0 0 1 6-6c2.32 0 4.14.42 4.565 4.56A6.002 6.002_0 0 1 10 10.565z"/>
+    <path d="M14 10.565A6.002 6.002 0 0 1 20 10a6 6 0 0 1-6 6c-2.32 0-4.14-.42-4.565-4.56A6.002 6.002_0 0 1 14 10.565z"/>
   </svg>
 );
 
@@ -115,36 +115,8 @@ const ArrowConnector = ({ className }: { className?: string }) => (
 )
 
 export default function Home() {
-  const [grayscale, setGrayscale] = useState(1);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      const windowHeight = window.innerHeight;
-      const documentHeight = document.body.scrollHeight;
-
-      // Start revealing color after scrolling past the hero section
-      const scrollStart = windowHeight * 0.8;
-      const scrollEnd = documentHeight - windowHeight * 1.2;
-      
-      let progress = 0;
-      if (scrollPosition > scrollStart) {
-        progress = Math.min((scrollPosition - scrollStart) / (scrollEnd - scrollStart), 1);
-      }
-      
-      setGrayscale(1 - progress);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Initial call to set state
-
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   const mainPortfolio = portfolio.slice(0, 3);
   const secondaryPortfolio = portfolio.slice(3);
-
-  const isColorActive = grayscale < 0.5;
 
   return (
     <div 
@@ -179,8 +151,7 @@ export default function Home() {
       </div>
       
       <div 
-        className={"container mx-auto px-4 md:px-6 transition-all duration-1000 ease-in-out"}
-        style={{ filter: `grayscale(${grayscale})` }}
+        className={"container mx-auto px-4 md:px-6"}
       >
         
         {/* Portfolio Section */}
@@ -197,9 +168,9 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
               {mainPortfolio.slice(0,2).map((item, index) => (
                 <div key={item.title} className="flex flex-col">
-                   <div className="overflow-hidden rounded-lg mb-6 transition-all duration-1000"
+                   <div className="overflow-hidden rounded-lg mb-6"
                       style={{
-                        boxShadow: isColorActive ? `0 0 30px ${item.color}40` : 'none',
+                        boxShadow: `0 0 30px ${item.color}40`,
                       }}
                    >
                       <Image
@@ -214,7 +185,7 @@ export default function Home() {
                   <h3 className="text-2xl font-serif mb-2">{item.title}</h3>
                   <p className="text-base text-muted-foreground mb-4">{item.description}</p>
 
-                  <Button variant="link" className="px-0 mt-auto" style={{color: isColorActive ? item.color : 'hsl(var(--primary))'}}>
+                  <Button variant="link" className="px-0 mt-auto" style={{color: item.color}}>
                     View Case Study <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </div>
@@ -224,9 +195,9 @@ export default function Home() {
                 <div className="md:col-start-2">
                     {mainPortfolio.slice(2,3).map((item) => (
                         <div key={item.title} className="flex flex-col">
-                            <div className="overflow-hidden rounded-lg mb-6 transition-all duration-1000"
+                            <div className="overflow-hidden rounded-lg mb-6"
                                 style={{
-                                boxShadow: isColorActive ? `0 0 30px ${item.color}40` : 'none',
+                                boxShadow: `0 0 30px ${item.color}40`,
                                 }}
                             >
                                 <Image
@@ -240,7 +211,7 @@ export default function Home() {
                             </div>
                             <h3 className="text-2xl font-serif mb-2">{item.title}</h3>
                             <p className="text-base text-muted-foreground mb-4">{item.description}</p>
-                            <Button variant="link" className="px-0 mt-auto" style={{color: isColorActive ? item.color : 'hsl(var(--primary))'}}>
+                            <Button variant="link" className="px-0 mt-auto" style={{color: item.color}}>
                                 View Case Study <ArrowRight className="w-4 h-4 ml-2" />
                             </Button>
                         </div>
@@ -252,9 +223,9 @@ export default function Home() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
                 {secondaryPortfolio.map((item) => (
                     <div key={item.title} className="flex flex-col">
-                    <div className="overflow-hidden rounded-lg mb-6 transition-all duration-1000"
+                    <div className="overflow-hidden rounded-lg mb-6"
                         style={{
-                        boxShadow: isColorActive ? `0 0 30px ${item.color}40` : 'none',
+                        boxShadow: `0 0 30px ${item.color}40`,
                         }}
                     >
                         <Image
@@ -268,7 +239,7 @@ export default function Home() {
                     </div>
                     <h3 className="text-2xl font-serif mb-2">{item.title}</h3>
                     <p className="text-base text-muted-foreground mb-4">{item.description}</p>
-                    <Button variant="link" className="px-0 mt-auto" style={{color: isColorActive ? item.color : 'hsl(var(--primary))'}}>
+                    <Button variant="link" className="px-0 mt-auto" style={{color: item.color}}>
                         View Case Study <ArrowRight className="w-4 h-4 ml-2" />
                     </Button>
                     </div>
@@ -288,19 +259,17 @@ export default function Home() {
             {differentiators.map((item) => (
               <div 
                 key={item.title} 
-                className={cn(
-                  "p-8 text-center border border-border/20 rounded-lg transition-all duration-700 ease-in-out cursor-pointer"
-                )}
+                className="p-8 text-center border border-border/20 rounded-lg"
                 style={{ 
-                  borderColor: isColorActive ? 'var(--accent-blue)' : 'hsl(var(--border))',
-                  boxShadow: isColorActive ? `0 0 20px var(--accent-blue-33)` : 'none',
+                  borderColor: 'var(--accent-blue)',
+                  boxShadow: `0 0 20px var(--accent-blue-33)`,
                 }}
               >
-                <item.icon className="w-10 h-10 mx-auto mb-4 transition-colors duration-1000" 
-                  style={{ color: isColorActive ? 'var(--accent-blue)' : 'hsl(var(--foreground))' }}
+                <item.icon className="w-10 h-10 mx-auto mb-4" 
+                  style={{ color: 'var(--accent-blue)' }}
                 />
-                <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
-                  style={{ color: isColorActive ? 'var(--accent-blue)' : 'hsl(var(--foreground))' }}
+                <h3 className="text-2xl font-serif mb-3"
+                  style={{ color: 'var(--accent-blue)' }}
                 >{item.title}</h3>
                 <p className="text-base text-muted-foreground">{item.description}</p>
               </div>
@@ -312,7 +281,7 @@ export default function Home() {
         <div id="process" className="py-24">
           <div>
             <h2 className="text-4xl font-serif tracking-tight text-center mb-16"
-              style={{ color: isColorActive ? 'var(--accent-pink)' : 'hsl(var(--foreground))' }}
+              style={{ color: 'var(--accent-pink)' }}
             >
               Como Funciona o Processo Aurora Performance
             </h2>
@@ -321,10 +290,10 @@ export default function Home() {
                 
                 {/* Step 1: Challenge */}
                 <Card className="bg-card/50 border-border/20 text-center relative"
-                  style={{borderColor: isColorActive ? 'var(--accent-pink)' : 'hsl(var(--border))'}}
+                  style={{borderColor: 'var(--accent-pink)'}}
                 >
                   <CardContent className="p-6">
-                    <ChallengeIcon className="w-12 h-12 mx-auto mb-4" style={{color: isColorActive ? 'var(--accent-pink)' : 'hsl(var(--foreground))'}}/>
+                    <ChallengeIcon className="w-12 h-12 mx-auto mb-4" style={{color: 'var(--accent-pink)'}}/>
                     <h3 className="text-xl font-serif">O Desafio do Cliente</h3>
                     <p className="text-muted-foreground text-sm mt-2">Tudo começa com uma necessidade: aumentar vendas, lançar um produto, ou construir uma marca forte.</p>
                   </CardContent>
@@ -333,10 +302,10 @@ export default function Home() {
 
                 {/* Step 2: Diagnosis */}
                 <Card className="bg-card/50 border-border/20 text-center relative"
-                 style={{borderColor: isColorActive ? 'var(--accent-pink)' : 'hsl(var(--border))'}}
+                 style={{borderColor: 'var(--accent-pink)'}}
                 >
                   <CardContent className="p-6">
-                    <DiagnosisIcon className="w-12 h-12 mx-auto mb-4" style={{color: isColorActive ? 'var(--accent-pink)' : 'hsl(var(--foreground))'}}/>
+                    <DiagnosisIcon className="w-12 h-12 mx-auto mb-4" style={{color: 'var(--accent-pink)'}}/>
                     <h3 className="text-xl font-serif">Diagnóstico</h3>
                     <p className="text-muted-foreground text-sm mt-2">Analisamos o mercado, o público e a concorrência para entender o cenário completo.</p>
                   </CardContent>
@@ -345,10 +314,10 @@ export default function Home() {
 
                 {/* Step 3: Strategy */}
                 <Card className="bg-card/50 border-border/20 text-center relative"
-                 style={{borderColor: isColorActive ? 'var(--accent-pink)' : 'hsl(var(--border))'}}
+                 style={{borderColor: 'var(--accent-pink)'}}
                 >
                   <CardContent className="p-6">
-                    <StrategyIcon className="w-12 h-12 mx-auto mb-4" style={{color: isColorActive ? 'var(--accent-pink)' : 'hsl(var(--foreground))'}}/>
+                    <StrategyIcon className="w-12 h-12 mx-auto mb-4" style={{color: 'var(--accent-pink)'}}/>
                     <h3 className="text-xl font-serif">Estratégia Personalizada</h3>
                     <p className="text-muted-foreground text-sm mt-2">Criamos uma jornada única, conectando serviços como Branding, Copy e Tráfego para atingir o objetivo.</p>
                   </CardContent>
@@ -357,10 +326,10 @@ export default function Home() {
                 
                 {/* Step 4: Execution */}
                 <Card className="bg-card/50 border-border/20 text-center relative"
-                 style={{borderColor: isColorActive ? 'var(--accent-pink)' : 'hsl(var(--border))'}}
+                 style={{borderColor: 'var(--accent-pink)'}}
                 >
                   <CardContent className="p-6">
-                    <ExecutionIcon className="w-12 h-12 mx-auto mb-4" style={{color: isColorActive ? 'var(--accent-pink)' : 'hsl(var(--foreground))'}}/>
+                    <ExecutionIcon className="w-12 h-12 mx-auto mb-4" style={{color: 'var(--accent-pink)'}}/>
                     <h3 className="text-xl font-serif">Execução Integrada</h3>
                     <p className="text-muted-foreground text-sm mt-2">Nossa equipe executa o plano com excelência, do vídeo à automação, garantindo coesão e impacto.</p>
                   </CardContent>
@@ -369,10 +338,10 @@ export default function Home() {
 
                 {/* Step 5: Result */}
                 <Card className="bg-card/50 border-border/20 text-center"
-                 style={{borderColor: isColorActive ? 'var(--accent-pink)' : 'hsl(var(--border))'}}
+                 style={{borderColor: 'var(--accent-pink)'}}
                 >
                   <CardContent className="p-6">
-                    <ResultIcon className="w-12 h-12 mx-auto mb-4" style={{color: isColorActive ? 'var(--accent-pink)' : 'hsl(var(--foreground))'}}/>
+                    <ResultIcon className="w-12 h-12 mx-auto mb-4" style={{color: 'var(--accent-pink)'}}/>
                     <h3 className="text-xl font-serif">Resultados e Performance</h3>
                     <div className="flex flex-col items-center gap-2 mt-2">
                         <Avatar>
@@ -410,15 +379,15 @@ export default function Home() {
                   {servicesByCat.design.map((service) => (
                     <Link href={`/services?category=design#${service.slug}`} key={service.title} passHref>
                       <div 
-                        className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000 cursor-pointer h-full"
+                        className="bg-card p-8 text-center border border-border/20 rounded-lg cursor-pointer h-full"
                         style={{ 
-                          borderColor: isColorActive ? service.color : 'hsl(var(--border))',
-                          boxShadow: isColorActive ? `0 0 20px ${service.color}33` : 'none',
+                          borderColor: service.color,
+                          boxShadow: `0 0 20px ${service.color}33`,
                         }}
                       >
-                        <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
+                        <h3 className="text-2xl font-serif mb-3"
                          style={{ 
-                            color: isColorActive ? service.color : 'hsl(var(--foreground))',
+                            color: service.color,
                           }}
                         >{service.title}</h3>
                         <p className="text-base text-muted-foreground">{service.description}</p>
@@ -432,15 +401,15 @@ export default function Home() {
                   {servicesByCat.content.map((service) => (
                     <Link href={`/services?category=content#${service.slug}`} key={service.title} passHref>
                       <div 
-                        className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000 cursor-pointer h-full"
+                        className="bg-card p-8 text-center border border-border/20 rounded-lg cursor-pointer h-full"
                         style={{ 
-                          borderColor: isColorActive ? service.color : 'hsl(var(--border))',
-                          boxShadow: isColorActive ? `0 0 20px ${service.color}33` : 'none',
+                          borderColor: service.color,
+                          boxShadow: `0 0 20px ${service.color}33`,
                         }}
                       >
-                        <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
+                        <h3 className="text-2xl font-serif mb-3"
                          style={{ 
-                            color: isColorActive ? service.color : 'hsl(var(--foreground))',
+                            color: service.color,
                           }}
                         >{service.title}</h3>
                         <p className="text-base text-muted-foreground">{service.description}</p>
@@ -454,15 +423,15 @@ export default function Home() {
                     {servicesByCat.strategy.map((service) => (
                      <Link href={`/services?category=strategy#${service.slug}`} key={service.title} passHref>
                         <div 
-                          className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000 cursor-pointer h-full"
+                          className="bg-card p-8 text-center border border-border/20 rounded-lg cursor-pointer h-full"
                           style={{ 
-                            borderColor: isColorActive ? service.color : 'hsl(var(--border))',
-                            boxShadow: isColorActive ? `0 0 20px ${service.color}33` : 'none',
+                            borderColor: service.color,
+                            boxShadow: `0 0 20px ${service.color}33`,
                           }}
                         >
-                          <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
+                          <h3 className="text-2xl font-serif mb-3"
                            style={{ 
-                              color: isColorActive ? service.color : 'hsl(var(--foreground))',
+                              color: service.color,
                             }}
                           >{service.title}</h3>
                           <p className="text-base text-muted-foreground">{service.description}</p>
@@ -499,3 +468,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
