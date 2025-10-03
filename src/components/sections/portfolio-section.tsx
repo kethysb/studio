@@ -41,7 +41,7 @@ function PortfolioCard({ project, onOpen }: { project: Project; onOpen: (project
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={cn("group relative w-full overflow-hidden rounded-lg transition-transform duration-300 ease-out animate-breathing", project.size)}
+      className={cn("group relative w-full overflow-hidden rounded-lg transition-transform duration-300 ease-out", project.size)}
       style={{ transformStyle: 'preserve-3d', willChange: 'transform', transform: rotation.current }}
     >
       <button

@@ -116,11 +116,6 @@ export default {
               transform: "translate(0px, 0px) scale(1)",
             },
         },
-         'breathing': {
-          '0%': { transform: 'scale(0.98)' },
-          '50%': { transform: 'scale(1.02)' },
-          '100%': { transform: 'scale(0.98)' },
-        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -128,7 +123,6 @@ export default {
         'fade-in': 'fade-in 1s ease-in-out forwards',
         'fade-in-up': 'fade-in-up 0.8s ease-in-out forwards',
         'blob': "blob 10s infinite",
-        'breathing': 'breathing 8s ease-in-out infinite',
       },
     },
   },
