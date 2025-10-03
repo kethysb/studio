@@ -81,7 +81,7 @@ const DiagnosisIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <path d="M10 12c-3 0-5.5 1.84-5.5 4V18"/>
     <path d="M14 12c3 0 5.5 1.84-5.5 4v2"/>
     <path d="M8 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>
-    <path d="M16 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>
+    <path d="M16 8a2 2- 0 1 0 0-4 2 2 0 0 0 0 4z"/>
   </svg>
 );
 
@@ -133,7 +133,7 @@ export default function Home() {
           className="absolute top-0 left-0 w-full h-full object-cover z-0 filter grayscale"
           poster="https://www.dropbox.com/scl/fi/v6b88qbs8k8vgmhgnre6k/subway-bw.jpg?rlkey=d7031wb06263a4g0e1q4i45kg&st=9oz32w0v&raw=1"
         >
-          <source src="https://www.dropbox.com/scl/fi/bgyg6s4jet1feh5y7y5n0/subway-bw.mp4?rlkey=awjn1nltj1m349z52u4q8vjtd&st=8w5qkf1j&raw=1" type="video/mp4" />
+          <source src="https://www.dropbox.com/scl/fi/x3099v7ybyy9420x5msun/subway-bw.mp4?rlkey=3d3v1b0f1z9x1b3c9w7f6e5d4&raw=1" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
         <div className="absolute top-0 left-0 w-full h-full bg-black/60 z-10"></div>
@@ -468,5 +468,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
