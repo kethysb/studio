@@ -131,9 +131,8 @@ export default function Home() {
           muted
           playsInline
           className="absolute top-0 left-0 w-full h-full object-cover z-0 filter grayscale"
-          poster="https://www.dropbox.com/scl/fi/v6b88qbs8k8vgmhgnre6k/subway-bw.jpg?rlkey=d7031wb06263a4g0e1q4i45kg&st=9oz32w0v&raw=1"
         >
-          <source src="https://www.dropbox.com/scl/fi/x3099v7ybyy9420x5msun/subway-bw.mp4?rlkey=3d3v1b0f1z9x1b3c9w7f6e5d4&raw=1" type="video/mp4" />
+          <source src="https://videos.pexels.com/video-files/3214959/3214959-hd_1920_1080_25fps.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
         <div className="absolute top-0 left-0 w-full h-full bg-black/60 z-10"></div>
