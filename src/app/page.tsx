@@ -125,16 +125,14 @@ export default function Home() {
       
       {/* Hero Section */}
       <div id="home" className="relative h-screen w-full overflow-hidden">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
+        <Image
+          src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?q=80&w=2070&auto=format&fit=crop"
+          alt="Black and white subway station"
+          fill
+          priority
           className="absolute top-0 left-0 w-full h-full object-cover z-0 filter grayscale"
-        >
-          <source src="/subway-bw.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
+          data-ai-hint="subway station"
+        />
         <div className="absolute top-0 left-0 w-full h-full bg-black/60 z-10"></div>
         <div className="relative z-20 flex flex-col items-center justify-center h-full text-center text-white px-4">
           <h1 className="text-6xl md:text-8xl font-serif">Aurora Performance</h1>
@@ -467,3 +465,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
