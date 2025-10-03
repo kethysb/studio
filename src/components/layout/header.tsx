@@ -3,21 +3,22 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/logo";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm">
-      <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
+      <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
         <Link href="/">
           <Logo />
           <span className="sr-only">SynergyFlow Home</span>
         </Link>
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="hidden items-center gap-8 md:flex">
           <Link
             href="/#portfolio"
             className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
           >
-            Portfólio
+            Nosso trampo
           </Link>
           <Link
             href="/services"
@@ -29,10 +30,10 @@ export function Header() {
             href="/admin/categorize"
             className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
           >
-            AI Tool
+            Ferramenta de IA
           </Link>
           <Button asChild>
-            <Link href="#contact">Quero um Orçamento</Link>
+            <Link href="#contact">Vamos conversar <ArrowRight className="ml-2" /></Link>
           </Button>
         </nav>
         <Sheet>
@@ -51,7 +52,7 @@ export function Header() {
                 href="/#portfolio"
                 className="flex w-full items-center py-2 text-lg font-medium"
               >
-                Portfólio
+                Nosso trampo
               </Link>
               <Link
                 href="/services"
@@ -63,10 +64,10 @@ export function Header() {
                 href="/admin/categorize"
                 className="flex w-full items-center py-2 text-lg font-medium"
               >
-                AI Tool
+                Ferramenta de IA
               </Link>
               <Button asChild className="mt-4">
-                <Link href="#contact">Quero um Orçamento</Link>
+                <Link href="#contact">Vamos conversar <ArrowRight className="ml-2" /></Link>
               </Button>
             </div>
           </SheetContent>

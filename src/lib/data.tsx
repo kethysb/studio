@@ -1,5 +1,6 @@
 import type { ImagePlaceholder } from './placeholder-images';
 import { PlaceHolderImages } from './placeholder-images';
+import { Target, PenTool, Video, Zap, Palette, Share2 } from 'lucide-react';
 
 const images = PlaceHolderImages.reduce((acc, img) => {
   acc[img.id] = img;
@@ -18,6 +19,7 @@ export interface Service {
 export interface Project {
   id: string;
   title: string;
+  client: string;
   challenge: string;
   solution: string;
   result: string;
@@ -41,55 +43,53 @@ const servicesData: Omit<Service, 'icon' | 'image'>[] = [
   {
     id: 'traffic',
     name: 'Tráfego Pago',
-    description: 'Atraia visitantes qualificados para seu site através de campanhas de publicidade online otimizadas.',
-    objective: 'Gerar leads e vendas imediatas com anúncios no Google, Facebook, Instagram e mais.'
+    description: 'Atraímos as pessoas certas para o seu negócio, sem desperdiçar um centavo. É sobre mira a laser, não sobre tiro de canhão.',
+    objective: 'Gerar leads e vendas com anúncios no Google, Meta e onde mais seu público estiver.'
   },
   {
     id: 'copy',
     name: 'Copywriting',
-    description: 'Crie textos persuasivos que conectam com seu público e os levam à ação.',
-    objective: 'Aumentar taxas de conversão em sites, e-mails e anúncios com uma comunicação eficaz.'
+    description: 'Transformamos palavras em ação. Criamos textos que não só informam, mas que conectam e convencem de verdade.',
+    objective: 'Aumentar conversões com uma comunicação que fala a língua do seu cliente.'
   },
   {
     id: 'video',
     name: 'Vídeo Marketing',
-    description: 'Produza conteúdo em vídeo que engaja, informa e converte sua audiência.',
-    objective: 'Fortalecer a marca e comunicar mensagens complexas de forma clara e envolvente.'
+    description: 'Contamos sua história em segundos. Produzimos vídeos que capturam a atenção, engajam e deixam uma marca.',
+    objective: 'Fortalecer a marca e explicar ideias complexas de um jeito que todo mundo entende (e adora).'
   },
   {
     id: 'seo',
     name: 'SEO',
-    description: 'Otimize seu site para aparecer nas primeiras posições do Google e atrair tráfego orgânico.',
-    objective: 'Construir autoridade online e gerar um fluxo constante de clientes sem depender de anúncios.'
+    description: 'Colocamos seu site no mapa do Google. Otimizamos para que você seja encontrado por quem realmente importa, organicamente.',
+    objective: 'Construir autoridade e um fluxo de clientes que não depende de anúncios.'
   },
   {
     id: 'branding',
     name: 'Branding',
-    description: 'Construa uma identidade de marca forte que se destaca no mercado e cria uma conexão emocional com o público.',
-    objective: 'Definir o posicionamento, a voz e a identidade visual da sua empresa para garantir consistência e reconhecimento.'
+    description: 'Mais que um logo bonito. Construímos uma identidade que tem personalidade, se destaca e cria fãs, não só clientes.',
+    objective: 'Definir o DNA da sua marca para que ela seja inesquecível e consistente em todos os lugares.'
   },
   {
     id: 'social',
     name: 'Social Media',
-    description: 'Gerencie suas redes sociais de forma estratégica para construir uma comunidade engajada e fiel.',
-    objective: 'Aumentar o alcance da marca, interagir com o público e direcionar tráfego para suas plataformas.'
+    description: 'Criamos e nutrimos comunidades. Gerenciamos suas redes sociais para que elas sejam um ponto de encontro, não só uma vitrine.',
+    objective: 'Aumentar o alcance, criar conversas reais e transformar seguidores em defensores da marca.'
   },
 ];
 
-const LucideIcon = (name: string) => (props: React.ComponentProps<'svg'>) => {
-  // A simple way to represent icons for this mock data.
-  // In a real app, you'd import from lucide-react.
-  return (
-    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <title>{name}</title>
-      <path d="M12 2 L2 7 L12 12 L22 7 Z M2 17 L12 22 L22 17 M2 12 L12 17 L22 12" />
-    </svg>
-  );
+const serviceIcons: Record<string, (props: React.ComponentProps<'svg'>) => JSX.Element> = {
+  traffic: Zap,
+  copy: PenTool,
+  video: Video,
+  seo: Target,
+  branding: Palette,
+  social: Share2,
 };
 
 export const services: Service[] = servicesData.map(s => ({
   ...s,
-  icon: LucideIcon(s.name),
+  icon: serviceIcons[s.id],
   image: images[`service-${s.id}`],
 }));
 
@@ -98,43 +98,47 @@ const getService = (id: string) => services.find(s => s.id === id)!;
 export const projects: Project[] = [
     {
         id: 'proj-1',
-        title: 'Lançamento de Fintech',
-        challenge: 'Uma nova fintech precisava entrar em um mercado competitivo e construir confiança rapidamente.',
-        solution: 'Desenvolvemos uma estratégia de branding robusta e uma campanha de tráfego pago focada em nichos específicos.',
-        result: 'Aquisição de 10.000 usuários nos primeiros 3 meses.',
+        title: 'Lançamento da "Nomo"',
+        client: 'Fintech de Crédito Pessoal',
+        challenge: 'A Nomo precisava furar a bolha dos bancos tradicionais, parecendo confiável e moderna ao mesmo tempo para um público desconfiado.',
+        solution: 'Criamos uma identidade visual que misturava segurança e leveza. Depois, uma campanha de tráfego ultra-segmentada para "endividados buscando uma luz", com textos que falavam diretamente sobre suas dores.',
+        result: 'Conquistamos 10.000 clientes nos primeiros 3 meses, com um Custo de Aquisição 40% menor que a meta mais otimista.',
         services: [getService('branding'), getService('traffic'), getService('copy')],
         image: images['portfolio-1'],
-        reasoning: 'O sucesso se baseou na criação de uma marca que comunicava segurança e inovação. O copywriting focou em desmistificar o mercado financeiro, enquanto o tráfego pago nos permitiu testar e escalar rapidamente os canais de maior performance. Cada serviço foi essencial para construir uma base sólida e gerar resultados imediatos.'
+        reasoning: 'O maior aprendizado foi: confiança não se compra, se conquista com empatia. A combinação de uma marca sólida com uma mensagem direta e segmentada foi a chave para um lançamento bem-sucedido num mercado saturado.'
     },
     {
         id: 'proj-2',
-        title: 'E-commerce de Moda Sustentável',
-        challenge: 'Aumentar a visibilidade orgânica e educar o público sobre o valor da moda sustentável.',
-        solution: 'Implementamos uma estratégia de SEO de conteúdo, criando artigos de blog e guias que posicionaram a marca como autoridade no assunto.',
-        result: 'Aumento de 150% no tráfego orgânico e crescimento de 80% nas vendas em 12 meses.',
+        title: 'Reposionamento da "Folha Verde"',
+        client: 'E-commerce de Moda Sustentável',
+        challenge: 'A "Folha Verde" vendia roupas, mas queria vender um propósito. O desafio era educar o público sobre sustentabilidade sem parecer "eco-chato".',
+        solution: 'Deixamos de falar de tecido e começamos a contar a história por trás de cada peça. Uma estratégia de SEO focada em "como ter um guarda-roupa consciente" nos tornou a principal fonte sobre o assunto.',
+        result: 'Aumento de 150% no tráfego orgânico e, o mais importante, 80% de crescimento nas vendas com clientes que voltaram a comprar.',
         services: [getService('seo'), getService('copy'), getService('social')],
         image: images['portfolio-2'],
-        reasoning: 'Focamos em SEO não apenas para vender, mas para educar. O conteúdo gerado respondeu às principais dúvidas do público, atraindo tráfego qualificado. As redes sociais amplificaram essa mensagem, criando uma comunidade engajada em torno da marca e seus valores. A conexão entre SEO e social foi a chave para o crescimento sustentável.'
+        reasoning: 'Entendemos que conteúdo que educa vende mais a longo prazo. Conectar o SEO a uma estratégia de comunidade nas redes sociais criou um ciclo virtuoso: as pessoas vinham pelo Google e ficavam pela conversa.'
     },
     {
         id: 'proj-3',
-        title: 'SaaS B2B de Produtividade',
-        challenge: 'Gerar leads qualificados e demonstrar o valor de um software complexo para gestores de grandes empresas.',
-        solution: 'Criamos uma série de vídeos de estudo de caso e campanhas de copywriting direcionadas no LinkedIn.',
-        result: 'Redução de 50% no Custo por Lead e aumento de 30% na taxa de conversão para demonstrações.',
+        title: 'Expansão do "FlowTask"',
+        client: 'SaaS B2B de Produtividade',
+        challenge: 'O software era incrível, mas a demo era complexa e assustava os gestores. Precisávamos provar o valor antes mesmo da primeira reunião.',
+        solution: 'Produzimos vídeos de "antes e depois" com clientes reais, mostrando o caos se transformando em organização. Usamos esses vídeos em campanhas de copywriting no LinkedIn, mirando em "gerentes sobrecarregados".',
+        result: 'O custo por lead caiu pela metade. A taxa de agendamento de demos qualificadas aumentou em 30%, porque os leads já chegavam convencidos.',
         services: [getService('video'), getService('copy'), getService('traffic')],
         image: images['portfolio-3'],
-        reasoning: 'Vídeos foram a ferramenta ideal para mostrar o software em ação e provar seu valor com depoimentos reais. O copywriting preciso no LinkedIn Ads nos permitiu segmentar os tomadores de decisão certos. A combinação transformou um produto complexo em uma solução clara e desejável, otimizando o funil de vendas.'
+        reasoning: 'Um bom vídeo de caso de uso vale mais que mil palavras. Ao invés de explicar o "como", mostramos o "resultado". Isso simplificou a jornada de compra e otimizou todo o funil de vendas.'
     },
     {
         id: 'proj-4',
-        title: 'Marca de Cosméticos Naturais',
-        challenge: 'Construir uma comunidade online e aumentar o engajamento nas redes sociais.',
-        solution: 'Desenvolvemos uma estratégia de conteúdo focada em vídeos curtos (Reels/TikTok) e parcerias com microinfluenciadores.',
-        result: 'Crescimento de 300% no número de seguidores e taxa de engajamento 2x maior que a média do setor.',
+        title: 'Criação de Comunidade "Aura"',
+        client: 'Marca de Cosméticos Naturais',
+        challenge: 'A "Aura" tinha produtos ótimos, mas um feed sem vida. O desafio era criar uma comunidade fiel, não apenas vender cremes.',
+        solution: 'Focamos 100% em conteúdo gerado pelo usuário e vídeos de bastidores. Lançamos a campanha #MeuMomentoAura e transformamos clientes em criadores de conteúdo.',
+        result: 'Crescimento de 300% no engajamento (comentários e salvamentos) e uma comunidade que defende a marca organicamente.',
         services: [getService('social'), getService('video'), getService('branding')],
         image: images['portfolio-4'],
-        reasoning: 'A estratégia foi humanizar a marca. Vídeos autênticos mostraram os bastidores e os benefícios dos produtos de forma genuína. O branding consistente garantiu que a mensagem fosse clara em todos os pontos de contato. Não se tratava apenas de vender, mas de criar um movimento em torno do cuidado natural.'
+        reasoning: 'As pessoas confiam em pessoas, não em marcas. Ao dar voz aos clientes e mostrar a humanidade por trás da empresa, criamos uma conexão emocional que nenhuma campanha paga conseguiria replicar na mesma intensidade.'
     }
 ];
 
