@@ -9,47 +9,48 @@ import { ArrowRight, BrainCircuit, Handshake, Target, TrendingUp, VenetianMask }
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { servicesByCat } from '@/lib/services';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 
 
 const portfolio = [
   {
     title: "Project Alpha",
-    description: "A complete brand overhaul for a leading tech startup, resulting in a 200% increase in market recognition.",
+    description: "A complete brand overhaul for a leading tech startup, resulting in a 200% increase in market recognition. Behind the Scenes: The biggest challenge was redefining a decade-old brand without alienating its loyal user base. We navigated this through a series of deep-dive workshops.",
     image: "https://images.unsplash.com/photo-1556742044-53c835a6878b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmaW50ZWNoJTIwYXBwJTIwdXNlcnxlbnwwfHx8fDE3NTk1NTYzNTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: "investment app",
     color: 'var(--accent-orange)'
   },
   {
     title: "Project Beta",
-    description: "A viral digital marketing campaign for a global fashion brand, reaching over 50 million unique users.",
+    description: "A viral digital marketing campaign for a global fashion brand, reaching over 50 million unique users. Behind the Scenes: We had to produce content across three continents on a tight deadline. It was a logistical puzzle that our team solved with incredible grace and precision.",
     image: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdXN0YWluYWJsZSUyMGZhc2hpb258ZW58MHx8fHwxNzU5NTU2NDI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: "haute couture",
     color: 'var(--accent-pink)'
   },
   {
     title: "Project Gamma",
-    description: "An award-winning website redesign for an e-commerce platform, boosting conversions by 40%.",
+    description: "An award-winning website redesign for an e-commerce platform, boosting conversions by 40%. From Before to After: We transformed a cluttered, confusing interface into a clean, intuitive shopping experience that felt like a luxury boutique.",
     image: "https://images.unsplash.com/photo-1516259762381-22954d7d3ad2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb2RpbmclMjBhdCUyMGRhc2h8ZW58MHx8fHwxNzU5NTU2OTMxfDA&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: "data analysis",
     color: 'var(--accent-blue)'
   },
   {
     title: "Project Delta",
-    description: "Launched a new line of luxury skincare products, achieving market leadership in 6 months.",
+    description: "Launched a new line of luxury skincare products, achieving market leadership in 6 months. Behind the Scenes: The key was crafting a narrative around natural ingredients that felt both scientific and soulful, a balance we found through dozens of story iterations.",
     image: "https://images.unsplash.com/photo-1598440947619-2c35fc93c9ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxuYXR1cmFsJTIwY29zbWV0aWNzfGVufDB8fHx8fDE3NTk1NTY2MDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: "luxury skincare",
     color: 'var(--accent-orange)'
   },
   {
     title: "Project Epsilon",
-    description: "Developed a content strategy that tripled organic traffic for a B2B SaaS company.",
+    description: "Developed a content strategy that tripled organic traffic for a B2B SaaS company. Behind the Scenes: The client's technical jargon was dense. Our breakthrough came from creating an internal 'translator's guide' to turn complex features into compelling stories.",
     image: "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb2Rpbmd8ZW58MHx8fHwxNzU5NTU3MDM4fDA&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: "data strategy",
     color: 'var(--accent-pink)'
   },
   {
     title: "Project Zeta",
-    description: "Crafted a new brand voice and narrative for a historic publishing house, engaging a new generation of readers.",
+    description: "Crafted a new brand voice for a historic publishing house, engaging a new generation of readers. Behind the Scenes: We spent a week in their archives, reading old letters to capture the founder's original spirit before modernizing it for a digital audience.",
     image: "https://images.unsplash.com/photo-1588282322673-c31965a75c3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxib29rc3xlbnwwfHx8fDE3NTk0ODQxMDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: "elegant writing",
     color: 'var(--accent-blue)'
@@ -57,12 +58,12 @@ const portfolio = [
 ];
 
 const differentiators = [
-  { icon: BrainCircuit, title: "Neuroscience", description: "We apply principles of cognitive science to create truly persuasive and memorable brand experiences." },
-  { icon: Target, title: "Tangible Results", description: "We are obsessed with performance, tracking every metric to ensure our work delivers real business value." },
-  { icon: Handshake, title: "Client Focus", description: "We build deep partnerships, embedding ourselves in your team to understand your real needs and challenges." },
-  { icon: TrendingUp, title: "Advanced Technology", description: "Leveraging cutting-edge tech and AI to uncover insights and optimize every facet of our campaigns." },
-  { icon: VenetianMask, title: "Radical Transparency", description: "You see what we see. We provide complete access to our process, data, and results at all times." },
-  { icon: BrainCircuit, title: "Integrated Solutions", description: "Our strategies are holistic, combining various services to create a cohesive and powerful impact." },
+  { icon: BrainCircuit, title: "Neuroscience-Driven", description: "We don't just create beautiful designs; we apply principles of cognitive science to craft experiences that are genuinely persuasive and unforgettable." },
+  { icon: Target, title: "Obsessed with Results", description: "We are relentlessly focused on performance. We track every metric to ensure our creative work delivers tangible business value and a clear return on your investment." },
+  { icon: Handshake, title: "True Partnership", description: "We go beyond being a vendor to become a core part of your team. We build deep partnerships to understand your real needs and solve your actual challenges." },
+  { icon: TrendingUp, title: "Intelligent Technology", description: "We leverage cutting-edge AI and advanced analytics to uncover hidden insights and optimize every facet of our campaigns for maximum impact." },
+  { icon: VenetianMask, title: "Radical Transparency", description: "You see what we see. We provide complete, real-time access to our process, our data, and our results. No smoke and mirrors, ever." },
+  { icon: BrainCircuit, title: "Holistic Solutions", description: "Our strategies are integrated by design. We combine our diverse services into a single, cohesive plan to create a powerful, unified impact." },
 ];
 
 const ChallengeIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -77,7 +78,7 @@ const DiagnosisIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M4 18.35a.7.7 0 0 1-1.05-.625 8 8 0 0 1 16.003-1.65.7.7 0 0 1-1.05.625l-2.43-1.04a4 4 0 0 0-4.956 0l-2.43 1.04z"/>
     <path d="M10 12c-3 0-5.5 1.84-5.5 4V18"/>
-    <path d="M14 12c3 0 5.5 1.84 5.5 4v2"/>
+    <path d="M14 12c3 0 5.5 1.84-5.5 4v2"/>
     <path d="M8 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>
     <path d="M16 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>
   </svg>
@@ -273,7 +274,14 @@ export default function Home() {
                   <CardContent className="p-6">
                     <ResultIcon className="w-12 h-12 mx-auto mb-4" style={{color: activeSections['process'] ? 'var(--accent-pink)' : 'hsl(var(--foreground))'}}/>
                     <h3 className="text-xl font-serif">Resultados e Performance</h3>
-                    <p className="text-muted-foreground text-sm mt-2">"O processo foi transparente e os resultados superaram nossas expectativas. +300% em leads!"</p>
+                    <div className="flex flex-col items-center gap-2 mt-2">
+                        <Avatar>
+                            <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+                            <AvatarFallback>CN</AvatarFallback>
+                        </Avatar>
+                        <p className="text-muted-foreground text-sm">"O processo foi transparente e os resultados superaram nossas expectativas. +300% em leads!"</p>
+                        <p className="text-sm font-bold">- CEO, TechCorp</p>
+                    </div>
                   </CardContent>
                 </Card>
               </div>
@@ -288,9 +296,10 @@ export default function Home() {
           onClick={() => toggleSection('services')}
         >
           <div className={cn("transition-all duration-1000 ease-in-out", !activeSections['services'] && "grayscale")}>
-            <h2 className="text-4xl font-serif tracking-tight text-center mb-16">
-              Our Services
-            </h2>
+            <div className="text-center mb-16">
+              <h2 className="text-4xl font-serif tracking-tight">Our Services</h2>
+              <p className="text-muted-foreground mt-2">Explore our services individually or ask us how they can be combined into a custom journey for your brand.</p>
+            </div>
             <Tabs defaultValue="design" className="w-full">
               <TabsList className="grid w-full grid-cols-3">
                 <TabsTrigger value="design">Design</TabsTrigger>

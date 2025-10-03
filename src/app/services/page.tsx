@@ -23,7 +23,9 @@ function ServicesPageContent() {
 
     window.addEventListener('hashchange', handleHashChange);
     // Set initial hash
-    setHash(window.location.hash.substring(1));
+    if (typeof window !== 'undefined') {
+        setHash(window.location.hash.substring(1));
+    }
 
     return () => {
       window.removeEventListener('hashchange', handleHashChange);
@@ -36,7 +38,7 @@ function ServicesPageContent() {
     <div className="container mx-auto px-4 md:px-6 py-24 md:py-32">
       <div className="text-center mb-16">
         <h1 className="text-5xl md:text-7xl font-serif">Our Services</h1>
-        <p className="text-xl text-muted-foreground mt-4">Integrated solutions for ambitious brands.</p>
+        <p className="text-xl text-muted-foreground mt-4">Integrated solutions for ambitious brands. Select any service to learn more, or build your own custom journey.</p>
       </div>
 
       {selectedService ? (
