@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from 'next/link';
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { ArrowRight, BrainCircuit, Handshake, Target, TrendingUp, VenetianMask } from 'lucide-react';
+import { ArrowDown, ArrowRight, BrainCircuit, Handshake, Target, TrendingUp, VenetianMask } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { servicesByCat } from '@/lib/services';
@@ -127,27 +127,47 @@ export default function Home() {
 
   return (
     <div className="w-full min-h-screen bg-background text-foreground">
+      
+      {/* Hero Section */}
+      <div id="home" className="relative h-screen w-full overflow-hidden">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute top-0 left-0 w-full h-full object-cover z-0"
+          poster="https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=2020&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        >
+          {/* Provide a real video source here */}
+          <source src="https://videos.pexels.com/video-files/3209828/3209828-hd_1920_1080_25fps.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        <div className="absolute top-0 left-0 w-full h-full bg-black/60 z-10"></div>
+        <div className="relative z-20 flex flex-col items-center justify-center h-full text-center text-white px-4">
+          <h1 className="text-6xl md:text-8xl font-serif">Aurora Performance</h1>
+          <p className="text-xl md:text-2xl mt-4 text-white/80">Onde Inovação vira Resultado.</p>
+          <div className="absolute bottom-10 left-1/2 -translate-x-1/2">
+            <a href="#portfolio">
+                <div className="w-8 h-12 border-2 border-white rounded-full flex justify-center pt-2 animate-bounce">
+                    <ArrowDown className="w-4 h-4" />
+                </div>
+            </a>
+          </div>
+        </div>
+      </div>
+      
       <div className="container mx-auto px-4 md:px-6">
         
-        {/* Combined Hero & Portfolio Section */}
+        {/* Portfolio Section */}
         <div
-          id="home"
+          id="portfolio"
           className="py-24 md:py-32"
           onClick={() => toggleSection('home')}
         >
           <div className={cn("transition-all duration-1000 ease-in-out", !activeSections['home'] && "grayscale")}>
             <div className="text-center mb-24">
-              <h1 
-                className={cn(
-                  "text-6xl md:text-8xl font-serif text-center transition-colors duration-1000"
-                  )}
-                style={{
-                  color: activeSections['home'] ? 'var(--accent-orange)' : 'hsl(var(--foreground))',
-                }}
-              >
-                Aurora Performance
-              </h1>
-              <p className="text-xl text-center text-muted-foreground">Ideas, Innovation & Performance.</p>
+                <h2 className="text-4xl font-serif tracking-tight">Our Work</h2>
+                <p className="text-muted-foreground mt-2">Transforming ideas into market-leading results.</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
@@ -457,3 +477,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
