@@ -6,7 +6,7 @@ import { Header } from '@/components/layout/header';
 import { Playfair_Display, PT_Sans } from 'next/font/google'
 
 export const metadata: Metadata = {
-  title: 'AKQA',
+  title: 'Aurora Performance',
   description: 'The Ideas and Innovation Company.',
 };
 

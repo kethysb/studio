@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { ArrowRight, MoveRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 const portfolio = [
   {
@@ -55,16 +55,21 @@ const services = [
   },
 ];
 
+const differentiators = [
+  { title: "Neuroscience", description: "We apply principles of cognitive science to create truly persuasive and memorable brand experiences." },
+  { title: "Integrated Solutions", description: "Our strategies are holistic, combining various services to create a cohesive and powerful impact." },
+  { title: "Tangible Results", description: "We are obsessed with performance, tracking every metric to ensure our work delivers real business value." },
+  { title: "Client Focus", description: "We build deep partnerships, embedding ourselves in your team to understand your real needs and challenges." },
+  { title: "Advanced Technology", description: "Leveraging cutting-edge tech and AI to uncover insights and optimize every facet of our campaigns." },
+  { title: "Radical Transparency", description: "You see what we see. We provide complete access to our process, data, and results at all times." },
+];
+
+
 export default function Home() {
-  const [activeSections, setActiveSections] = useState<Record<string, boolean>>({
-    hero: false,
-    portfolio: false,
-    process: false,
-    services: false,
-  });
+  const [activeSections, setActiveSections] = useState<Record<string, boolean>>({});
 
   const toggleSection = (sectionId: string) => {
-    setActiveSections(prev => ({ ...prev, [sectionId]: true }));
+    setActiveSections(prev => ({ ...prev, [sectionId]: !prev[sectionId] }));
   };
 
   return (
@@ -74,29 +79,59 @@ export default function Home() {
         {/* Hero Section */}
         <div
           className={cn(
-            "py-32 transition-all duration-1000 ease-in-out cursor-pointer",
-            !activeSections['hero'] && "grayscale"
+            "py-32 transition-all duration-1000 ease-in-out",
           )}
           onClick={() => toggleSection('hero')}
         >
           <div className="flex flex-col items-center justify-center space-y-2">
              <h1 
-              className="text-6xl md:text-8xl font-serif text-center transition-colors duration-1000"
+              className={cn(
+                "text-6xl md:text-8xl font-serif text-center transition-colors duration-1000",
+                !activeSections['hero'] && "grayscale"
+                )}
               style={{
                 color: activeSections['hero'] ? 'var(--accent-orange)' : 'hsl(var(--foreground))',
               }}
             >
-              Ideas & Innovation
+              Aurora Performance
             </h1>
-            <p className="text-xl text-center text-muted-foreground">We are AKQA. A design and innovation company.</p>
+            <p className="text-xl text-center text-muted-foreground">Ideas, Innovation & Performance.</p>
           </div>
         </div>
+
+        {/* Differentiators Section */}
+        <div
+          className="py-24"
+        >
+          <h2 className="text-4xl font-serif tracking-tight text-center mb-16">Our Differentiators</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {differentiators.map((item) => (
+              <div 
+                key={item.title} 
+                className={cn(
+                  "p-8 text-left border border-border/20 rounded-lg transition-all duration-700 ease-in-out cursor-pointer",
+                  !activeSections[item.title] && "grayscale"
+                )}
+                onClick={() => toggleSection(item.title)}
+                style={{ 
+                  borderColor: activeSections[item.title] ? 'var(--accent-blue)' : 'hsl(var(--border))',
+                  boxShadow: activeSections[item.title] ? `0 0 20px var(--accent-blue-33)` : 'none',
+                }}
+              >
+                <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
+                  style={{ color: activeSections[item.title] ? 'var(--accent-blue)' : 'hsl(var(--foreground))' }}
+                >{item.title}</h3>
+                <p className="text-base text-muted-foreground">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
 
         {/* Portfolio Section */}
         <div
           className={cn(
-            "py-24 transition-all duration-1000 ease-in-out cursor-pointer",
-            !activeSections['portfolio'] && "grayscale"
+            "py-24 transition-all duration-1000 ease-in-out",
           )}
           onClick={() => toggleSection('portfolio')}
         >
@@ -105,7 +140,7 @@ export default function Home() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
             {portfolio.map((item) => (
-              <div key={item.title}>
+              <div key={item.title} className={cn(!activeSections['portfolio'] && "grayscale")}>
                  <div className="overflow-hidden rounded-lg mb-6 transition-all duration-1000"
                     style={{
                       boxShadow: activeSections['portfolio'] ? `0 0 30px ${item.color}40` : 'none',
@@ -134,8 +169,7 @@ export default function Home() {
         {/* Process Section */}
         <div
           className={cn(
-            "py-24 transition-all duration-1000 ease-in-out cursor-pointer",
-            !activeSections['process'] && "grayscale"
+            "py-24 transition-all duration-1000 ease-in-out",
           )}
           onClick={() => toggleSection('process')}
         >
@@ -143,7 +177,7 @@ export default function Home() {
           <div className="relative grid grid-cols-1 md:grid-cols-4 gap-8">
             <div className="absolute top-1/2 left-0 w-full h-px bg-border -translate-y-1/2 hidden md:block" />
             {processSteps.map((step, index) => (
-              <div key={step.title} className="relative flex items-start md:flex-col md:items-center text-left md:text-center">
+              <div key={step.title} className={cn("relative flex items-start md:flex-col md:items-center text-left md:text-center", !activeSections['process'] && "grayscale")}>
                 <div className="absolute top-0 left-3 md:top-1/2 md:left-0 md:-translate-y-1/2 w-px md:w-full h-full md:h-px bg-border md:hidden" />
                 <div 
                   className="flex-shrink-0 w-6 h-6 rounded-full bg-background border-2 flex items-center justify-center mr-6 md:mr-0 md:mb-6 z-10 transition-colors duration-1000"
@@ -166,8 +200,7 @@ export default function Home() {
         {/* Services Section */}
         <div
           className={cn(
-            "py-24 transition-all duration-1000 ease-in-out cursor-pointer",
-            !activeSections['services'] && "grayscale"
+            "py-24 transition-all duration-1000 ease-in-out",
           )}
           onClick={() => toggleSection('services')}
         >
@@ -178,7 +211,7 @@ export default function Home() {
             {services.map((service) => (
               <div 
                 key={service.title} 
-                className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000"
+                className={cn("bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000", !activeSections['services'] && "grayscale")}
                 style={{ 
                   borderColor: activeSections['services'] ? service.color : 'hsl(var(--border))',
                   boxShadow: activeSections['services'] ? `0 0 20px ${service.color}33` : 'none',
