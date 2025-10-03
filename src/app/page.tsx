@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Image from "next/image";
 import Link from 'next/link';
 import { Button } from "@/components/ui/button";
@@ -10,8 +10,6 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { servicesByCat } from '@/lib/services';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
-import { Textarea } from '@/components/ui/textarea';
-
 
 const portfolio = [
   {
@@ -130,11 +128,8 @@ export default function Home() {
     });
   };
   
-
   return (
-    <div 
-      className="w-full min-h-screen bg-background text-foreground"
-    >
+    <div className="w-full min-h-screen bg-background text-foreground">
       
       {/* Hero Section */}
       <div id="home" className="relative h-screen w-full overflow-hidden">
@@ -160,9 +155,7 @@ export default function Home() {
         </div>
       </div>
       
-      <div 
-        className={"container mx-auto px-4 md:px-6"}
-      >
+      <div className="container mx-auto px-4 md:px-6">
         
         {/* Portfolio Section */}
         <div
@@ -173,94 +166,92 @@ export default function Home() {
           )}
           onClick={() => handleSectionClick('portfolio')}
         >
-          <div>
-            <div className="text-center mb-24">
-                <h2 className="text-4xl font-serif tracking-tight">Our Work</h2>
-                <p className="text-muted-foreground mt-2">Transforming ideas into market-leading results.</p>
-            </div>
+          <div className="text-center mb-24">
+              <h2 className="text-4xl font-serif tracking-tight">Our Work</h2>
+              <p className="text-muted-foreground mt-2">Transforming ideas into market-leading results.</p>
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-              {mainPortfolio.slice(0,2).map((item, index) => (
-                <div key={item.title} className="flex flex-col">
-                   <div className="overflow-hidden rounded-lg mb-6"
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+            {mainPortfolio.slice(0,2).map((item, index) => (
+              <div key={item.title} className="flex flex-col">
+                 <div className="overflow-hidden rounded-lg mb-6"
+                    style={{
+                      boxShadow: `0 0 30px ${item.color}40`,
+                    }}
+                 >
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      width={800}
+                      height={600}
+                      className="w-full h-auto object-cover"
+                      data-ai-hint={item.imageHint}
+                    />
+                 </div>
+                <h3 className="text-2xl font-serif mb-2">{item.title}</h3>
+                <p className="text-base text-muted-foreground mb-4">{item.description}</p>
+
+                <Button variant="link" className="px-0 mt-auto" style={{color: item.color}}>
+                  View Case Study <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="md:col-start-2">
+                  {mainPortfolio.slice(2,3).map((item) => (
+                      <div key={item.title} className="flex flex-col">
+                          <div className="overflow-hidden rounded-lg mb-6"
+                              style={{
+                              boxShadow: `0 0 30px ${item.color}40`,
+                              }}
+                          >
+                              <Image
+                              src={item.image}
+                              alt={item.title}
+                              width={800}
+                              height={600}
+                              className="w-full h-auto object-cover"
+                              data-ai-hint={item.imageHint}
+                              />
+                          </div>
+                          <h3 className="text-2xl font-serif mb-2">{item.title}</h3>
+                          <p className="text-base text-muted-foreground mb-4">{item.description}</p>
+                          <Button variant="link" className="px-0 mt-auto" style={{color: item.color}}>
+                              View Case Study <ArrowRight className="w-4 h-4 ml-2" />
+                          </Button>
+                      </div>
+                  ))}
+              </div>
+          </div>
+
+          {secondaryPortfolio.length > 0 && (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+              {secondaryPortfolio.map((item) => (
+                  <div key={item.title} className="flex flex-col">
+                  <div className="overflow-hidden rounded-lg mb-6"
                       style={{
-                        boxShadow: `0 0 30px ${item.color}40`,
+                      boxShadow: `0 0 30px ${item.color}40`,
                       }}
-                   >
+                  >
                       <Image
-                        src={item.image}
-                        alt={item.title}
-                        width={800}
-                        height={600}
-                        className="w-full h-auto object-cover"
-                        data-ai-hint={item.imageHint}
+                      src={item.image}
+                      alt={item.title}
+                      width={800}
+                      height={600}
+                      className="w-full h-auto object-cover"
+                      data-ai-hint={item.imageHint}
                       />
-                   </div>
+                  </div>
                   <h3 className="text-2xl font-serif mb-2">{item.title}</h3>
                   <p className="text-base text-muted-foreground mb-4">{item.description}</p>
-
                   <Button variant="link" className="px-0 mt-auto" style={{color: item.color}}>
-                    View Case Study <ArrowRight className="w-4 h-4 ml-2" />
+                      View Case Study <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
-                </div>
+                  </div>
               ))}
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div className="md:col-start-2">
-                    {mainPortfolio.slice(2,3).map((item) => (
-                        <div key={item.title} className="flex flex-col">
-                            <div className="overflow-hidden rounded-lg mb-6"
-                                style={{
-                                boxShadow: `0 0 30px ${item.color}40`,
-                                }}
-                            >
-                                <Image
-                                src={item.image}
-                                alt={item.title}
-                                width={800}
-                                height={600}
-                                className="w-full h-auto object-cover"
-                                data-ai-hint={item.imageHint}
-                                />
-                            </div>
-                            <h3 className="text-2xl font-serif mb-2">{item.title}</h3>
-                            <p className="text-base text-muted-foreground mb-4">{item.description}</p>
-                            <Button variant="link" className="px-0 mt-auto" style={{color: item.color}}>
-                                View Case Study <ArrowRight className="w-4 h-4 ml-2" />
-                            </Button>
-                        </div>
-                    ))}
-                </div>
-            </div>
-
-            {secondaryPortfolio.length > 0 && (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
-                {secondaryPortfolio.map((item) => (
-                    <div key={item.title} className="flex flex-col">
-                    <div className="overflow-hidden rounded-lg mb-6"
-                        style={{
-                        boxShadow: `0 0 30px ${item.color}40`,
-                        }}
-                    >
-                        <Image
-                        src={item.image}
-                        alt={item.title}
-                        width={800}
-                        height={600}
-                        className="w-full h-auto object-cover"
-                        data-ai-hint={item.imageHint}
-                        />
-                    </div>
-                    <h3 className="text-2xl font-serif mb-2">{item.title}</h3>
-                    <p className="text-base text-muted-foreground mb-4">{item.description}</p>
-                    <Button variant="link" className="px-0 mt-auto" style={{color: item.color}}>
-                        View Case Study <ArrowRight className="w-4 h-4 ml-2" />
-                    </Button>
-                    </div>
-                ))}
-                </div>
-            )}
-          </div>
+              </div>
+          )}
         </div>
 
         {/* Differentiators Section */}
@@ -304,81 +295,79 @@ export default function Home() {
             )}
             onClick={() => handleSectionClick('process')}
         >
-          <div>
-            <h2 className="text-4xl font-serif tracking-tight text-center mb-16"
-              style={{ color: 'var(--accent-pink)' }}
-            >
-              Como Funciona o Processo Aurora Performance
-            </h2>
-            <div className="relative">
-              <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
-                
-                {/* Step 1: Challenge */}
-                <Card className="bg-card/50 border-border/20 text-center relative"
-                  style={{borderColor: 'var(--accent-pink)'}}
-                >
-                  <CardContent className="p-6">
-                    <ChallengeIcon className="w-12 h-12 mx-auto mb-4" style={{color: 'var(--accent-pink)'}}/>
-                    <h3 className="text-xl font-serif">O Desafio do Cliente</h3>
-                    <p className="text-muted-foreground text-sm mt-2">Tudo começa com uma necessidade: aumentar vendas, lançar um produto, ou construir uma marca forte.</p>
-                  </CardContent>
-                  <ArrowConnector className="top-1/2 -right-[60px] hidden lg:block" />
-                </Card>
+          <h2 className="text-4xl font-serif tracking-tight text-center mb-16"
+            style={{ color: 'var(--accent-pink)' }}
+          >
+            Como Funciona o Processo Aurora Performance
+          </h2>
+          <div className="relative">
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+              
+              {/* Step 1: Challenge */}
+              <Card className="bg-card/50 border-border/20 text-center relative"
+                style={{borderColor: 'var(--accent-pink)'}}
+              >
+                <CardContent className="p-6">
+                  <ChallengeIcon className="w-12 h-12 mx-auto mb-4" style={{color: 'var(--accent-pink)'}}/>
+                  <h3 className="text-xl font-serif">O Desafio do Cliente</h3>
+                  <p className="text-muted-foreground text-sm mt-2">Tudo começa com uma necessidade: aumentar vendas, lançar um produto, ou construir uma marca forte.</p>
+                </CardContent>
+                <ArrowConnector className="top-1/2 -right-[60px] hidden lg:block" />
+              </Card>
 
-                {/* Step 2: Diagnosis */}
-                <Card className="bg-card/50 border-border/20 text-center relative"
-                 style={{borderColor: 'var(--accent-pink)'}}
-                >
-                  <CardContent className="p-6">
-                    <DiagnosisIcon className="w-12 h-12 mx-auto mb-4" style={{color: 'var(--accent-pink)'}}/>
-                    <h3 className="text-xl font-serif">Diagnóstico</h3>
-                    <p className="text-muted-foreground text-sm mt-2">Analisamos o mercado, o público e a concorrência para entender o cenário completo.</p>
-                  </CardContent>
-                  <ArrowConnector className="top-1/2 -right-[60px] hidden lg:block" />
-                </Card>
+              {/* Step 2: Diagnosis */}
+              <Card className="bg-card/50 border-border/20 text-center relative"
+               style={{borderColor: 'var(--accent-pink)'}}
+              >
+                <CardContent className="p-6">
+                  <DiagnosisIcon className="w-12 h-12 mx-auto mb-4" style={{color: 'var(--accent-pink)'}}/>
+                  <h3 className="text-xl font-serif">Diagnóstico</h3>
+                  <p className="text-muted-foreground text-sm mt-2">Analisamos o mercado, o público e a concorrência para entender o cenário completo.</p>
+                </CardContent>
+                <ArrowConnector className="top-1/2 -right-[60px] hidden lg:block" />
+              </Card>
 
-                {/* Step 3: Strategy */}
-                <Card className="bg-card/50 border-border/20 text-center relative"
-                 style={{borderColor: 'var(--accent-pink)'}}
-                >
-                  <CardContent className="p-6">
-                    <StrategyIcon className="w-12 h-12 mx-auto mb-4" style={{color: 'var(--accent-pink)'}}/>
-                    <h3 className="text-xl font-serif">Estratégia Personalizada</h3>
-                    <p className="text-muted-foreground text-sm mt-2">Criamos uma jornada única, conectando serviços como Branding, Copy e Tráfego para atingir o objetivo.</p>
-                  </CardContent>
-                   <ArrowConnector className="top-1/2 -right-[60px] hidden lg:block" />
-                </Card>
-                
-                {/* Step 4: Execution */}
-                <Card className="bg-card/50 border-border/20 text-center relative"
-                 style={{borderColor: 'var(--accent-pink)'}}
-                >
-                  <CardContent className="p-6">
-                    <ExecutionIcon className="w-12 h-12 mx-auto mb-4" style={{color: 'var(--accent-pink)'}}/>
-                    <h3 className="text-xl font-serif">Execução Integrada</h3>
-                    <p className="text-muted-foreground text-sm mt-2">Nossa equipe executa o plano com excelência, do vídeo à automação, garantindo coesão e impacto.</p>
-                  </CardContent>
-                  <ArrowConnector className="top-1/2 -right-[60px] hidden lg:block" />
-                </Card>
+              {/* Step 3: Strategy */}
+              <Card className="bg-card/50 border-border/20 text-center relative"
+               style={{borderColor: 'var(--accent-pink)'}}
+              >
+                <CardContent className="p-6">
+                  <StrategyIcon className="w-12 h-12 mx-auto mb-4" style={{color: 'var(--accent-pink)'}}/>
+                  <h3 className="text-xl font-serif">Estratégia Personalizada</h3>
+                  <p className="text-muted-foreground text-sm mt-2">Criamos uma jornada única, conectando serviços como Branding, Copy e Tráfego para atingir o objetivo.</p>
+                </CardContent>
+                 <ArrowConnector className="top-1/2 -right-[60px] hidden lg:block" />
+              </Card>
+              
+              {/* Step 4: Execution */}
+              <Card className="bg-card/50 border-border/20 text-center relative"
+               style={{borderColor: 'var(--accent-pink)'}}
+              >
+                <CardContent className="p-6">
+                  <ExecutionIcon className="w-12 h-12 mx-auto mb-4" style={{color: 'var(--accent-pink)'}}/>
+                  <h3 className="text-xl font-serif">Execução Integrada</h3>
+                  <p className="text-muted-foreground text-sm mt-2">Nossa equipe executa o plano com excelência, do vídeo à automação, garantindo coesão e impacto.</p>
+                </CardContent>
+                <ArrowConnector className="top-1/2 -right-[60px] hidden lg:block" />
+              </Card>
 
-                {/* Step 5: Result */}
-                <Card className="bg-card/50 border-border/20 text-center"
-                 style={{borderColor: 'var(--accent-pink)'}}
-                >
-                  <CardContent className="p-6">
-                    <ResultIcon className="w-12 h-12 mx-auto mb-4" style={{color: 'var(--accent-pink)'}}/>
-                    <h3 className="text-xl font-serif">Resultados e Performance</h3>
-                    <div className="flex flex-col items-center gap-2 mt-2">
-                        <Avatar>
-                            <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-                            <AvatarFallback>CN</AvatarFallback>
-                        </Avatar>
-                        <p className="text-muted-foreground text-sm">"O processo foi transparente e os resultados superaram nossas expectativas. +300% em leads!"</p>
-                        <p className="text-sm font-bold">- CEO, TechCorp</p>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
+              {/* Step 5: Result */}
+              <Card className="bg-card/50 border-border/20 text-center"
+               style={{borderColor: 'var(--accent-pink)'}}
+              >
+                <CardContent className="p-6">
+                  <ResultIcon className="w-12 h-12 mx-auto mb-4" style={{color: 'var(--accent-pink)'}}/>
+                  <h3 className="text-xl font-serif">Resultados e Performance</h3>
+                  <div className="flex flex-col items-center gap-2 mt-2">
+                      <Avatar>
+                          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+                          <AvatarFallback>CN</AvatarFallback>
+                      </Avatar>
+                      <p className="text-muted-foreground text-sm">"O processo foi transparente e os resultados superaram nossas expectativas. +300% em leads!"</p>
+                      <p className="text-sm font-bold">- CEO, TechCorp</p>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
           </div>
         </div>
@@ -392,21 +381,64 @@ export default function Home() {
             )}
             onClick={() => handleSectionClick('services')}
         >
-          <div>
-            <div className="text-center mb-16">
-              <h2 className="text-4xl font-serif tracking-tight">Our Services</h2>
-              <p className="text-muted-foreground mt-2">Explore our services individually or ask us how they can be combined into a custom journey for your brand.</p>
-            </div>
-            <Tabs defaultValue="design" className="w-full">
-              <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="design">Design</TabsTrigger>
-                <TabsTrigger value="content">Content</TabsTrigger>
-                <TabsTrigger value="strategy">Strategy</TabsTrigger>
-              </TabsList>
-              <TabsContent value="design">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
-                  {servicesByCat.design.map((service) => (
-                    <Link href={`/services?category=design#${service.slug}`} key={service.title} passHref>
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-serif tracking-tight">Our Services</h2>
+            <p className="text-muted-foreground mt-2">Explore our services individually or ask us how they can be combined into a custom journey for your brand.</p>
+          </div>
+          <Tabs defaultValue="design" className="w-full">
+            <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="design">Design</TabsTrigger>
+              <TabsTrigger value="content">Content</TabsTrigger>
+              <TabsTrigger value="strategy">Strategy</TabsTrigger>
+            </TabsList>
+            <TabsContent value="design">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                {servicesByCat.design.map((service) => (
+                  <Link href={`/services?category=design#${service.slug}`} key={service.title} passHref>
+                    <div 
+                      className="bg-card p-8 text-center border border-border/20 rounded-lg cursor-pointer h-full"
+                      style={{ 
+                        borderColor: service.color,
+                        boxShadow: `0 0 20px ${service.color}33`,
+                      }}
+                    >
+                      <h3 className="text-2xl font-serif mb-3"
+                       style={{ 
+                          color: service.color,
+                        }}
+                      >{service.title}</h3>
+                      <p className="text-base text-muted-foreground">{service.description}</p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </TabsContent>
+            <TabsContent value="content">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                {servicesByCat.content.map((service) => (
+                  <Link href={`/services?category=content#${service.slug}`} key={service.title} passHref>
+                    <div 
+                      className="bg-card p-8 text-center border border-border/20 rounded-lg cursor-pointer h-full"
+                      style={{ 
+                        borderColor: service.color,
+                        boxShadow: `0 0 20px ${service.color}33`,
+                      }}
+                    >
+                      <h3 className="text-2xl font-serif mb-3"
+                       style={{ 
+                          color: service.color,
+                        }}
+                      >{service.title}</h3>
+                      <p className="text-base text-muted-foreground">{service.description}</p>
+                    </div>
+                   </Link>
+                  ))}
+                </div>
+            </TabsContent>
+            <TabsContent value="strategy">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                  {servicesByCat.strategy.map((service) => (
+                   <Link href={`/services?category=strategy#${service.slug}`} key={service.title} passHref>
                       <div 
                         className="bg-card p-8 text-center border border-border/20 rounded-lg cursor-pointer h-full"
                         style={{ 
@@ -424,53 +456,8 @@ export default function Home() {
                     </Link>
                   ))}
                 </div>
-              </TabsContent>
-              <TabsContent value="content">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
-                  {servicesByCat.content.map((service) => (
-                    <Link href={`/services?category=content#${service.slug}`} key={service.title} passHref>
-                      <div 
-                        className="bg-card p-8 text-center border border-border/20 rounded-lg cursor-pointer h-full"
-                        style={{ 
-                          borderColor: service.color,
-                          boxShadow: `0 0 20px ${service.color}33`,
-                        }}
-                      >
-                        <h3 className="text-2xl font-serif mb-3"
-                         style={{ 
-                            color: service.color,
-                          }}
-                        >{service.title}</h3>
-                        <p className="text-base text-muted-foreground">{service.description}</p>
-                      </div>
-                     </Link>
-                    ))}
-                  </div>
-              </TabsContent>
-              <TabsContent value="strategy">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
-                    {servicesByCat.strategy.map((service) => (
-                     <Link href={`/services?category=strategy#${service.slug}`} key={service.title} passHref>
-                        <div 
-                          className="bg-card p-8 text-center border border-border/20 rounded-lg cursor-pointer h-full"
-                          style={{ 
-                            borderColor: service.color,
-                            boxShadow: `0 0 20px ${service.color}33`,
-                          }}
-                        >
-                          <h3 className="text-2xl font-serif mb-3"
-                           style={{ 
-                              color: service.color,
-                            }}
-                          >{service.title}</h3>
-                          <p className="text-base text-muted-foreground">{service.description}</p>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-              </TabsContent>
-            </Tabs>
-          </div>
+            </TabsContent>
+          </Tabs>
         </div>
 
          {/* AI-Powered Case Study Categorizer */}
