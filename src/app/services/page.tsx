@@ -1,6 +1,7 @@
 'use client';
 
 import { Suspense } from 'react';
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -77,9 +78,11 @@ function ServicesPageContent() {
                       <p className="text-base text-muted-foreground">{service.description}</p>
                     </CardContent>
                     <div className="p-6 pt-0 mt-auto">
-                        <Button variant="link" style={{color: service.color}}>
-                            Learn More <ArrowRight className="w-4 h-4 ml-2" />
-                        </Button>
+                        <Link href={`/services?category=${cat}#${service.slug}`} passHref>
+                            <Button variant="link" style={{color: service.color}}>
+                                Learn More <ArrowRight className="w-4 h-4 ml-2" />
+                            </Button>
+                        </Link>
                     </div>
                   </Card>
                 ))}
