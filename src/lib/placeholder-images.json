@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "portfolio-1",
+      "description": "A focused team collaborating in a modern office.",
+      "imageUrl": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxidXNpbmVzcyUyMHRlYW18ZW58MHx8fHwxNzU5NDczMjU1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "business team"
+    },
+    {
+      "id": "portfolio-2",
+      "description": "Data visualization on a sleek digital dashboard.",
+      "imageUrl": "https://images.unsplash.com/photo-1542744173-05336fcc7ad4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkYXRhJTIwYW5hbHl0aWNzfGVufDB8fHx8MTc1OTQ0OTg5Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data analytics"
+    },
+    {
+      "id": "portfolio-3",
+      "description": "Creative mind-mapping session on a whiteboard.",
+      "imageUrl": "https://images.unsplash.com/photo-1624555130581-1d9cca783bc0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjcmVhdGl2ZSUyMHN0cmF0ZWd5fGVufDB8fHx8MTc1OTQ5ODUzMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "creative strategy"
+    },
+    {
+      "id": "portfolio-4",
+      "description": "A person engaging with social media on a smartphone.",
+      "imageUrl": "https://images.unsplash.com/photo-1603145733146-ae562a55031e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzb2NpYWwlMjBtZWRpYXxlbnwwfHx8fDE3NTk0Njk5MjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "social media"
+    },
+    {
+      "id": "portfolio-5",
+      "description": "High-quality video production setup.",
+      "imageUrl": "https://images.unsplash.com/photo-1612548403247-aa2873e9422d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dmlkZW8lMjBwcm9kdWN0aW9ufGVufDB8fHx8MTc1OTQ4NjI2Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "video production"
+    },
+    {
+      "id": "portfolio-6",
+      "description": "An online store interface on a laptop screen.",
+      "imageUrl": "https://images.unsplash.com/photo-1487014679447-9f8336841d58?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxlY29tbWVyY2UlMjB3ZWJzaXRlfGVufDB8fHx8MTc1OTM4MzE5N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ecommerce website"
+    },
+    {
+      "id": "service-seo",
+      "description": "Magnifying glass over a search engine results page.",
+      "imageUrl": "https://images.unsplash.com/photo-1686061592689-312bbfb5c055?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzZW8lMjBhbmFseXRpY3N8ZW58MHx8fHwxNzU5NDA2MzIzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "seo analytics"
+    },
+    {
+      "id": "service-copy",
+      "description": "A vintage typewriter with a blank page.",
+      "imageUrl": "https://images.unsplash.com/photo-1642543492563-173752101d4c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3cml0aW5nJTIwY29weXxlbnwwfHx8fDE3NTk0OTg1MzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "writing copy"
+    },
+    {
+      "id": "service-video",
+      "description": "A professional camera on a tripod.",
+      "imageUrl": "https://images.unsplash.com/photo-1543238825-81c363fc698c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjYW1lcmElMjBlcXVpcG1lbnR8ZW58MHx8fHwxNzU5NDgzMTExfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "camera equipment"
+    },
+    {
+      "id": "service-traffic",
+      "description": "Abstract light trails representing data flow.",
+      "imageUrl": "https://images.unsplash.com/photo-1748609339084-ea43ec1b8fbb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkaWdpdGFsJTIwdHJhZmZpY3xlbnwwfHx8fDE3NTk0OTg1MzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "digital traffic"
+    },
+    {
+      "id": "service-branding",
+      "description": "A collection of branded materials like business cards and letterheads.",
+      "imageUrl": "https://images.unsplash.com/photo-1613759612065-d5971d32ca49?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxicmFuZCUyMGlkZW50aXR5fGVufDB8fHx8MTc1OTQ5ODUzMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "brand identity"
+    },
+    {
+      "id": "service-social",
+      "description": "A grid of social media profile pictures.",
+      "imageUrl": "https://images.unsplash.com/photo-1611926653458-09294b3142bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzb2NpYWwlMjBuZXR3b3JrfGVufDB8fHx8MTc1OTQ5ODUzMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "social network"
+    }
+  ]
 }
