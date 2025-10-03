@@ -136,9 +136,9 @@ export default function Home() {
           muted
           playsInline
           className="absolute top-0 left-0 w-full h-full object-cover z-0"
-          poster="https://images.pexels.com/photos/3194223/pexels-photo-3194223.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260"
+          poster="https://images.pexels.com/photos/1905048/pexels-photo-1905048.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260"
         >
-          <source src="https://videos.pexels.com/video-files/3194223/3194223-hd_1920_1080_25fps.mp4" type="video/mp4" />
+          <source src="https://videos.pexels.com/video-files/1905048/1905048-hd_1920_1080_25fps.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
         <div className="absolute top-0 left-0 w-full h-full bg-black/60 z-10"></div>
