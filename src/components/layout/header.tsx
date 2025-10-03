@@ -1,46 +1,48 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/logo";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
-import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export function Header() {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b">
-      <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
+    <header className="absolute top-0 left-0 right-0 z-50 bg-white">
+      <div className="container mx-auto flex h-24 items-center justify-between px-4 md:px-6">
         <Link href="/">
           <Logo />
-          <span className="sr-only">SynergyFlow Home</span>
+          <span className="sr-only">AKQA Home</span>
         </Link>
         <nav className="hidden items-center gap-8 md:flex">
           <Link
-            href="/#portfolio"
-            className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+            href="#"
+            className="text-sm font-medium text-black transition-colors hover:text-gray-700"
           >
-            Portfólio
+            Work
           </Link>
           <Link
-            href="/services"
-            className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+            href="#"
+            className="text-sm font-medium text-black transition-colors hover:text-gray-700"
           >
-            Serviços
+            Expertise
           </Link>
            <Link
-            href="/admin/categorize"
-            className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+            href="#"
+            className="text-sm font-medium text-black transition-colors hover:text-gray-700"
           >
-            AI Tool
+            Careers
           </Link>
-          <Button asChild>
-            <Link href="#contact">Entre em Contato <ArrowRight className="ml-2" /></Link>
-          </Button>
+          <Link
+            href="#"
+            className="text-sm font-medium text-black transition-colors hover:text-gray-700"
+          >
+            Studios
+          </Link>
         </nav>
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="md:hidden">
+            <Button variant="ghost" size="icon" className="md:hidden text-black">
               <Menu className="h-6 w-6" />
-              <span className="sr-only">Abrir menu</span>
+              <span className="sr-only">Open menu</span>
             </Button>
           </SheetTrigger>
           <SheetContent side="right">
@@ -49,26 +51,29 @@ export function Header() {
                 <Logo />
                </Link>
               <Link
-                href="/#portfolio"
-                className="flex w-full items-center py-2 text-lg font-medium"
+                href="#"
+                className="flex w-full items-center py-2 text-lg font-medium text-black"
               >
-                Portfólio
+                Work
               </Link>
               <Link
-                href="/services"
-                className="flex w-full items-center py-2 text-lg font-medium"
+                href="#"
+                className="flex w-full items-center py-2 text-lg font-medium text-black"
               >
-                Serviços
+                Expertise
               </Link>
               <Link
-                href="/admin/categorize"
-                className="flex w-full items-center py-2 text-lg font-medium"
+                href="#"
+                className="flex w-full items-center py-2 text-lg font-medium text-black"
               >
-                AI Tool
+                Careers
               </Link>
-              <Button asChild className="mt-4">
-                <Link href="#contact">Entre em Contato<ArrowRight className="ml-2" /></Link>
-              </Button>
+              <Link
+                href="#"
+                className="flex w-full items-center py-2 text-lg font-medium text-black"
+              >
+                Studios
+              </Link>
             </div>
           </SheetContent>
         </Sheet>

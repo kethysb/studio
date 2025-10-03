@@ -2,8 +2,8 @@ import { cn } from "@/lib/utils"
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <div className={cn("font-headline text-2xl font-bold tracking-tight text-foreground", className)}>
-      SynergyFlow
+    <div className={cn("text-2xl font-medium tracking-[0.2em] text-black", className)}>
+      AKQA
     </div>
   )
 }
