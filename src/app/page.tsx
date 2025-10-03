@@ -121,6 +121,10 @@ export default function Home() {
     setActiveSections(prev => ({ ...prev, [sectionId]: !prev[sectionId] }));
   };
 
+  const mainPortfolio = portfolio.slice(0, 3);
+  const secondaryPortfolio = portfolio.slice(3);
+
+
   return (
     <div className="w-full min-h-screen bg-background text-foreground">
       <div className="container mx-auto px-4 md:px-6">
@@ -146,12 +150,9 @@ export default function Home() {
               <p className="text-xl text-center text-muted-foreground">Ideas, Innovation & Performance.</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-6 gap-8">
-              {portfolio.map((item, index) => (
-                <div key={item.title} className={cn(
-                  "flex flex-col",
-                  index < 2 ? "md:col-span-3" : "md:col-span-2"
-                )}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+              {mainPortfolio.slice(0,2).map((item, index) => (
+                <div key={item.title} className="flex flex-col">
                    <div className="overflow-hidden rounded-lg mb-6 transition-all duration-1000"
                       style={{
                         boxShadow: activeSections['home'] ? `0 0 30px ${item.color}40` : 'none',
@@ -175,6 +176,61 @@ export default function Home() {
                 </div>
               ))}
             </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="md:col-start-2">
+                    {mainPortfolio.slice(2,3).map((item) => (
+                        <div key={item.title} className="flex flex-col">
+                            <div className="overflow-hidden rounded-lg mb-6 transition-all duration-1000"
+                                style={{
+                                boxShadow: activeSections['home'] ? `0 0 30px ${item.color}40` : 'none',
+                                }}
+                            >
+                                <Image
+                                src={item.image}
+                                alt={item.title}
+                                width={800}
+                                height={600}
+                                className="w-full h-auto object-cover"
+                                data-ai-hint={item.imageHint}
+                                />
+                            </div>
+                            <h3 className="text-2xl font-serif mb-2">{item.title}</h3>
+                            <p className="text-base text-muted-foreground mb-4">{item.description}</p>
+                            <Button variant="link" className="px-0 mt-auto" style={{color: activeSections['home'] ? item.color : 'hsl(var(--primary))'}}>
+                                View Case Study <ArrowRight className="w-4 h-4 ml-2" />
+                            </Button>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            {secondaryPortfolio.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+                {secondaryPortfolio.map((item) => (
+                    <div key={item.title} className="flex flex-col">
+                    <div className="overflow-hidden rounded-lg mb-6 transition-all duration-1000"
+                        style={{
+                        boxShadow: activeSections['home'] ? `0 0 30px ${item.color}40` : 'none',
+                        }}
+                    >
+                        <Image
+                        src={item.image}
+                        alt={item.title}
+                        width={800}
+                        height={600}
+                        className="w-full h-auto object-cover"
+                        data-ai-hint={item.imageHint}
+                        />
+                    </div>
+                    <h3 className="text-2xl font-serif mb-2">{item.title}</h3>
+                    <p className="text-base text-muted-foreground mb-4">{item.description}</p>
+                    <Button variant="link" className="px-0 mt-auto" style={{color: activeSections['home'] ? item.color : 'hsl(var(--primary))'}}>
+                        View Case Study <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                    </div>
+                ))}
+                </div>
+            )}
           </div>
         </div>
 
@@ -401,5 +457,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
