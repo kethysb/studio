@@ -24,35 +24,35 @@ const portfolio = [
   {
     title: "Project Beta",
     description: "A viral digital marketing campaign for a global fashion brand, reaching over 50 million unique users. Behind the Scenes: We had to produce content across three continents on a tight deadline. It was a logistical puzzle that our team solved with incredible grace and precision.",
-    image: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdXN0YWluYWJsZSUyMGZhc2hpb258ZW58MHx8fHwxNzU5NTU2NDI3fDA&ixlib-rb-4.1.0&q=80&w=1080",
+    image: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdXN0YWluYWJsZSUyMGZhc2hpb258ZW58MHx8fHwxNzU5NTU2NDI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: "haute couture",
     color: 'var(--accent-pink)'
   },
   {
     title: "Project Gamma",
     description: "An award-winning website redesign for an e-commerce platform, boosting conversions by 40%. From Before to After: We transformed a cluttered, confusing interface into a clean, intuitive shopping experience that felt like a luxury boutique.",
-    image: "https://images.unsplash.com/photo-1516259762381-22954d7d3ad2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb2RpbmclMjBhdCUyMGRhc2h8ZW58MHx8fHwxNzU5NTU2OTMxfDA&ixlib-rb-4.1.0&q=80&w=1080",
+    image: "https://images.unsplash.com/photo-1516259762381-22954d7d3ad2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb2RpbmclMjBhdCUyMGRhc2h8ZW58MHx8fHwxNzU5NTU2OTMxfDA&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: "data analysis",
     color: 'var(--accent-blue)'
   },
   {
     title: "Project Delta",
     description: "Launched a new line of luxury skincare products, achieving market leadership in 6 months. Behind the Scenes: The key was crafting a narrative around natural ingredients that felt both scientific and soulful, a balance we found through dozens of story iterations.",
-    image: "https://images.unsplash.com/photo-1598440947619-2c35fc93c9ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxuYXR1cmFsJTIwY29zbWV0aWNzfGVufDB8fHx8fDE3NTk1NTY2MDN8MA&ixlib-rb-4.1.0&q=80&w=1080",
+    image: "https://images.unsplash.com/photo-1598440947619-2c35fc93c9ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxuYXR1cmFsJTIwY29zbWV0aWNzfGVufDB8fHx8fDE3NTk1NTY2MDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: "luxury skincare",
     color: 'var(--accent-orange)'
   },
   {
     title: "Project Epsilon",
     description: "Developed a content strategy that tripled organic traffic for a B2B SaaS company. Behind the Scenes: The client's technical jargon was dense. Our breakthrough came from creating an internal 'translator's guide' to turn complex features into compelling stories.",
-    image: "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb2Rpbmd8ZW58MHx8fHwxNzU5NTU3MDM4fDA&ixlib-rb-4.1.0&q=80&w=1080",
+    image: "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb2Rpbmd8ZW58MHx8fHwxNzU5NTU3MDM4fDA&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: "data strategy",
     color: 'var(--accent-pink)'
   },
   {
     title: "Project Zeta",
     description: "Crafted a new brand voice for a historic publishing house, engaging a new generation of readers. Behind the Scenes: We spent a week in their archives, reading old letters to capture the founder's original spirit before modernizing it for a digital audience.",
-    image: "https://images.unsplash.com/photo-1588282322673-c31965a75c3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxib29rc3xlbnwwfHx8fDE3NTk0ODQxMDF8MA&ixlib-rb-4.1.0&q=80&w=1080",
+    image: "https://images.unsplash.com/photo-1588282322673-c31965a75c3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxib29rc3xlbnwwfHx8fDE3NTk0ODQxMDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: "elegant writing",
     color: 'var(--accent-blue)'
   }
@@ -138,7 +138,7 @@ export default function Home() {
           className="absolute top-0 left-0 w-full h-full object-cover z-0"
           poster="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
         >
-          <source src="https://videos.pexels.com/video-files/3129957/3129957-hd_1920_1080_25fps.mp4" type="video/mp4" />
+          <source src="https://videos.pexels.com/video-files/3209828/3209828-hd_1920_1080_25fps.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
         <div className="absolute top-0 left-0 w-full h-full bg-black/60 z-10"></div>
