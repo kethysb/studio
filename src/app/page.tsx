@@ -55,7 +55,7 @@ export default function Home() {
   });
 
   const toggleSection = (sectionId: string) => {
-    setActiveSections(prev => ({ ...prev, [sectionId]: !prev[sectionId] }));
+    setActiveSections(prev => ({ ...prev, [sectionId]: true }));
   };
 
   return (
