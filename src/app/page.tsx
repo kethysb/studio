@@ -24,14 +24,14 @@ const portfolio = [
   {
     title: "Project Beta",
     description: "A viral digital marketing campaign for a global fashion brand, reaching over 50 million unique users. Behind the Scenes: We had to produce content across three continents on a tight deadline. It was a logistical puzzle that our team solved with incredible grace and precision.",
-    image: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdXN0YWluYWJsZSUyMGZhc2hpb258ZW58MHx8fHwxNzU5NTU2NDI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+    image: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdXN0YWluYWJsZSUyMGZhc2hpb258ZW58MHx8fHwxNzU5NTU2NDI3fDA&ixlib-rb-4.1.0&q=80&w=1080",
     imageHint: "haute couture",
     color: 'var(--accent-pink)'
   },
   {
     title: "Project Gamma",
     description: "An award-winning website redesign for an e-commerce platform, boosting conversions by 40%. From Before to After: We transformed a cluttered, confusing interface into a clean, intuitive shopping experience that felt like a luxury boutique.",
-    image: "https://images.unsplash.com/photo-1516259762381-22954d7d3ad2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb2RpbmclMjBhdCUyMGRhc2h8ZW58MHx8fHwxNzU5NTU2OTMxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+    image: "https://images.unsplash.com/photo-1516259762381-22954d7d3ad2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb2RpbmclMjBhdCUyMGRhc2h8ZW58MHx8fHwxNzU5NTU2OTMxfDA&ixlib-rb-4.1.0&q=80&w=1080",
     imageHint: "data analysis",
     color: 'var(--accent-blue)'
   },
@@ -136,9 +136,9 @@ export default function Home() {
           muted
           playsInline
           className="absolute top-0 left-0 w-full h-full object-cover z-0"
-          poster="https://images.pexels.com/photos/1905048/pexels-photo-1905048.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260"
+          poster="https://images.pexels.com/photos/1943472/pexels-photo-1943472.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260"
         >
-          <source src="https://videos.pexels.com/video-files/1905048/1905048-hd_1920_1080_25fps.mp4" type="video/mp4" />
+          <source src="https://videos.pexels.com/video-files/3209828/3209828-hd_1920_1080_25fps.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
         <div className="absolute top-0 left-0 w-full h-full bg-black/60 z-10"></div>
