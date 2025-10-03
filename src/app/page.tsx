@@ -48,14 +48,18 @@ const portfolio = [
 ];
 
 export default function Home() {
-  const [activeSections, setActiveSections] = useState<Record<string, boolean>>({});
+  const [activeSections, setActiveSections] = useState<Record<string, boolean>>({
+    hero: false,
+    services: false,
+    portfolio: false,
+  });
 
   const toggleSection = (sectionId: string) => {
     setActiveSections(prev => ({ ...prev, [sectionId]: !prev[sectionId] }));
   };
 
   return (
-    <div className="w-full min-h-screen bg-background text-foreground transition-all duration-500">
+    <div className="w-full min-h-screen bg-background text-foreground">
       <div className="container mx-auto px-4 md:px-6">
         
         {/* Hero Section */}
@@ -68,10 +72,9 @@ export default function Home() {
         >
           <div className="flex flex-col items-center justify-center space-y-2">
              <h1 
-              className="text-6xl md:text-8xl font-serif text-center"
+              className="text-6xl md:text-8xl font-serif text-center transition-colors duration-1000"
               style={{
                 color: activeSections['hero'] ? 'var(--accent-orange)' : 'hsl(var(--foreground))',
-                transition: 'color 1s ease'
               }}
             >
               Ideas & Innovation
@@ -95,17 +98,15 @@ export default function Home() {
             {services.map((service) => (
               <div 
                 key={service.title} 
-                className="bg-card p-8 text-center border border-border/20 rounded-lg"
+                className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000"
                 style={{ 
                   borderColor: activeSections['services'] ? service.color : 'hsl(var(--border))',
                   boxShadow: activeSections['services'] ? `0 0 20px ${service.color}33` : 'none',
-                  transition: 'border-color 1s ease, box-shadow 1s ease'
                 }}
               >
-                <h3 className="text-2xl font-serif mb-3"
+                <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
                  style={{ 
                     color: activeSections['services'] ? service.color : 'hsl(var(--foreground))',
-                    transition: 'color 1s ease'
                   }}
                 >{service.title}</h3>
                 <p className="text-base text-muted-foreground">{service.description}</p>
@@ -128,10 +129,9 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
             {portfolio.map((item) => (
               <div key={item.title}>
-                 <div className="overflow-hidden rounded-lg mb-6"
+                 <div className="overflow-hidden rounded-lg mb-6 transition-all duration-1000"
                     style={{
                       boxShadow: activeSections['portfolio'] ? `0 0 30px ${item.color}40` : 'none',
-                      transition: 'box-shadow 1s ease'
                     }}
                  >
                     <Image
