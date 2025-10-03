@@ -26,6 +26,7 @@ export interface Project {
   services: Service[];
   image: ImagePlaceholder;
   reasoning: string;
+  size: 'w-full' | 'w-2/3' | 'w-1/3';
 }
 
 export interface Journey {
@@ -105,7 +106,8 @@ export const projects: Project[] = [
         result: 'Aquisição de 5.000 clientes premium nos primeiros seis meses, com um ticket médio 30% acima do esperado e um Custo de Aquisição (CAC) 20% abaixo da média do setor.',
         services: [getService('branding'), getService('seo'), getService('traffic')],
         image: images['portfolio-1'],
-        reasoning: 'O principal aprendizado foi que, para um público sofisticado, a autoridade do conteúdo precede a conversão. Ao investir pesado em inteligência de mercado e branding, construímos uma base de confiança sólida que tornou a mídia paga mais eficiente.'
+        reasoning: 'O principal aprendizado foi que, para um público sofisticado, a autoridade do conteúdo precede a conversão. Ao investir pesado em inteligência de mercado e branding, construímos uma base de confiança sólida que tornou a mídia paga mais eficiente.',
+        size: 'w-2/3',
     },
     {
         id: 'proj-2',
@@ -116,7 +118,8 @@ export const projects: Project[] = [
         result: 'Aumento de 300% no engajamento nas redes sociais entre o público de 18-25 anos, e um crescimento de 40% nas vendas online, provando que a nova audiência tinha poder de compra.',
         services: [getService('social'), getService('video'), getService('copy')],
         image: images['portfolio-2'],
-        reasoning: 'Entendemos que a nova geração de luxo busca autenticidade e narrativa, não apenas o logotipo. Ao dar à marca uma voz culturalmente relevante e visualmente impactante, criamos desejo e tornamos a Aethel um objeto de conversa.'
+        reasoning: 'Entendemos que a nova geração de luxo busca autenticidade e narrativa, não apenas o logotipo. Ao dar à marca uma voz culturalmente relevante e visualmente impactante, criamos desejo e tornamos a Aethel um objeto de conversa.',
+        size: 'w-1/3',
     },
     {
         id: 'proj-3',
@@ -127,7 +130,8 @@ export const projects: Project[] = [
         result: 'Redução de 50% no ciclo de vendas. Aumento de 60% na geração de MQLs (Marketing Qualified Leads), com os vendedores reportando que os leads chegavam muito mais educados sobre a solução.',
         services: [getService('seo'), getService('copy'), getService('video')],
         image: images['portfolio-3'],
-        reasoning: 'No B2B, a educação é a melhor forma de venda. Ao traduzir a complexidade técnica em valor de negócio tangível, aceleramos a jornada de compra e qualificamos melhor os leads, otimizando o tempo da equipe de vendas.'
+        reasoning: 'No B2B, a educação é a melhor forma de venda. Ao traduzir a complexidade técnica em valor de negócio tangível, aceleramos a jornada de compra e qualificamos melhor os leads, otimizando o tempo da equipe de vendas.',
+        size: 'w-1/3',
     },
     {
         id: 'proj-4',
@@ -138,7 +142,8 @@ export const projects: Project[] = [
         result: 'Crescimento de 400% no conteúdo gerado pelo usuário (UGC) com a hashtag da marca. A taxa de recompra entre os membros da comunidade foi 2.5x maior que a de clientes normais.',
         services: [getService('social'), getService('video'), getService('branding')],
         image: images['portfolio-4'],
-        reasoning: 'O luxo moderno é sobre pertencimento. Ao criar um espaço onde os clientes se sentem vistos e valorizados, transformamos a compra de um produto em uma assinatura de um estilo de vida, gerando uma lealdade que transcende o preço.'
+        reasoning: 'O luxo moderno é sobre pertencimento. Ao criar um espaço onde os clientes se sentem vistos e valorizados, transformamos a compra de um produto em uma assinatura de um estilo de vida, gerando uma lealdade que transcende o preço.',
+        size: 'w-2/3',
     }
 ];
 

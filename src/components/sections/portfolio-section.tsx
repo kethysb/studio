@@ -13,6 +13,7 @@ import Image from "next/image";
 import { Button } from "../ui/button";
 import Link from "next/link";
 import { ArrowRight, BrainCircuit, Target, TrendingUp } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 function PortfolioCard({ project, onOpen }: { project: Project; onOpen: (project: Project) => void }) {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -33,14 +34,15 @@ function PortfolioCard({ project, onOpen }: { project: Project; onOpen: (project
     }
   };
 
+  const rotation = useRef(`rotate(${Math.random() * 6 - 3}deg)`);
 
   return (
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="group relative w-full overflow-hidden rounded-lg transition-transform duration-300 ease-out"
-      style={{ transformStyle: 'preserve-3d' }}
+      className={cn("group relative w-full overflow-hidden rounded-lg transition-transform duration-300 ease-out animate-breathing", project.size)}
+      style={{ transformStyle: 'preserve-3d', transform: rotation.current }}
     >
       <button
         onClick={() => onOpen(project)}
@@ -87,7 +89,7 @@ export function PortfolioSection() {
         </div>
         <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, i) => (
-            <div key={project.id} className="animate-fade-in-up opacity-0" style={{animationDelay: `${i * 0.2}s`}}>
+            <div key={project.id} className={cn("animate-fade-in-up opacity-0 flex items-center justify-center", project.size === 'w-full' ? 'lg:col-span-3' : project.size === 'w-2/3' ? 'lg:col-span-2' : 'lg:col-span-1')} style={{animationDelay: `${i * 0.2}s`}}>
               <PortfolioCard project={project} onOpen={setSelectedProject} />
             </div>
           ))}
