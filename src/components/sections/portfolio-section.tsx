@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, MouseEvent } from "react";
+import { useState, useRef, MouseEvent, useEffect } from "react";
 import { projects, Project } from "@/lib/data";
 import {
   Dialog,
@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
 import { Button } from "../ui/button";
 import Link from "next/link";
-import { ArrowRight, BrainCircuit, Target, TrendingUp } from "lucide-react";
+import { ArrowRight, BrainCircuit, Target, TrendingUp, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 function PortfolioCard({ project, onOpen }: { project: Project; onOpen: (project: Project) => void }) {
@@ -23,8 +23,8 @@ function PortfolioCard({ project, onOpen }: { project: Project; onOpen: (project
     const { left, top, width, height } = cardRef.current.getBoundingClientRect();
     const x = e.clientX - left - width / 2;
     const y = e.clientY - top - height / 2;
-    const rotateY = (x / width) * 20;
-    const rotateX = (-y / height) * 20;
+    const rotateY = (x / width) * 15;
+    const rotateX = (-y / height) * 15;
     cardRef.current.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
   };
 
@@ -34,7 +34,7 @@ function PortfolioCard({ project, onOpen }: { project: Project; onOpen: (project
     }
   };
 
-  const rotation = useRef(`rotate(${Math.random() * 6 - 3}deg)`);
+  const rotation = useRef(`rotate(${Math.random() * 4 - 2}deg)`);
 
   return (
     <div
@@ -42,7 +42,7 @@ function PortfolioCard({ project, onOpen }: { project: Project; onOpen: (project
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className={cn("group relative w-full overflow-hidden rounded-lg transition-transform duration-300 ease-out animate-breathing", project.size)}
-      style={{ transformStyle: 'preserve-3d', transform: rotation.current }}
+      style={{ transformStyle: 'preserve-3d', willChange: 'transform', transform: rotation.current }}
     >
       <button
         onClick={() => onOpen(project)}
@@ -75,10 +75,27 @@ function PortfolioCard({ project, onOpen }: { project: Project; onOpen: (project
 
 export function PortfolioSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const spotlightRef = useRef<HTMLDivElement>(null);
+  const [mousePosition, setMousePosition] = useState({ x: -100, y: -100 });
+
+  useEffect(() => {
+    const handleMouseMove = (e: globalThis.MouseEvent) => {
+      setMousePosition({ x: e.clientX, y: e.clientY });
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
 
   return (
-    <section id="portfolio" className="py-20 md:py-28 bg-background">
-      <div className="container mx-auto px-4 md:px-6">
+    <section id="portfolio" className="py-20 md:py-28 bg-background relative overflow-hidden" ref={spotlightRef}>
+       <div 
+        className="pointer-events-none fixed inset-0 z-30 transition duration-300" 
+        style={{
+            background: `radial-gradient(600px at ${mousePosition.x}px ${mousePosition.y}px, rgba(29, 53, 87, 0.05), transparent 80%)`
+        }}
+      ></div>
+
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="text-center max-w-3xl mx-auto">
             <h2 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl">
               Cases de Sucesso
