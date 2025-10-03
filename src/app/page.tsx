@@ -10,6 +10,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { servicesByCat } from '@/lib/services';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import { Textarea } from '@/components/ui/textarea';
 
 
 const portfolio = [
@@ -375,7 +376,30 @@ export default function Home() {
             </Tabs>
           </div>
         </div>
+
+         {/* AI-Powered Case Study Categorizer */}
+         <div id="ai-categorizer" className="py-24">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-serif tracking-tight">Got a Case Study?</h2>
+            <p className="text-muted-foreground mt-2">Let our AI suggest the best way to categorize it. A little taste of our strategic thinking.</p>
+          </div>
+          <Card className="max-w-3xl mx-auto">
+            <CardContent className="p-6">
+                <div className="flex flex-col gap-4">
+                  <p className="text-sm text-muted-foreground">Paste your case study content below and see what our AI suggests.</p>
+                  <Link href="/case-study-suggester">
+                    <div className="w-full bg-muted/50 p-8 rounded-md border-2 border-dashed border-border text-center hover:border-primary transition-colors cursor-pointer">
+                      <p className="text-muted-foreground">Click here to try our AI-powered Case Study Suggester</p>
+                    </div>
+                  </Link>
+                </div>
+            </CardContent>
+          </Card>
+        </div>
+
       </div>
     </div>
   );
 }
+
+    

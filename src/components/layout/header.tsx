@@ -15,7 +15,7 @@ export function Header() {
         </Link>
         <nav className="hidden items-center gap-8 md:flex">
           <Link
-            href="#"
+            href="/#home"
             className="text-sm font-medium text-foreground transition-colors hover:text-primary"
           >
             Work
@@ -27,10 +27,10 @@ export function Header() {
             Services
           </Link>
            <Link
-            href="#"
+            href="/#ai-categorizer"
             className="text-sm font-medium text-foreground transition-colors hover:text-primary"
           >
-            Careers
+            AI Tools
           </Link>
           <Link
             href="#"
@@ -52,7 +52,7 @@ export function Header() {
                 <Logo />
                </Link>
               <Link
-                href="#"
+                href="/#home"
                 className="flex w-full items-center py-2 text-lg font-medium text-foreground"
               >
                 Work
@@ -64,10 +64,10 @@ export function Header() {
                 Services
               </Link>
               <Link
-                href="#"
+                href="/#ai-categorizer"
                 className="flex w-full items-center py-2 text-lg font-medium text-foreground"
               >
-                Careers
+                AI Tools
               </Link>
               <Link
                 href="#"
@@ -82,3 +82,5 @@ export function Header() {
     </header>
   );
 }
+
+    
