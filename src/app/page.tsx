@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ArrowRight, BrainCircuit, Handshake, Target, TrendingUp, VenetianMask } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 const portfolio = [
   {
@@ -61,68 +62,74 @@ const differentiators = [
   { icon: BrainCircuit, title: "Integrated Solutions", description: "Our strategies are holistic, combining various services to create a cohesive and powerful impact." },
 ];
 
-const services = [
-  {
-    title: "Identidade Visual e Branding",
-    description: "Criação de logotipo, paleta de cores, tipografia, mascotes e slogans. Desenvolvimento de manual de marca.",
-    color: 'var(--accent-orange)'
-  },
-  {
-    title: "Impressos e Materiais Promocionais",
-    description: "Design de cartões de visita, panfletos, flyers, folders, catálogos, banners, cartazes e brindes.",
-    color: 'var(--accent-pink)'
-  },
-  {
-    title: "Digital e Web",
-    description: "Layouts para redes sociais, sites, blogs, landing pages, e-mails e interfaces de apps (UI/UX).",
-    color: 'var(--accent-blue)'
-  },
-  {
-    title: "Editorial e Conteúdo Visual",
-    description: "Diagramação de livros, revistas, jornais e relatórios. Organização de conteúdo visual.",
-    color: 'var(--accent-orange)'
-  },
-  {
-    title: "Embalagens e Produtos",
-    description: "Design de embalagens para diversos segmentos como alimentos, cosméticos, etc. Criação de etiquetas e rótulos.",
-    color: 'var(--accent-pink)'
-  },
-  {
-    title: "Ilustração e Tratamento de Imagem",
-    description: "Ilustrações exclusivas e edição de imagens para fins publicitários ou institucionais.",
-    color: 'var(--accent-blue)'
-  },
-  {
-    title: "Apresentações e Infográficos",
-    description: "Criação de apresentações corporativas e infográficos para comunicar dados complexos de forma acessível.",
-    color: 'var(--accent-orange)'
-  },
-  {
-    title: "Sinalização e Comunicação Ambiental",
-    description: "Design de placas, totens e sinalização interna/externa para espaços físicos, eventos e lojas.",
-    color: 'var(--accent-pink)'
-  },
-  {
-    title: "Produção e Pós-produção Audiovisual",
-    description: "Edição, montagem e finalização de vídeos comerciais, depoimentos, programas e filmes.",
-    color: 'var(--accent-blue)'
-  },
-  {
-    title: "Roteirização e Storytelling",
-    description: "Criação de roteiros para vídeos, redes sociais, filmes, documentários, etc. Estruturação do argumento e desenvolvimento de diálogos.",
-    color: 'var(--accent-orange)'
-  },
-  {
-    title: "SEO, Conteúdo e Otimização Digital",
-    description: "Pesquisa de palavras-chave, otimização de textos, UX, link building e monitoramento de métricas.",
-    color: 'var(--accent-pink)'
-  },
-  {
-    title: "Gestão de Tráfego Pago",
-    description: "Planejamento e configuração de campanhas (Google Ads, Facebook Ads, etc.), monitoramento de ROI e elaboração de relatórios.",
-    color: 'var(--accent-blue)'
-  },
-];
+const servicesByCat = {
+  design: [
+    {
+      title: "Identidade Visual e Branding",
+      description: "Criação de logotipo, paleta de cores, tipografia, mascotes e slogans. Desenvolvimento de manual de marca.",
+      color: 'var(--accent-orange)'
+    },
+    {
+      title: "Impressos e Materiais Promocionais",
+      description: "Design de cartões de visita, panfletos, flyers, folders, catálogos, banners, cartazes e brindes.",
+      color: 'var(--accent-pink)'
+    },
+    {
+      title: "Digital e Web",
+      description: "Layouts para redes sociais, sites, blogs, landing pages, e-mails e interfaces de apps (UI/UX).",
+      color: 'var(--accent-blue)'
+    },
+    {
+      title: "Embalagens e Produtos",
+      description: "Design de embalagens para diversos segmentos como alimentos, cosméticos, etc. Criação de etiquetas e rótulos.",
+      color: 'var(--accent-pink)'
+    },
+    {
+      title: "Sinalização e Comunicação Ambiental",
+      description: "Design de placas, totens e sinalização interna/externa para espaços físicos, eventos e lojas.",
+      color: 'var(--accent-pink)'
+    },
+  ],
+  content: [
+     {
+      title: "Editorial e Conteúdo Visual",
+      description: "Diagramação de livros, revistas, jornais e relatórios. Organização de conteúdo visual.",
+      color: 'var(--accent-orange)'
+    },
+    {
+      title: "Ilustração e Tratamento de Imagem",
+      description: "Ilustrações exclusivas e edição de imagens para fins publicitários ou institucionais.",
+      color: 'var(--accent-blue)'
+    },
+    {
+      title: "Apresentações e Infográficos",
+      description: "Criação de apresentações corporativas e infográficos para comunicar dados complexos de forma acessível.",
+      color: 'var(--accent-orange)'
+    },
+    {
+      title: "Produção e Pós-produção Audiovisual",
+      description: "Edição, montagem e finalização de vídeos comerciais, depoimentos, programas e filmes.",
+      color: 'var(--accent-blue)'
+    },
+    {
+      title: "Roteirização e Storytelling",
+      description: "Criação de roteiros para vídeos, redes sociais, filmes, documentários, etc. Estruturação do argumento e desenvolvimento de diálogos.",
+      color: 'var(--accent-orange)'
+    },
+  ],
+  strategy: [
+    {
+      title: "SEO, Conteúdo e Otimização Digital",
+      description: "Pesquisa de palavras-chave, otimização de textos, UX, link building e monitoramento de métricas.",
+      color: 'var(--accent-pink)'
+    },
+    {
+      title: "Gestão de Tráfego Pago",
+      description: "Planejamento e configuração de campanhas (Google Ads, Facebook Ads, etc.), monitoramento de ROI e elaboração de relatórios.",
+      color: 'var(--accent-blue)'
+    },
+  ]
+};
 
 const ChallengeIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -346,27 +353,80 @@ export default function Home() {
           className="py-24"
           onClick={() => toggleSection('services')}
         >
-          <h2 className="text-4xl font-serif tracking-tight text-center mb-16">
-            Our Services
-          </h2>
-          <div className={cn("grid grid-cols-1 md:grid-cols-3 gap-8 transition-all duration-1000 ease-in-out", !activeSections['services'] && "grayscale")}>
-            {services.map((service) => (
-              <div 
-                key={service.title} 
-                className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000"
-                style={{ 
-                  borderColor: activeSections['services'] ? service.color : 'hsl(var(--border))',
-                  boxShadow: activeSections['services'] ? `0 0 20px ${service.color}33` : 'none',
-                }}
-              >
-                <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
-                 style={{ 
-                    color: activeSections['services'] ? service.color : 'hsl(var(--foreground))',
-                  }}
-                >{service.title}</h3>
-                <p className="text-base text-muted-foreground">{service.description}</p>
-              </div>
-            ))}
+          <div className={cn("transition-all duration-1000 ease-in-out", !activeSections['services'] && "grayscale")}>
+            <h2 className="text-4xl font-serif tracking-tight text-center mb-16">
+              Our Services
+            </h2>
+            <Tabs defaultValue="design" className="w-full">
+              <TabsList className="grid w-full grid-cols-3">
+                <TabsTrigger value="design">Design</TabsTrigger>
+                <TabsTrigger value="content">Content</TabsTrigger>
+                <TabsTrigger value="strategy">Strategy</TabsTrigger>
+              </TabsList>
+              <TabsContent value="design">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                  {servicesByCat.design.map((service) => (
+                    <div 
+                      key={service.title} 
+                      className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000"
+                      style={{ 
+                        borderColor: activeSections['services'] ? service.color : 'hsl(var(--border))',
+                        boxShadow: activeSections['services'] ? `0 0 20px ${service.color}33` : 'none',
+                      }}
+                    >
+                      <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
+                       style={{ 
+                          color: activeSections['services'] ? service.color : 'hsl(var(--foreground))',
+                        }}
+                      >{service.title}</h3>
+                      <p className="text-base text-muted-foreground">{service.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </TabsContent>
+              <TabsContent value="content">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                  {servicesByCat.content.map((service) => (
+                      <div 
+                        key={service.title} 
+                        className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000"
+                        style={{ 
+                          borderColor: activeSections['services'] ? service.color : 'hsl(var(--border))',
+                          boxShadow: activeSections['services'] ? `0 0 20px ${service.color}33` : 'none',
+                        }}
+                      >
+                        <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
+                         style={{ 
+                            color: activeSections['services'] ? service.color : 'hsl(var(--foreground))',
+                          }}
+                        >{service.title}</h3>
+                        <p className="text-base text-muted-foreground">{service.description}</p>
+                      </div>
+                    ))}
+                  </div>
+              </TabsContent>
+              <TabsContent value="strategy">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                    {servicesByCat.strategy.map((service) => (
+                      <div 
+                        key={service.title} 
+                        className="bg-card p-8 text-center border border-border/20 rounded-lg transition-all duration-1000"
+                        style={{ 
+                          borderColor: activeSections['services'] ? service.color : 'hsl(var(--border))',
+                          boxShadow: activeSections['services'] ? `0 0 20px ${service.color}33` : 'none',
+                        }}
+                      >
+                        <h3 className="text-2xl font-serif mb-3 transition-colors duration-1000"
+                         style={{ 
+                            color: activeSections['services'] ? service.color : 'hsl(var(--foreground))',
+                          }}
+                        >{service.title}</h3>
+                        <p className="text-base text-muted-foreground">{service.description}</p>
+                      </div>
+                    ))}
+                  </div>
+              </TabsContent>
+            </Tabs>
           </div>
         </div>
       </div>
