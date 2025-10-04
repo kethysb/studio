@@ -174,7 +174,7 @@ export default function Home() {
         <div id="portfolio" className="py-24 md:py-32">
           <div
             className={cn(
-              "text-center mb-24 transition-all duration-700",
+              "text-center mb-24 transition-all duration-700 cursor-pointer",
               !activeElements.includes('portfolio-header') && 'grayscale'
             )}
             onClick={() => handleElementClick('portfolio-header')}
@@ -189,7 +189,7 @@ export default function Home() {
                 key={item.id} 
                 className={cn(
                   "flex flex-col transition-all duration-700 cursor-pointer",
-                  !activeElements.includes(item.id) && !isPulsing ? 'grayscale' : ''
+                  !activeElements.includes(item.id) && 'grayscale'
                 )}
                 onClick={() => handleElementClick(item.id)}
               >
@@ -207,7 +207,10 @@ export default function Home() {
                       alt={item.title}
                       width={800}
                       height={600}
-                      className="w-full h-auto object-cover"
+                      className={cn(
+                        "w-full h-auto object-cover transition-all duration-700",
+                        !activeElements.includes(item.id) && !isPulsing && 'grayscale'
+                      )}
                       data-ai-hint={item.imageHint}
                     />
                  </div>
@@ -245,7 +248,10 @@ export default function Home() {
                       alt={item.title}
                       width={800}
                       height={600}
-                      className="w-full h-auto object-cover"
+                      className={cn(
+                        "w-full h-auto object-cover transition-all duration-700",
+                         !activeElements.includes(item.id) && 'grayscale'
+                      )}
                       data-ai-hint={item.imageHint}
                       />
                   </div>
