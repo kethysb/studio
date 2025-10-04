@@ -189,7 +189,7 @@ export default function Home() {
                 key={item.id} 
                 className={cn(
                   "flex flex-col transition-all duration-700 cursor-pointer",
-                  !activeElements.includes(item.id) && 'grayscale'
+                  !activeElements.includes(item.id) && !isPulsing && 'grayscale'
                 )}
                 onClick={() => handleElementClick(item.id)}
               >
@@ -233,8 +233,7 @@ export default function Home() {
                     onClick={() => handleElementClick(item.id)}
                   >
                   <div className={cn(
-                    "overflow-hidden rounded-lg mb-6",
-                    isPulsing && 'animate-pulse-glow'
+                    "overflow-hidden rounded-lg mb-6"
                   )}
                       style={{
                         '--glow-color': item.color,
