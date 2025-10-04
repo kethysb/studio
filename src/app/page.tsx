@@ -184,44 +184,46 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
-            {mainPortfolio.map((item) => (
-              <div 
-                key={item.id} 
-                className={cn(
-                  "flex flex-col transition-all duration-700 cursor-pointer",
-                  !activeElements.includes(item.id) && 'grayscale'
-                )}
-                onClick={() => handleElementClick(item.id)}
-              >
-                 <div className={cn(
-                    "overflow-hidden rounded-lg mb-6",
-                    isPulsing && 'animate-pulse-glow'
-                  )}
-                    style={{
-                      '--glow-color': item.color,
-                      boxShadow: activeElements.includes(item.id) ? `0 0 30px ${item.color}40` : 'none',
-                    } as React.CSSProperties}
-                 >
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      width={800}
-                      height={600}
-                      className={cn(
-                        "w-full h-auto object-cover transition-all duration-700",
-                        !activeElements.includes(item.id) && !isPulsing && 'grayscale'
-                      )}
-                      data-ai-hint={item.imageHint}
-                    />
-                 </div>
-                <h3 className="text-2xl font-serif mb-2">{item.title}</h3>
-                <p className="text-base text-muted-foreground mb-4">{item.description}</p>
+            {mainPortfolio.map((item) => {
+              const isClicked = activeElements.includes(item.id);
+              const grayscaleClass = !isClicked && !isPulsing ? "grayscale" : "";
+              const glowPulseClass = isPulsing && !isClicked ? "animate-pulse-glow" : "";
 
-                <Button variant="link" className="px-0 mt-auto" style={{color: activeElements.includes(item.id) ? item.color : 'inherit'}}>
-                  View Case Study <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
-              </div>
-            ))}
+              return (
+                <div 
+                  key={item.id} 
+                  className={cn("flex flex-col transition-all duration-700 cursor-pointer", grayscaleClass)}
+                  onClick={() => handleElementClick(item.id)}
+                >
+                   <div className={cn(
+                      "overflow-hidden rounded-lg mb-6",
+                      glowPulseClass
+                   )}
+                      style={{
+                        '--glow-color': item.color,
+                        boxShadow: isClicked ? `0 0 30px ${item.color}40` : 'none',
+                      } as React.CSSProperties}
+                   >
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        width={800}
+                        height={600}
+                        className={cn(
+                          "w-full h-auto object-cover transition-all duration-700"
+                        )}
+                        data-ai-hint={item.imageHint}
+                      />
+                   </div>
+                  <h3 className="text-2xl font-serif mb-2">{item.title}</h3>
+                  <p className="text-base text-muted-foreground mb-4">{item.description}</p>
+  
+                  <Button variant="link" className="px-0 mt-auto" style={{color: isClicked ? item.color : 'inherit'}}>
+                    View Case Study <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              )
+            })}
           </div>
 
           {secondaryPortfolio.length > 0 && (
@@ -249,8 +251,7 @@ export default function Home() {
                       width={800}
                       height={600}
                       className={cn(
-                        "w-full h-auto object-cover transition-all duration-700",
-                         !activeElements.includes(item.id) && 'grayscale'
+                        "w-full h-auto object-cover transition-all duration-700"
                       )}
                       data-ai-hint={item.imageHint}
                       />
