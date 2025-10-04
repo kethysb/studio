@@ -13,6 +13,7 @@ import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 
 const portfolio = [
   {
+    id: "portfolio-1",
     title: "Project Alpha",
     description: "A complete brand overhaul for a leading tech startup, resulting in a 200% increase in market recognition. Behind the Scenes: The biggest challenge was redefining a decade-old brand without alienating its loyal user base. We navigated this through a series of deep-dive workshops.",
     image: "https://images.unsplash.com/photo-1556742044-53c835a6878b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmaW50ZWNoJTIwYXBwJTIwdXNlcnxlbnwwfHx8fDE3NTk1NTYzNTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
@@ -20,6 +21,7 @@ const portfolio = [
     color: 'var(--accent-orange)'
   },
   {
+    id: "portfolio-2",
     title: "Project Beta",
     description: "A viral digital marketing campaign for a global fashion brand, reaching over 50 million unique users. Behind the Scenes: We had to produce content across three continents on a tight deadline. It was a logistical puzzle that our team solved with incredible grace and precision.",
     image: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdXN0YWluYWJsZSUyMGZhc2hpb258ZW58MHx8fHwxNzU5NTU2NDI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
@@ -27,6 +29,7 @@ const portfolio = [
     color: 'var(--accent-pink)'
   },
   {
+    id: "portfolio-3",
     title: "Project Gamma",
     description: "An award-winning website redesign for an e-commerce platform, boosting conversions by 40%. From Before to After: We transformed a cluttered, confusing interface into a clean, intuitive shopping experience that felt like a luxury boutique.",
     image: "https://images.unsplash.com/photo-1516259762381-22954d7d3ad2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb2RpbmclMjBhdCUyMGRhc2h8ZW58MHx8fHwxNzU5NTU2OTMxfDA&ixlib=rb-4.1.0&q=80&w=1080",
@@ -34,6 +37,7 @@ const portfolio = [
     color: 'var(--accent-blue)'
   },
   {
+    id: "portfolio-4",
     title: "Project Delta",
     description: "Launched a new line of luxury skincare products, achieving market leadership in 6 months. Behind the Scenes: The key was crafting a narrative around natural ingredients that felt both scientific and soulful, a balance we found through dozens of story iterations.",
     image: "https://images.unsplash.com/photo-1598440947619-2c35fc93c9ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxuYXR1cmFsJTIwY29zbWV0aWNzfGVufDB8fHx8fDE3NTk1NTY2MDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
@@ -41,6 +45,7 @@ const portfolio = [
     color: 'var(--accent-orange)'
   },
   {
+    id: "portfolio-5",
     title: "Project Epsilon",
     description: "Developed a content strategy that tripled organic traffic for a B2B SaaS company. Behind the Scenes: The client's technical jargon was dense. Our breakthrough came from creating an internal 'translator's guide' to turn complex features into compelling stories.",
     image: "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb2Rpbmd8ZW58MHx8fHwxNzU5NTU3MDM4fDA&ixlib=rb-4.1.0&q=80&w=1080",
@@ -48,6 +53,7 @@ const portfolio = [
     color: 'var(--accent-pink)'
   },
   {
+    id: "portfolio-6",
     title: "Project Zeta",
     description: "Crafted a new brand voice for a historic publishing house, engaging a new generation of readers. Behind the Scenes: We spent a week in their archives, reading old letters to capture the founder's original spirit before modernizing it for a digital audience.",
     image: "https://images.unsplash.com/photo-1588282322673-c31965a75c3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxib29rc3xlbnwwfHx8fDE3NTk0ODQxMDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
@@ -57,12 +63,12 @@ const portfolio = [
 ];
 
 const differentiators = [
-  { icon: BrainCircuit, title: "Neuroscience-Driven", description: "We don't just create beautiful designs; we apply principles of cognitive science to craft experiences that are genuinely persuasive and unforgettable." },
-  { icon: Target, title: "Obsessed with Results", description: "We are relentlessly focused on performance. We track every metric to ensure our creative work delivers tangible business value and a clear return on your investment." },
-  { icon: Handshake, title: "True Partnership", description: "We go beyond being a vendor to become a core part of your team. We build deep partnerships to understand your real needs and solve your actual challenges." },
-  { icon: TrendingUp, title: "Intelligent Technology", description: "We leverage cutting-edge AI and advanced analytics to uncover hidden insights and optimize every facet of our campaigns for maximum impact." },
-  { icon: VenetianMask, title: "Radical Transparency", description: "You see what we see. We provide complete, real-time access to our process, our data, and our results. No smoke and mirrors, ever." },
-  { icon: BrainCircuit, title: "Holistic Solutions", description: "Our strategies are integrated by design. We combine our diverse services into a single, cohesive plan to create a powerful, unified impact." },
+  { id: "differentiator-1", icon: BrainCircuit, title: "Neuroscience-Driven", description: "We don't just create beautiful designs; we apply principles of cognitive science to craft experiences that are genuinely persuasive and unforgettable." },
+  { id: "differentiator-2", icon: Target, title: "Obsessed with Results", description: "We are relentlessly focused on performance. We track every metric to ensure our creative work delivers tangible business value and a clear return on your investment." },
+  { id: "differentiator-3", icon: Handshake, title: "True Partnership", description: "We go beyond being a vendor to become a core part of your team. We build deep partnerships to understand your real needs and solve your actual challenges." },
+  { id: "differentiator-4", icon: TrendingUp, title: "Intelligent Technology", description: "We leverage cutting-edge AI and advanced analytics to uncover hidden insights and optimize every facet of our campaigns for maximum impact." },
+  { id: "differentiator-5", icon: VenetianMask, title: "Radical Transparency", description: "You see what we see. We provide complete, real-time access to our process, our data, and our results. No smoke and mirrors, ever." },
+  { id: "differentiator-6", icon: BrainCircuit, title: "Holistic Solutions", description: "Our strategies are integrated by design. We combine our diverse services into a single, cohesive plan to create a powerful, unified impact." },
 ];
 
 const ChallengeIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -113,17 +119,16 @@ const ArrowConnector = ({ className }: { className?: string }) => (
 )
 
 export default function Home() {
-  const [activeSections, setActiveSections] = useState<string[]>([]);
-
+  const [activeElements, setActiveElements] = useState<string[]>([]);
   const mainPortfolio = portfolio.slice(0, 3);
   const secondaryPortfolio = portfolio.slice(3);
 
-  const handleSectionClick = (sectionId: string) => {
-    setActiveSections((prev) => {
-      if (prev.includes(sectionId)) {
-        return prev.filter((id) => id !== sectionId); // Allows toggling color off
+  const handleElementClick = (elementId: string) => {
+    setActiveElements((prev) => {
+      if (prev.includes(elementId)) {
+        return prev; // Already active, do nothing
       } else {
-        return [...prev, sectionId];
+        return [...prev, elementId];
       }
     });
   };
@@ -158,25 +163,31 @@ export default function Home() {
       <div className="container mx-auto px-4 md:px-6">
         
         {/* Portfolio Section */}
-        <div
-          id="portfolio"
-          className={cn(
-            "py-24 md:py-32 transition-all duration-700",
-            !activeSections.includes('portfolio') && 'grayscale'
-          )}
-          onClick={() => handleSectionClick('portfolio')}
-        >
-          <div className="text-center mb-24">
+        <div id="portfolio" className="py-24 md:py-32">
+          <div
+            className={cn(
+              "text-center mb-24 transition-all duration-700",
+              !activeElements.includes('portfolio-header') && 'grayscale'
+            )}
+            onClick={() => handleElementClick('portfolio-header')}
+          >
               <h2 className="text-4xl font-serif tracking-tight">Our Work</h2>
               <p className="text-muted-foreground mt-2">Transforming ideas into market-leading results.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-            {mainPortfolio.slice(0,2).map((item, index) => (
-              <div key={item.title} className="flex flex-col">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+            {mainPortfolio.map((item) => (
+              <div 
+                key={item.id} 
+                className={cn(
+                  "flex flex-col transition-all duration-700 cursor-pointer",
+                  !activeElements.includes(item.id) && 'grayscale'
+                )}
+                onClick={() => handleElementClick(item.id)}
+              >
                  <div className="overflow-hidden rounded-lg mb-6"
                     style={{
-                      boxShadow: `0 0 30px ${item.color}40`,
+                      boxShadow: activeElements.includes(item.id) ? `0 0 30px ${item.color}40` : 'none',
                     }}
                  >
                     <Image
@@ -191,47 +202,27 @@ export default function Home() {
                 <h3 className="text-2xl font-serif mb-2">{item.title}</h3>
                 <p className="text-base text-muted-foreground mb-4">{item.description}</p>
 
-                <Button variant="link" className="px-0 mt-auto" style={{color: item.color}}>
+                <Button variant="link" className="px-0 mt-auto" style={{color: activeElements.includes(item.id) ? item.color : 'inherit'}}>
                   View Case Study <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </div>
             ))}
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="md:col-start-2">
-                  {mainPortfolio.slice(2,3).map((item) => (
-                      <div key={item.title} className="flex flex-col">
-                          <div className="overflow-hidden rounded-lg mb-6"
-                              style={{
-                              boxShadow: `0 0 30px ${item.color}40`,
-                              }}
-                          >
-                              <Image
-                              src={item.image}
-                              alt={item.title}
-                              width={800}
-                              height={600}
-                              className="w-full h-auto object-cover"
-                              data-ai-hint={item.imageHint}
-                              />
-                          </div>
-                          <h3 className="text-2xl font-serif mb-2">{item.title}</h3>
-                          <p className="text-base text-muted-foreground mb-4">{item.description}</p>
-                          <Button variant="link" className="px-0 mt-auto" style={{color: item.color}}>
-                              View Case Study <ArrowRight className="w-4 h-4 ml-2" />
-                          </Button>
-                      </div>
-                  ))}
-              </div>
-          </div>
 
           {secondaryPortfolio.length > 0 && (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
               {secondaryPortfolio.map((item) => (
-                  <div key={item.title} className="flex flex-col">
+                  <div 
+                    key={item.id} 
+                    className={cn(
+                      "flex flex-col transition-all duration-700 cursor-pointer",
+                      !activeElements.includes(item.id) && 'grayscale'
+                    )}
+                    onClick={() => handleElementClick(item.id)}
+                  >
                   <div className="overflow-hidden rounded-lg mb-6"
                       style={{
-                      boxShadow: `0 0 30px ${item.color}40`,
+                        boxShadow: activeElements.includes(item.id) ? `0 0 30px ${item.color}40` : 'none',
                       }}
                   >
                       <Image
@@ -245,7 +236,7 @@ export default function Home() {
                   </div>
                   <h3 className="text-2xl font-serif mb-2">{item.title}</h3>
                   <p className="text-base text-muted-foreground mb-4">{item.description}</p>
-                  <Button variant="link" className="px-0 mt-auto" style={{color: item.color}}>
+                   <Button variant="link" className="px-0 mt-auto" style={{color: activeElements.includes(item.id) ? item.color : 'inherit'}}>
                       View Case Study <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                   </div>
@@ -255,30 +246,33 @@ export default function Home() {
         </div>
 
         {/* Differentiators Section */}
-        <div
-          id="differentiators"
-          className={cn(
-            "py-24 transition-all duration-700",
-            !activeSections.includes('differentiators') && 'grayscale'
-          )}
-          onClick={() => handleSectionClick('differentiators')}
-        >
-          <h2 className="text-4xl font-serif tracking-tight text-center mb-16">Our Differentiators</h2>
+        <div id="differentiators" className="py-24">
+          <h2 
+            className={cn(
+              "text-4xl font-serif tracking-tight text-center mb-16 transition-all duration-700",
+              !activeElements.includes('differentiators-header') && 'grayscale'
+            )}
+            onClick={() => handleElementClick('differentiators-header')}
+          >Our Differentiators</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {differentiators.map((item) => (
               <div 
-                key={item.title} 
-                className="p-8 text-center border border-border/20 rounded-lg"
+                key={item.id} 
+                className={cn(
+                  "p-8 text-center border border-border/20 rounded-lg transition-all duration-700 cursor-pointer",
+                   !activeElements.includes(item.id) && 'grayscale'
+                )}
+                onClick={() => handleElementClick(item.id)}
                 style={{ 
-                  borderColor: 'var(--accent-blue)',
-                  boxShadow: `0 0 20px var(--accent-blue-33)`,
+                  borderColor: activeElements.includes(item.id) ? 'var(--accent-blue)' : 'var(--border)',
+                  boxShadow: activeElements.includes(item.id) ? `0 0 20px var(--accent-blue-33)` : 'none',
                 }}
               >
                 <item.icon className="w-10 h-10 mx-auto mb-4" 
-                  style={{ color: 'var(--accent-blue)' }}
+                  style={{ color: activeElements.includes(item.id) ? 'var(--accent-blue)' : 'currentColor' }}
                 />
                 <h3 className="text-2xl font-serif mb-3"
-                  style={{ color: 'var(--accent-blue)' }}
+                  style={{ color: activeElements.includes(item.id) ? 'var(--accent-blue)' : 'currentColor' }}
                 >{item.title}</h3>
                 <p className="text-base text-muted-foreground">{item.description}</p>
               </div>
@@ -287,101 +281,94 @@ export default function Home() {
         </div>
 
         {/* Process Section */}
-        <div 
-            id="process"
-            className={cn(
-                "py-24 transition-all duration-700",
-                !activeSections.includes('process') && 'grayscale'
-            )}
-            onClick={() => handleSectionClick('process')}
-        >
-          <h2 className="text-4xl font-serif tracking-tight text-center mb-16"
-            style={{ color: 'var(--accent-pink)' }}
-          >
-            Como Funciona o Processo Aurora Performance
-          </h2>
-          <div className="relative">
-            <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
-              
-              {/* Step 1: Challenge */}
-              <Card className="bg-card/50 border-border/20 text-center relative"
-                style={{borderColor: 'var(--accent-pink)'}}
+        <div id="process" className="py-24">
+            <div
+                className={cn("transition-all duration-700", !activeElements.includes('process') && 'grayscale')}
+                onClick={() => handleElementClick('process')}
+            >
+              <h2 className="text-4xl font-serif tracking-tight text-center mb-16"
+                style={{ color: activeElements.includes('process') ? 'var(--accent-pink)' : 'currentColor' }}
               >
-                <CardContent className="p-6">
-                  <ChallengeIcon className="w-12 h-12 mx-auto mb-4" style={{color: 'var(--accent-pink)'}}/>
-                  <h3 className="text-xl font-serif">O Desafio do Cliente</h3>
-                  <p className="text-muted-foreground text-sm mt-2">Tudo começa com uma necessidade: aumentar vendas, lançar um produto, ou construir uma marca forte.</p>
-                </CardContent>
-                <ArrowConnector className="top-1/2 -right-[60px] hidden lg:block" />
-              </Card>
+                Como Funciona o Processo Aurora Performance
+              </h2>
+              <div className="relative">
+                <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+                  
+                  <Card className="bg-card/50 border-border/20 text-center relative"
+                    style={{borderColor: activeElements.includes('process') ? 'var(--accent-pink)' : 'var(--border)'}}
+                  >
+                    <CardContent className="p-6">
+                      <ChallengeIcon className="w-12 h-12 mx-auto mb-4" style={{color: activeElements.includes('process') ? 'var(--accent-pink)' : 'currentColor'}}/>
+                      <h3 className="text-xl font-serif">O Desafio do Cliente</h3>
+                      <p className="text-muted-foreground text-sm mt-2">Tudo começa com uma necessidade: aumentar vendas, lançar um produto, ou construir uma marca forte.</p>
+                    </CardContent>
+                    <ArrowConnector className="top-1/2 -right-[60px] hidden lg:block" />
+                  </Card>
 
-              {/* Step 2: Diagnosis */}
-              <Card className="bg-card/50 border-border/20 text-center relative"
-               style={{borderColor: 'var(--accent-pink)'}}
-              >
-                <CardContent className="p-6">
-                  <DiagnosisIcon className="w-12 h-12 mx-auto mb-4" style={{color: 'var(--accent-pink)'}}/>
-                  <h3 className="text-xl font-serif">Diagnóstico</h3>
-                  <p className="text-muted-foreground text-sm mt-2">Analisamos o mercado, o público e a concorrência para entender o cenário completo.</p>
-                </CardContent>
-                <ArrowConnector className="top-1/2 -right-[60px] hidden lg:block" />
-              </Card>
+                  <Card className="bg-card/50 border-border/20 text-center relative"
+                   style={{borderColor: activeElements.includes('process') ? 'var(--accent-pink)' : 'var(--border)'}}
+                  >
+                    <CardContent className="p-6">
+                      <DiagnosisIcon className="w-12 h-12 mx-auto mb-4" style={{color: activeElements.includes('process') ? 'var(--accent-pink)' : 'currentColor'}}/>
+                      <h3 className="text-xl font-serif">Diagnóstico</h3>
+                      <p className="text-muted-foreground text-sm mt-2">Analisamos o mercado, o público e a concorrência para entender o cenário completo.</p>
+                    </CardContent>
+                    <ArrowConnector className="top-1/2 -right-[60px] hidden lg:block" />
+                  </Card>
 
-              {/* Step 3: Strategy */}
-              <Card className="bg-card/50 border-border/20 text-center relative"
-               style={{borderColor: 'var(--accent-pink)'}}
-              >
-                <CardContent className="p-6">
-                  <StrategyIcon className="w-12 h-12 mx-auto mb-4" style={{color: 'var(--accent-pink)'}}/>
-                  <h3 className="text-xl font-serif">Estratégia Personalizada</h3>
-                  <p className="text-muted-foreground text-sm mt-2">Criamos uma jornada única, conectando serviços como Branding, Copy e Tráfego para atingir o objetivo.</p>
-                </CardContent>
-                 <ArrowConnector className="top-1/2 -right-[60px] hidden lg:block" />
-              </Card>
-              
-              {/* Step 4: Execution */}
-              <Card className="bg-card/50 border-border/20 text-center relative"
-               style={{borderColor: 'var(--accent-pink)'}}
-              >
-                <CardContent className="p-6">
-                  <ExecutionIcon className="w-12 h-12 mx-auto mb-4" style={{color: 'var(--accent-pink)'}}/>
-                  <h3 className="text-xl font-serif">Execução Integrada</h3>
-                  <p className="text-muted-foreground text-sm mt-2">Nossa equipe executa o plano com excelência, do vídeo à automação, garantindo coesão e impacto.</p>
-                </CardContent>
-                <ArrowConnector className="top-1/2 -right-[60px] hidden lg:block" />
-              </Card>
+                  <Card className="bg-card/50 border-border/20 text-center relative"
+                   style={{borderColor: activeElements.includes('process') ? 'var(--accent-pink)' : 'var(--border)'}}
+                  >
+                    <CardContent className="p-6">
+                      <StrategyIcon className="w-12 h-12 mx-auto mb-4" style={{color: activeElements.includes('process') ? 'var(--accent-pink)' : 'currentColor'}}/>
+                      <h3 className="text-xl font-serif">Estratégia Personalizada</h3>
+                      <p className="text-muted-foreground text-sm mt-2">Criamos uma jornada única, conectando serviços como Branding, Copy e Tráfego para atingir o objetivo.</p>
+                    </CardContent>
+                     <ArrowConnector className="top-1/2 -right-[60px] hidden lg:block" />
+                  </Card>
+                  
+                  <Card className="bg-card/50 border-border/20 text-center relative"
+                   style={{borderColor: activeElements.includes('process') ? 'var(--accent-pink)' : 'var(--border)'}}
+                  >
+                    <CardContent className="p-6">
+                      <ExecutionIcon className="w-12 h-12 mx-auto mb-4" style={{color: activeElements.includes('process') ? 'var(--accent-pink)' : 'currentColor'}}/>
+                      <h3 className="text-xl font-serif">Execução Integrada</h3>
+                      <p className="text-muted-foreground text-sm mt-2">Nossa equipe executa o plano com excelência, do vídeo à automação, garantindo coesão e impacto.</p>
+                    </CardContent>
+                    <ArrowConnector className="top-1/2 -right-[60px] hidden lg:block" />
+                  </Card>
 
-              {/* Step 5: Result */}
-              <Card className="bg-card/50 border-border/20 text-center"
-               style={{borderColor: 'var(--accent-pink)'}}
-              >
-                <CardContent className="p-6">
-                  <ResultIcon className="w-12 h-12 mx-auto mb-4" style={{color: 'var(--accent-pink)'}}/>
-                  <h3 className="text-xl font-serif">Resultados e Performance</h3>
-                  <div className="flex flex-col items-center gap-2 mt-2">
-                      <Avatar>
-                          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-                          <AvatarFallback>CN</AvatarFallback>
-                      </Avatar>
-                      <p className="text-muted-foreground text-sm">"O processo foi transparente e os resultados superaram nossas expectativas. +300% em leads!"</p>
-                      <p className="text-sm font-bold">- CEO, TechCorp</p>
-                  </div>
-                </CardContent>
-              </Card>
+                  <Card className="bg-card/50 border-border/20 text-center"
+                   style={{borderColor: activeElements.includes('process') ? 'var(--accent-pink)' : 'var(--border)'}}
+                  >
+                    <CardContent className="p-6">
+                      <ResultIcon className="w-12 h-12 mx-auto mb-4" style={{color: activeElements.includes('process') ? 'var(--accent-pink)' : 'currentColor'}}/>
+                      <h3 className="text-xl font-serif">Resultados e Performance</h3>
+                      <div className="flex flex-col items-center gap-2 mt-2">
+                          <Avatar>
+                              <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+                              <AvatarFallback>CN</AvatarFallback>
+                          </Avatar>
+                          <p className="text-muted-foreground text-sm">"O processo foi transparente e os resultados superaram nossas expectativas. +300% em leads!"</p>
+                          <p className="text-sm font-bold">- CEO, TechCorp</p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
             </div>
-          </div>
         </div>
 
+
         {/* Services Section */}
-        <div
-          id="services"
+        <div id="services" className="py-24">
+          <div
             className={cn(
-                "py-24 transition-all duration-700",
-                !activeSections.includes('services') && 'grayscale'
+              "text-center mb-16 transition-all duration-700",
+              !activeElements.includes('services-header') && 'grayscale'
             )}
-            onClick={() => handleSectionClick('services')}
-        >
-          <div className="text-center mb-16">
+            onClick={() => handleElementClick('services-header')}
+          >
             <h2 className="text-4xl font-serif tracking-tight">Our Services</h2>
             <p className="text-muted-foreground mt-2">Explore our services individually or ask us how they can be combined into a custom journey for your brand.</p>
           </div>
@@ -394,66 +381,87 @@ export default function Home() {
             <TabsContent value="design">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
                 {servicesByCat.design.map((service) => (
-                  <Link href={`/services?category=design#${service.slug}`} key={service.title} passHref>
                     <div 
-                      className="bg-card p-8 text-center border border-border/20 rounded-lg cursor-pointer h-full"
+                      key={service.slug}
+                      className={cn(
+                        "bg-card p-8 text-center border border-border/20 rounded-lg cursor-pointer h-full transition-all duration-700",
+                        !activeElements.includes(service.slug) && 'grayscale'
+                      )}
+                      onClick={() => handleElementClick(service.slug)}
                       style={{ 
-                        borderColor: service.color,
-                        boxShadow: `0 0 20px ${service.color}33`,
+                        borderColor: activeElements.includes(service.slug) ? service.color : 'var(--border)',
+                        boxShadow: activeElements.includes(service.slug) ? `0 0 20px ${service.color}33` : 'none',
                       }}
                     >
-                      <h3 className="text-2xl font-serif mb-3"
-                       style={{ 
-                          color: service.color,
-                        }}
-                      >{service.title}</h3>
-                      <p className="text-base text-muted-foreground">{service.description}</p>
+                      <Link href={`/services?category=design#${service.slug}`} passHref>
+                        <div>
+                          <h3 className="text-2xl font-serif mb-3"
+                          style={{ 
+                              color: activeElements.includes(service.slug) ? service.color : 'currentColor',
+                            }}
+                          >{service.title}</h3>
+                          <p className="text-base text-muted-foreground">{service.description}</p>
+                        </div>
+                      </Link>
                     </div>
-                  </Link>
                 ))}
               </div>
             </TabsContent>
             <TabsContent value="content">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
                 {servicesByCat.content.map((service) => (
-                  <Link href={`/services?category=content#${service.slug}`} key={service.title} passHref>
                     <div 
-                      className="bg-card p-8 text-center border border-border/20 rounded-lg cursor-pointer h-full"
+                      key={service.slug}
+                      className={cn(
+                        "bg-card p-8 text-center border border-border/20 rounded-lg cursor-pointer h-full transition-all duration-700",
+                        !activeElements.includes(service.slug) && 'grayscale'
+                      )}
+                      onClick={() => handleElementClick(service.slug)}
                       style={{ 
-                        borderColor: service.color,
-                        boxShadow: `0 0 20px ${service.color}33`,
+                        borderColor: activeElements.includes(service.slug) ? service.color : 'var(--border)',
+                        boxShadow: activeElements.includes(service.slug) ? `0 0 20px ${service.color}33` : 'none',
                       }}
                     >
-                      <h3 className="text-2xl font-serif mb-3"
-                       style={{ 
-                          color: service.color,
-                        }}
-                      >{service.title}</h3>
-                      <p className="text-base text-muted-foreground">{service.description}</p>
+                      <Link href={`/services?category=content#${service.slug}`} passHref>
+                        <div>
+                          <h3 className="text-2xl font-serif mb-3"
+                          style={{ 
+                              color: activeElements.includes(service.slug) ? service.color : 'currentColor',
+                            }}
+                          >{service.title}</h3>
+                          <p className="text-base text-muted-foreground">{service.description}</p>
+                        </div>
+                      </Link>
                     </div>
-                   </Link>
                   ))}
                 </div>
             </TabsContent>
             <TabsContent value="strategy">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
                   {servicesByCat.strategy.map((service) => (
-                   <Link href={`/services?category=strategy#${service.slug}`} key={service.title} passHref>
                       <div 
-                        className="bg-card p-8 text-center border border-border/20 rounded-lg cursor-pointer h-full"
+                        key={service.slug}
+                        className={cn(
+                          "bg-card p-8 text-center border border-border/20 rounded-lg cursor-pointer h-full transition-all duration-700",
+                          !activeElements.includes(service.slug) && 'grayscale'
+                        )}
+                        onClick={() => handleElementClick(service.slug)}
                         style={{ 
-                          borderColor: service.color,
-                          boxShadow: `0 0 20px ${service.color}33`,
+                          borderColor: activeElements.includes(service.slug) ? service.color : 'var(--border)',
+                          boxShadow: activeElements.includes(service.slug) ? `0 0 20px ${service.color}33` : 'none',
                         }}
                       >
-                        <h3 className="text-2xl font-serif mb-3"
-                         style={{ 
-                            color: service.color,
-                          }}
-                        >{service.title}</h3>
-                        <p className="text-base text-muted-foreground">{service.description}</p>
+                       <Link href={`/services?category=strategy#${service.slug}`} passHref>
+                          <div>
+                            <h3 className="text-2xl font-serif mb-3"
+                            style={{ 
+                                color: activeElements.includes(service.slug) ? service.color : 'currentColor',
+                              }}
+                            >{service.title}</h3>
+                            <p className="text-base text-muted-foreground">{service.description}</p>
+                          </div>
+                        </Link>
                       </div>
-                    </Link>
                   ))}
                 </div>
             </TabsContent>
@@ -461,13 +469,14 @@ export default function Home() {
         </div>
 
          {/* AI-Powered Case Study Categorizer */}
-         <div id="ai-categorizer" 
-            className={cn(
-                "py-24 transition-all duration-700",
-                !activeSections.includes('ai-categorizer') && 'grayscale'
-            )}
-            onClick={() => handleSectionClick('ai-categorizer')}
-         >
+        <div 
+          id="ai-categorizer"
+          className={cn(
+            "py-24 transition-all duration-700",
+            !activeElements.includes('ai-categorizer') && 'grayscale'
+          )}
+          onClick={() => handleElementClick('ai-categorizer')}
+        >
           <div className="text-center mb-12">
             <h2 className="text-4xl font-serif tracking-tight">Got a Case Study?</h2>
             <p className="text-muted-foreground mt-2">Let our AI suggest the best way to categorize it. A little taste of our strategic thinking.</p>
