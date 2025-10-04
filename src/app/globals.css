@@ -96,7 +96,7 @@
   
   @keyframes pulse-glow {
     from {
-      box-shadow: 0 0 5px var(--glow-color-transparent), 0 0 5px var(--glow-color);
+      box-shadow: 0 0 0px var(--glow-color), 0 0 0px var(--glow-color);
     }
     to {
       box-shadow: 0 0 20px var(--glow-color), 0 0 30px var(--glow-color);
