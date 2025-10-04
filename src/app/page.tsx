@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from "next/image";
 import Link from 'next/link';
 import { Button } from "@/components/ui/button";
@@ -120,13 +120,21 @@ const ArrowConnector = ({ className }: { className?: string }) => (
 
 export default function Home() {
   const [activeElements, setActiveElements] = useState<string[]>([]);
+  const [isPulsing, setIsPulsing] = useState(true);
   const mainPortfolio = portfolio.slice(0, 3);
   const secondaryPortfolio = portfolio.slice(3);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsPulsing(false);
+    }, 3000);
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleElementClick = (elementId: string) => {
     setActiveElements((prev) => {
       if (prev.includes(elementId)) {
-        return prev; // Already active, do nothing
+        return prev;
       } else {
         return [...prev, elementId];
       }
@@ -185,10 +193,14 @@ export default function Home() {
                 )}
                 onClick={() => handleElementClick(item.id)}
               >
-                 <div className="overflow-hidden rounded-lg mb-6"
+                 <div className={cn(
+                    "overflow-hidden rounded-lg mb-6",
+                    isPulsing && 'animate-pulse-glow'
+                  )}
                     style={{
+                      '--glow-color': item.color,
                       boxShadow: activeElements.includes(item.id) ? `0 0 30px ${item.color}40` : 'none',
-                    }}
+                    } as React.CSSProperties}
                  >
                     <Image
                       src={item.image}
@@ -247,13 +259,15 @@ export default function Home() {
 
         {/* Differentiators Section */}
         <div id="differentiators" className="py-24">
-          <h2 
+          <div 
             className={cn(
-              "text-4xl font-serif tracking-tight text-center mb-16 transition-all duration-700",
+              "text-center mb-16 transition-all duration-700",
               !activeElements.includes('differentiators-header') && 'grayscale'
             )}
             onClick={() => handleElementClick('differentiators-header')}
-          >Our Differentiators</h2>
+          >
+            <h2 className="text-4xl font-serif tracking-tight">Our Differentiators</h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {differentiators.map((item) => (
               <div 
@@ -373,7 +387,9 @@ export default function Home() {
             <p className="text-muted-foreground mt-2">Explore our services individually or ask us how they can be combined into a custom journey for your brand.</p>
           </div>
           <Tabs defaultValue="design" className="w-full">
-            <TabsList className="grid w-full grid-cols-3">
+            <TabsList className={cn("grid w-full grid-cols-3", !activeElements.includes('services-tabs') && 'grayscale')}
+              onClick={() => handleElementClick('services-tabs')}
+            >
               <TabsTrigger value="design">Design</TabsTrigger>
               <TabsTrigger value="content">Content</TabsTrigger>
               <TabsTrigger value="strategy">Strategy</TabsTrigger>

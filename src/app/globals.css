@@ -84,3 +84,19 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer utilities {
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 0px var(--glow-color-transparent);
+    }
+    50% {
+      box-shadow: 0 0 30px var(--glow-color);
+    }
+  }
+
+  .animate-pulse-glow {
+    --glow-color-transparent: transparent;
+    animation: pulse-glow 1.5s ease-in-out 2;
+  }
+}
