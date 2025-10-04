@@ -232,10 +232,14 @@ export default function Home() {
                     )}
                     onClick={() => handleElementClick(item.id)}
                   >
-                  <div className="overflow-hidden rounded-lg mb-6"
+                  <div className={cn(
+                    "overflow-hidden rounded-lg mb-6",
+                    isPulsing && 'animate-pulse-glow'
+                  )}
                       style={{
+                        '--glow-color': item.color,
                         boxShadow: activeElements.includes(item.id) ? `0 0 30px ${item.color}40` : 'none',
-                      }}
+                      } as React.CSSProperties}
                   >
                       <Image
                       src={item.image}
