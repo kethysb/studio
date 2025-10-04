@@ -192,7 +192,7 @@ export default function Home() {
               return (
                 <div 
                   key={item.id} 
-                  className={cn("flex flex-col transition-all duration-700 cursor-pointer", grayscaleClass)}
+                  className={cn("flex flex-col transition-all duration-700 cursor-pointer", !isClicked ? grayscaleClass : '')}
                   onClick={() => handleElementClick(item.id)}
                 >
                    <div className={cn(
@@ -525,3 +525,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
