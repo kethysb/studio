@@ -189,7 +189,7 @@ export default function Home() {
                 key={item.id} 
                 className={cn(
                   "flex flex-col transition-all duration-700 cursor-pointer",
-                  !activeElements.includes(item.id) && !isPulsing && 'grayscale'
+                  !activeElements.includes(item.id) && !isPulsing ? 'grayscale' : ''
                 )}
                 onClick={() => handleElementClick(item.id)}
               >
